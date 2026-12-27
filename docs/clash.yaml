@@ -7,8 +7,17 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7
-generated-at: '2026-12-27T00:09:06.161183+00:00'
+generated-at: '2026-12-27T00:15:46.901618+00:00'
 proxies:
+- type: ss
+  name: 🇯🇵JP日本丨yoyapai.com (4)
+  server: 47.91.15.175
+  port: 5555
+  password: '123456'
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
 - type: vmess
   name: 🇺🇸US美国
   server: 158.173.6.208
@@ -33,6 +42,37 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
+- type: vless
+  name: 🇺🇸US美國丨yoyapai.com (10)
+  server: 185.193.29.123
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  tls: true
+  servername: notls.lukongtou.eu.org
+  sni: notls.lukongtou.eu.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: notls.lukongtou.eu.org
+- type: vless
+  name: 🇺🇸US美国丨yoyapai.com (5)
+  server: 188.164.248.110
+  port: 443
+  uuid: 13134515-adc7-404b-8d2a-f9ad99e8dcbd
+  udp: true
+  tls: true
+  servername: imanvipreserved.pages.dev
+  sni: imanvipreserved.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: imanvipreserved.pages.dev
 - name: 🇺🇸 美国 | USA 3
   server: 152.67.255.223
   port: 443
@@ -147,6 +187,15 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
+- type: ss
+  name: 🇩🇪DE德国丨yoyapai.com (6)
+  server: 202.50.253.72
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
 - name: 🇩🇪 德国 | DEU 7
   server: 64.204.147.89
   port: 1270
@@ -158,15 +207,6 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- type: ss
-  name: 🇩🇪DE德国丨yoyapai.com (6)
-  server: 202.50.253.72
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
 - name: 🇧🇷 巴西 | BRA 5
   server: 151.244.213.25
   port: 52014
@@ -264,6 +304,21 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
+- type: vless
+  name: 🇨🇦CA加拿大丨yoyapai.com (14)
+  server: 104.21.70.21
+  port: 8080
+  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
+  udp: true
+  tls: false
+  servername: xstack.mahanfixe.workers.dev
+  sni: xstack.mahanfixe.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /xiron
+    headers:
+      Host: xstack.mahanfixe.workers.dev
 - name: 🇪🇪 爱沙尼亚 | EST
   server: 132.243.65.220
   port: 8443
@@ -294,6 +349,20 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
+- type: vless
+  name: ❓未知丨yoyapai.com (52)
+  server: 104.17.136.102
+  port: 2087
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: rezanoori4295.pages.dev
 - name: 🇩🇪 德国 | DEU 5
   server: 64.204.147.53
   port: 1270
@@ -328,6 +397,17 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
+- name: 🇩🇪 德国 | DEU 6
+  server: 64.204.147.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - type: vless
   name: 🇪🇸ES西班牙丨yoyapai.com
   server: 196.196.148.85
@@ -342,29 +422,6 @@ proxies:
   reality-opts:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: 361d0dd59c70516f
-- name: 🇩🇪 德国 | DEU 6
-  server: 64.204.147.69
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- type: vmess
-  name: 🇮🇹IT意大利
-  server: 202.50.253.141
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
 - type: ss
   name: ❓未知丨yoyapai.com (25)
   server: 202.50.253.99
@@ -381,6 +438,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- type: vmess
+  name: 🇮🇹IT意大利
+  server: 202.50.253.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇩🇪 德国 | DEU 8
   server: 82.153.62.44
   port: 1270
@@ -403,6 +472,18 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
+- type: vmess
+  name: 🇨🇦CA加拿大
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇨🇭 瑞士 | CHE
   server: 178.94.213.16
   port: 52014
@@ -416,18 +497,6 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
-- type: vmess
-  name: 🇨🇦CA加拿大
-  server: 178.93.212.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇧🇷 巴西 | BRA
   server: 151.244.213.27
   port: 19999
@@ -476,6 +545,15 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- type: ss
+  name: ❓未知丨yoyapai.com (13)
+  server: 202.50.253.36
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
 - name: 🇰🇷 韩国 | KOR
   server: 19636dx.pl15.hollins.pics
   port: 443
@@ -493,15 +571,17 @@ proxies:
     host: 19636dx.pl15.hollins.pics
     mode: auto
   udp: true
-- type: ss
-  name: ❓未知丨yoyapai.com (13)
-  server: 202.50.253.36
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
+- name: 🇦🇪 阿联酋 | ARE
+  server: 151.244.213.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
-  tls: false
-  skip-cert-verify: false
 - name: 🇫🇷 法国 | FRA
   server: 163.172.117.163
   port: 36699
@@ -514,17 +594,22 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
-- name: 🇦🇪 阿联酋 | ARE
-  server: 151.244.213.51
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+- type: vless
+  name: ❓未知丨yoyapai.com (59)
+  server: 172.67.74.177
+  port: 2083
+  uuid: bba95b1f-f48c-454b-897b-a6c6bc307df1
   udp: true
+  tls: true
+  servername: edge.yzkvm.top
+  sni: edge.yzkvm.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: edge.yzkvm.top
 - name: 🇩🇪 德国 | DEU
   server: 82.153.62.145
   port: 19999
@@ -532,15 +617,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- type: ss
-  name: ❓未知丨yoyapai.com (17)
-  server: 202.50.253.18
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
 - name: 🇲🇽 墨西哥 | MEX
   server: 151.242.20.26
   port: 1270
@@ -552,17 +628,33 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: 🇫🇷 法国 | FRA 2
-  server: 195.154.44.227
-  port: 55668
-  type: hysteria
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  up: 20
-  down: 20
-  skip-cert-verify: true
+- type: ss
+  name: ❓未知丨yoyapai.com (17)
+  server: 202.50.253.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- type: vless
+  name: ❓未知丨yoyapai.com
+  server: 104.26.0.1
+  port: 443
+  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
+  udp: true
+  tls: true
+  servername: ezaccess-project-f62c30.pages.dev
+  sni: ezaccess-project-f62c30.pages.dev
+  skip-cert-verify: false
   alpn:
-  - h3
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: ezaccess-project-f62c30.pages.dev
 - name: 🇧🇷 巴西 | BRA 6
   server: 151.244.213.43
   port: 52014
@@ -577,6 +669,17 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
+- name: 🇫🇷 法国 | FRA 2
+  server: 195.154.44.227
+  port: 55668
+  type: hysteria
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  alpn:
+  - h3
 - name: 🇧🇷 巴西 | BRA 3
   server: 151.244.213.54
   port: 19999
@@ -623,8 +726,11 @@ proxy-groups:
 - name: AUTO-FAST
   type: url-test
   proxies:
+  - 🇯🇵JP日本丨yoyapai.com (4)
   - 🇺🇸US美国
   - 🇺🇸US美国 (4)
+  - 🇺🇸US美國丨yoyapai.com (10)
+  - 🇺🇸US美国丨yoyapai.com (5)
   - 🇺🇸 美国 | USA 3
   - 🇺🇸 美国 | USA 4
   - 🇺🇸 美国 | USA 5
@@ -635,8 +741,8 @@ proxy-groups:
   - ❓未知丨yoyapai.com (11)
   - 🇪🇪 爱沙尼亚 | EST 2
   - ❓未知丨yoyapai.com (12)
-  - 🇩🇪 德国 | DEU 7
   - 🇩🇪DE德国丨yoyapai.com (6)
+  - 🇩🇪 德国 | DEU 7
   - 🇧🇷 巴西 | BRA 5
   - 🇮🇹IT意大利丨yoyapai.com (3)
   - 🇳🇱 荷兰 | NLD
@@ -646,34 +752,38 @@ proxy-groups:
   - 🇮🇹IT意大利丨yoyapai.com (6)
   - 🇩🇪 德国 | DEU 3
   - 🇧🇷 巴西 | BRA 11
+  - 🇨🇦CA加拿大丨yoyapai.com (14)
   - 🇪🇪 爱沙尼亚 | EST
   - 🇧🇷 巴西 | BRA 7
+  - ❓未知丨yoyapai.com (52)
   - 🇩🇪 德国 | DEU 5
   - 🇦🇺 澳大利亚 | AUS
   - 🇧🇷 巴西 | BRA 13
-  - 🇪🇸ES西班牙丨yoyapai.com
   - 🇩🇪 德国 | DEU 6
-  - 🇮🇹IT意大利
+  - 🇪🇸ES西班牙丨yoyapai.com
   - ❓未知丨yoyapai.com (25)
   - 🇧🇷 巴西 | BRA 2
+  - 🇮🇹IT意大利
   - 🇩🇪 德国 | DEU 8
   - 🇮🇹 意大利 | ITA
-  - 🇨🇭 瑞士 | CHE
   - 🇨🇦CA加拿大
+  - 🇨🇭 瑞士 | CHE
   - 🇧🇷 巴西 | BRA
   - 🇩🇪 德国 | DEU 4
   - 🇮🇹IT意大利丨yoyapai.com (2)
   - 🇧🇷 巴西 | BRA 8
   - 🇧🇷 巴西 | BRA 4
-  - 🇰🇷 韩国 | KOR
   - ❓未知丨yoyapai.com (13)
-  - 🇫🇷 法国 | FRA
+  - 🇰🇷 韩国 | KOR
   - 🇦🇪 阿联酋 | ARE
+  - 🇫🇷 法国 | FRA
+  - ❓未知丨yoyapai.com (59)
   - 🇩🇪 德国 | DEU
-  - ❓未知丨yoyapai.com (17)
   - 🇲🇽 墨西哥 | MEX
-  - 🇫🇷 法国 | FRA 2
+  - ❓未知丨yoyapai.com (17)
+  - ❓未知丨yoyapai.com
   - 🇧🇷 巴西 | BRA 6
+  - 🇫🇷 法国 | FRA 2
   - 🇧🇷 巴西 | BRA 3
   - ❓未知丨yoyapai.com (24)
   - 🇬🇧 英国 | GBR
@@ -683,21 +793,17 @@ proxy-groups:
 - name: HK-POOL
   type: url-test
   proxies:
+  - 🇯🇵JP日本丨yoyapai.com (4)
   - 🇺🇸US美国
   - 🇺🇸US美国 (4)
-  - 🇺🇸 美国 | USA 3
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸 美国 | USA 5
+  - 🇺🇸US美國丨yoyapai.com (10)
+  - 🇺🇸US美国丨yoyapai.com (5)
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: JP-POOL
   type: url-test
   proxies:
-  - 🇺🇸US美国
-  - 🇺🇸US美国 (4)
-  - 🇺🇸 美国 | USA 3
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸 美国 | USA 5
+  - 🇯🇵JP日本丨yoyapai.com (4)
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: US-POOL
@@ -705,6 +811,8 @@ proxy-groups:
   proxies:
   - 🇺🇸US美国
   - 🇺🇸US美国 (4)
+  - 🇺🇸US美國丨yoyapai.com (10)
+  - 🇺🇸US美国丨yoyapai.com (5)
   - 🇺🇸 美国 | USA 3
   - 🇺🇸 美国 | USA 4
   - 🇺🇸 美国 | USA 5
@@ -716,17 +824,18 @@ proxy-groups:
 - name: AI-POOL
   type: url-test
   proxies:
-  - 🇺🇸US美国
-  - 🇺🇸US美国 (4)
-  - 🇺🇸 美国 | USA 3
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸 美国 | USA 5
+  - 🇺🇸US美國丨yoyapai.com (10)
+  - ❓未知丨yoyapai.com (59)
+  - 🇺🇸US美国丨yoyapai.com (5)
+  - ❓未知丨yoyapai.com (52)
   - 🇺🇸 美国 | USA
+  - ❓未知丨yoyapai.com
+  - 🇨🇦CA加拿大
   - 🇺🇸US美国 (2)
+  - 🇺🇸 美国 | USA 3
+  - 🇺🇸 美国 | USA 5
   - 🇺🇸 美国 | USA 2
-  - 🇩🇪 德国 | DEU 2
-  - ❓未知丨yoyapai.com (11)
-  - 🇪🇪 爱沙尼亚 | EST 2
+  - 🇲🇽 墨西哥 | MEX
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
