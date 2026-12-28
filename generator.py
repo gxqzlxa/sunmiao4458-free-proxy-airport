@@ -45,7 +45,7 @@ SOURCE_GROUPS = [
     {
         "name": "shaoyouvip free",
         "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
-        "fallbacks": [],
+        "fallbacks": [https://d.zrfme.com/vless-all],
     },
     {
         "name": "Barabama FreeNodes-datiya",
