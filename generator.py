@@ -55,9 +55,7 @@ SOURCE_GROUPS = [
     {
         "name": "zhuhaiuk free-nodes",
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
-        "fallbacks": [
-            "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
-        ],
+        "fallbacks": [https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt],
     },
     {
         "name": "snakem982",
