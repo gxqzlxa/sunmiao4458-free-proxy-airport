@@ -40,29 +40,40 @@ SOURCE_GROUPS = [
     {
         "name": "ripaojiedian",
         "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
-        "fallbacks": [https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub],
+        "fallbacks": [
+            "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+        ],
     },
     {
         "name": "shaoyouvip free",
         "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
-        "fallbacks": [https://d.zrfme.com/vless-all],
+        "fallbacks": [
+            "https://d.zrfme.com/vless-all",
+        ],
     },
     {
         "name": "Barabama FreeNodes-datiya",
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
-        "fallbacks": [https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml],
+        "fallbacks": [
+            "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
+        ],
     },
     {
         "name": "zhuhaiuk free-nodes",
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
-        "fallbacks": [https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt],
+        "fallbacks": [
+            "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
+        ],
     },
     {
         "name": "snakem982",
         "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
-        "fallbacks": [https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json],
+        "fallbacks": [
+            "https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json",
+        ],
     },
 ]
+
 SUPPORTED_PROXY_TYPES = {
     "ss",
     "ssr",
