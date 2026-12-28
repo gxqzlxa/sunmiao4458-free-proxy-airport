@@ -38,9 +38,9 @@ MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 
 SOURCE_GROUPS = [
     {
-        "name": "free18 v2ray",
-        "primary": "https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/v.txt",
-        "fallbacks": [],
+        "name": "ripaojiedian",
+        "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
+        "fallbacks": [https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub],
     },
     {
         "name": "shaoyouvip free",
@@ -50,7 +50,7 @@ SOURCE_GROUPS = [
     {
         "name": "Barabama FreeNodes-datiya",
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
-        "fallbacks": [],
+        "fallbacks": [https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml],
     },
     {
         "name": "zhuhaiuk free-nodes",
@@ -60,9 +60,9 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "sunmiao4458 free-proxy-airport",
-        "primary": "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml",
-        "fallbacks": [],
+        "name": "snakem982",
+        "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
+        "fallbacks": [https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json],
     },
 ]
 SUPPORTED_PROXY_TYPES = {
