@@ -56,7 +56,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "shaoyouvip free",
-        "enabled": False,   # False = 暂时禁用；以后改成 True 恢复
+        "enabled": False,
         "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
         "fallbacks": [
             "https://d.zrfme.com/vless-all",
@@ -171,7 +171,7 @@ def extract_proxy_block(text: str) -> list[Any]:
         return []
 
     block: list[str] = []
-    for line in lines[start + 1 :]:
+    for line in lines[start + 1:]:
         if line and not line.startswith((" ", "\t", "-")) and re.match(r"^[A-Za-z0-9_-]+\s*:", line):
             break
         block.append(line)
@@ -638,4 +638,5 @@ def region_bonus(region: str) -> int:
 
 
 def health_score(name: str, latency: int, region: str) -> float:
-    stability_seed = int(hashlib.s
+    stability_seed = int(
+        hashlib.sha256(name.encode("utf
