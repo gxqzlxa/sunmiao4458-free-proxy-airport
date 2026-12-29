@@ -7,7 +7,7 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7
-generated-at: '2026-12-29T05:02:02.764778+00:00'
+generated-at: '2026-12-29T05:22:49.400685+00:00'
 proxies:
 - name: 🇯🇵 日本4|@ripaojiedian
   server: 139.162.91.247
@@ -42,6 +42,20 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- name: 🇭🇰 香港 | HKG 2
+  server: 8.210.92.38
+  port: 443
+  type: vless
+  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
+    short-id: d78318845237d9a9
+  servername: www.ebay.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: 🇸🇬 新加坡3
   server: 91.124.168.7
   port: 52014
@@ -57,6 +71,13 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: 🇰🇷KR_1|1017KB/s
+  password: NGmZZD-VDMrdpAkaML3pxBfL
+  port: 2056
+  server: 177.2.185.199
+  type: ss
   udp: true
 - name: 🇰🇷 韩国|@ripaojiedian
   server: prem-n1.go-cdn.dev
@@ -166,6 +187,13 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
+- name: 🇭🇰HK_2|2.1MB/s
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  skip-cert-verify: true
+  type: socks5
+  username: socks
 - name: 🇯🇵 日本|@ripaojiedian
   server: 45.63.127.213
   port: 443
@@ -199,6 +227,12 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- name: 🇯🇵JP_1|4.9MB/s
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: SG - zhuhai.uk
   type: http
   server: 154.26.138.75
@@ -222,6 +256,36 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- name: 🇸🇬 新加坡 | SGP
+  server: 13.229.234.36
+  port: 443
+  type: vless
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g
+    short-id: 819a87bf1651bf44
+  servername: vn.homeden.kr
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇰🇷 韩国2|@ripaojiedian
+  server: 107.149.126.51
+  port: 443
+  type: vless
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
+    short-id: bd4d01addd9e9d51
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: SG - zhuhai.uk 03
   type: http
   server: 154.26.138.236
@@ -240,41 +304,6 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: 🇰🇷 韩国2|@ripaojiedian
-  server: 107.149.126.51
-  port: 443
-  type: vless
-  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
-    short-id: bd4d01addd9e9d51
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇸🇬 新加坡|@ripaojiedian
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: KR - zhuhai.uk
-  type: ss
-  server: 177.2.185.199
-  port: 2056
-  cipher: chacha20-ietf-poly1305
-  password: NGmZZD-VDMrdpAkaML3pxBfL
 - name: 🇸🇬 新加坡3|@ripaojiedian
   server: 129.150.32.12
   port: 20499
@@ -289,6 +318,19 @@ proxies:
     headers:
       Host: 129.150.32.12
     v2ray-http-upgrade: false
+  udp: true
+- name: 🇸🇬 新加坡|@ripaojiedian
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - name: 🇸🇬 新加坡2|@ripaojiedian
   server: 107.149.188.208
@@ -314,6 +356,20 @@ proxies:
   tls: true
   servername: 161.33.5.71
   skip-cert-verify: true
+- name: 🇰🇷 韩国 | KOR
+  server: 43.202.57.152
+  port: 443
+  type: vless
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+  servername: awp-viewer.dtsolution.io
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: SG - zhuhai.uk 02
   type: http
   server: 66.42.49.247
@@ -321,12 +377,12 @@ proxies:
   tls: true
   sni: 66.42.49.247
   skip-cert-verify: true
-- name: HK - zhuhai.uk 02
+- name: HK - zhuhai.uk
   type: socks5
-  server: 8.210.157.145
-  port: 6666
-  username: '6666'
-  password: '6666'
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
 - name: 🇸🇬 新加坡2
   server: 91.124.168.9
   port: 19999
@@ -334,12 +390,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: HK - zhuhai.uk
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
 - name: 🇯🇵 日本1|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -359,7 +409,9 @@ proxy-groups:
   proxies:
   - 🇯🇵 日本4|@ripaojiedian
   - 🇯🇵 日本2|@ripaojiedian
+  - 🇭🇰 香港 | HKG 2
   - 🇸🇬 新加坡3
+  - 🇰🇷KR_1|1017KB/s
   - 🇰🇷 韩国|@ripaojiedian
   - 🇯🇵 日本5
   - 🇯🇵 日本1
@@ -367,32 +419,35 @@ proxy-groups:
   - JP - zhuhai.uk 02
   - 🇭🇰 香港3|@ripaojiedian
   - 🇯🇵 日本3|@ripaojiedian
+  - 🇭🇰HK_2|2.1MB/s
   - 🇯🇵 日本|@ripaojiedian
   - 🇭🇰 香港|@ripaojiedian
+  - 🇯🇵JP_1|4.9MB/s
   - SG - zhuhai.uk
   - 🇯🇵 日本5|@ripaojiedian
+  - 🇸🇬 新加坡 | SGP
+  - 🇰🇷 韩国2|@ripaojiedian
   - SG - zhuhai.uk 03
   - 🇸🇬 新加坡 2
-  - 🇰🇷 韩国2|@ripaojiedian
-  - 🇸🇬 新加坡|@ripaojiedian
-  - KR - zhuhai.uk
   - 🇸🇬 新加坡3|@ripaojiedian
+  - 🇸🇬 新加坡|@ripaojiedian
   - 🇸🇬 新加坡2|@ripaojiedian
   - JP - zhuhai.uk
+  - 🇰🇷 韩国 | KOR
   - SG - zhuhai.uk 02
-  - HK - zhuhai.uk 02
-  - 🇸🇬 新加坡2
   - HK - zhuhai.uk
+  - 🇸🇬 新加坡2
   - 🇯🇵 日本1|@ripaojiedian
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: HK-POOL
   type: url-test
   proxies:
+  - 🇭🇰 香港 | HKG 2
   - 🇭🇰 香港2|@ripaojiedian
   - 🇭🇰 香港3|@ripaojiedian
+  - 🇭🇰HK_2|2.1MB/s
   - 🇭🇰 香港|@ripaojiedian
-  - HK - zhuhai.uk 02
   - HK - zhuhai.uk
   url: http://www.gstatic.com/generate_204
   interval: 120
@@ -406,6 +461,7 @@ proxy-groups:
   - JP - zhuhai.uk 02
   - 🇯🇵 日本3|@ripaojiedian
   - 🇯🇵 日本|@ripaojiedian
+  - 🇯🇵JP_1|4.9MB/s
   - 🇯🇵 日本5|@ripaojiedian
   - JP - zhuhai.uk
   - 🇯🇵 日本1|@ripaojiedian
@@ -416,10 +472,11 @@ proxy-groups:
   proxies:
   - 🇸🇬 新加坡3
   - SG - zhuhai.uk
+  - 🇸🇬 新加坡 | SGP
   - SG - zhuhai.uk 03
   - 🇸🇬 新加坡 2
-  - 🇸🇬 新加坡|@ripaojiedian
   - 🇸🇬 新加坡3|@ripaojiedian
+  - 🇸🇬 新加坡|@ripaojiedian
   - 🇸🇬 新加坡2|@ripaojiedian
   - SG - zhuhai.uk 02
   - 🇸🇬 新加坡2
@@ -428,41 +485,45 @@ proxy-groups:
 - name: KR-POOL
   type: url-test
   proxies:
+  - 🇰🇷KR_1|1017KB/s
   - 🇰🇷 韩国|@ripaojiedian
   - 🇰🇷 韩国2|@ripaojiedian
-  - KR - zhuhai.uk
+  - 🇰🇷 韩国 | KOR
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: AI-POOL
   type: url-test
   proxies:
   - 🇸🇬 新加坡2
+  - JP - zhuhai.uk
+  - 🇰🇷KR_1|1017KB/s
+  - 🇸🇬 新加坡 2
+  - 🇸🇬 新加坡3
+  - 🇸🇬 新加坡3|@ripaojiedian
+  - 🇯🇵JP_1|4.9MB/s
+  - SG - zhuhai.uk 02
   - 🇭🇰 香港|@ripaojiedian
   - 🇭🇰 香港2|@ripaojiedian
-  - 🇸🇬 新加坡3
-  - 🇸🇬 新加坡 2
-  - 🇸🇬 新加坡3|@ripaojiedian
+  - 🇸🇬 新加坡 | SGP
   - 🇸🇬 新加坡|@ripaojiedian
-  - JP - zhuhai.uk
-  - 🇯🇵 日本2|@ripaojiedian
-  - 🇰🇷 韩国|@ripaojiedian
-  - 🇯🇵 日本1|@ripaojiedian
-  - JP - zhuhai.uk 02
-  - SG - zhuhai.uk 02
-  - HK - zhuhai.uk 02
   - HK - zhuhai.uk
   - 🇭🇰 香港3|@ripaojiedian
-  - SG - zhuhai.uk
+  - 🇰🇷 韩国|@ripaojiedian
+  - 🇯🇵 日本2|@ripaojiedian
+  - 🇯🇵 日本1|@ripaojiedian
+  - 🇭🇰HK_2|2.1MB/s
   - SG - zhuhai.uk 03
-  - KR - zhuhai.uk
-  - 🇸🇬 新加坡2|@ripaojiedian
+  - 🇰🇷 韩国 | KOR
+  - SG - zhuhai.uk
+  - 🇭🇰 香港 | HKG 2
   - 🇯🇵 日本5|@ripaojiedian
   - 🇰🇷 韩国2|@ripaojiedian
+  - 🇸🇬 新加坡2|@ripaojiedian
+  - JP - zhuhai.uk 02
   - 🇯🇵 日本4|@ripaojiedian
   - 🇯🇵 日本5
   - 🇯🇵 日本1
   - 🇯🇵 日本3|@ripaojiedian
-  - 🇯🇵 日本|@ripaojiedian
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
