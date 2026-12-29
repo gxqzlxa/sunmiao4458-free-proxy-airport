@@ -41,32 +41,93 @@ jobs:
             exit 1
           fi
 
-          VERSION=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/')
+          echo "Target Mihomo architecture: $MIHOMO_ARCH"
+
+          MIHOMO_INFO=$(MIHOMO_ARCH="$MIHOMO_ARCH" python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          import urllib.request
+
+          arch = os.environ["MIHOMO_ARCH"]
+          api_url = "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
+
+          request = urllib.request.Request(
+              api_url,
+              headers={
+                  "User-Agent": "github-actions",
+                  "Accept": "application/vnd.github+json",
+              },
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              release = json.load(response)
+
+          version = release["tag_name"]
+          assets = release.get("assets", [])
+
+          print(f"Found release: {version}", file=sys.stderr)
+          print(f"Asset count: {len(assets)}", file=sys.stderr)
+
+          compatible_pattern = re.compile(
+              rf"^mihomo-linux-{re.escape(arch)}-compatible-.*\.gz$"
+          )
+          normal_pattern = re.compile(
+              rf"^mihomo-linux-{re.escape(arch)}(-.*)?\.gz$"
+          )
+
+          compatible_assets = [
+              asset for asset in assets
+              if compatible_pattern.fullmatch(asset.get("name", ""))
+          ]
+          normal_assets = [
+              asset for asset in assets
+              if normal_pattern.fullmatch(asset.get("name", ""))
+              and "compatible" not in asset.get("name", "")
+          ]
+
+          selected = None
+          if compatible_assets:
+              selected = compatible_assets[0]
+              print("Selected compatible build", file=sys.stderr)
+          elif normal_assets:
+              selected = normal_assets[0]
+              print("Selected normal build", file=sys.stderr)
+
+          if selected is None:
+              print("No matching Linux asset found. Available assets:", file=sys.stderr)
+              for asset in assets:
+                  print(asset.get("name", ""), file=sys.stderr)
+              raise SystemExit(1)
+
+          print(selected["name"], file=sys.stderr)
+          print(version)
+          print(selected["browser_download_url"])
+          PY
+          )
+
+          VERSION=$(printf '%s\n' "$MIHOMO_INFO" | sed -n '1p')
+          DOWNLOAD_URL=$(printf '%s\n' "$MIHOMO_INFO" | sed -n '2p')
+
           echo "Mihomo version: $VERSION"
-          echo "Mihomo architecture: $MIHOMO_ARCH"
+          echo "Download URL: $DOWNLOAD_URL"
 
-          COMPATIBLE_URL="https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/mihomo-linux-${MIHOMO_ARCH}-compatible-${VERSION}.gz"
-          NORMAL_URL="https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/mihomo-linux-${MIHOMO_ARCH}-${VERSION}.gz"
-
-          echo "Trying compatible URL: $COMPATIBLE_URL"
-          if curl -fL --retry 3 "$COMPATIBLE_URL" -o mihomo.gz; then
-            echo "Downloaded compatible build."
-          else
-            echo "Compatible build not found, trying normal build: $NORMAL_URL"
-            curl -fL --retry 3 "$NORMAL_URL" -o mihomo.gz
-          fi
-
+          curl -fL --retry 3 "$DOWNLOAD_URL" -o mihomo.gz
           ls -lh mihomo.gz
+
           gunzip -f mihomo.gz
 
-          if [ ! -f ./mihomo ]; then
-            echo "mihomo binary was not found after extraction."
-            ls -la
-            exit 1
+          if [ -f ./mihomo ]; then
+            BINARY=./mihomo
+          else
+            BINARY=$(find . -maxdepth 1 -type f -executable | head -n 1)
           fi
 
-          chmod +x ./mihomo
-          sudo install -m 755 ./mihomo /usr/local/bin/mihomo
+          echo "Extracted binary: $BINARY"
+          test -n "$BINARY"
+          chmod +x "$BINARY"
+          sudo install -m 755 "$BINARY" /usr/local/bin/mihomo
 
           echo "Mihomo installed:"
           which mihomo
