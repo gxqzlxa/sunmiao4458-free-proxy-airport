@@ -552,7 +552,11 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
                 timeout=(3, LATENCY_TIMEOUT_MS / 1000 + 2),
             )
             if response.status_code != 200:
-                last_error = f"HTTP {response.status_code}"
+                try:
+                    detail = response.text[:300]
+                except Exception:
+                    detail = ""
+                last_error = f"HTTP {response.status_code}: {detail}"
                 continue
 
             data = response.json()
