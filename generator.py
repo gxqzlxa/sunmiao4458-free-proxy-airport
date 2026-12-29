@@ -543,6 +543,7 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
 
     best_latency: int | None = None
     last_error = "unknown error"
+    saw_503 = False
 
     # 最多测试 2 次；任意一次成功就保留，最终取最低延迟
     for attempt in range(1, 3):
@@ -552,6 +553,8 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
                 timeout=(3, LATENCY_TIMEOUT_MS / 1000 + 2),
             )
             if response.status_code != 200:
+                if response.status_code == 503:
+                    saw_503 = True
                 try:
                     detail = response.text[:300]
                 except Exception:
@@ -575,18 +578,30 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
         except Exception as exc:
             last_error = str(exc)
 
-    if best_latency is None:
-        print(f"[FAIL] {name}: {last_error}")
-        return None
+    if best_latency is not None:
+        region = detect_region(name)
+        score = health_score(name, best_latency, region)
+        return ProxyMetric(
+            proxy=proxy,
+            latency=best_latency,
+            region=region,
+            health_score=score,
+        )
 
-    region = detect_region(name)
-    score = health_score(name, best_latency, region)
-    return ProxyMetric(
-        proxy=proxy,
-        latency=best_latency,
-        region=region,
-        health_score=score,
-    )
+    # 503：没有真实延迟，也强制保留，使用占位延迟
+    if saw_503:
+        region = detect_region(name)
+        score = health_score(name, LATENCY_TIMEOUT_MS, region)
+        print(f"[FORCE-PASS-503] {name}: {last_error}")
+        return ProxyMetric(
+            proxy=proxy,
+            latency=LATENCY_TIMEOUT_MS,
+            region=region,
+            health_score=score,
+        )
+
+    print(f"[FAIL] {name}: {last_error}")
+    return None
 
 
 def detect_region(name: str) -> str:
