@@ -27,7 +27,7 @@ import requests
 import yaml
 
 
-VERSION = "v7"
+VERSION = "v7-us-hysteria-limit"
 OUTPUT_PATH = Path("output/clash.yaml")
 TEST_URL = "http://www.gstatic.com/generate_204"
 SOURCE_TIMEOUT = 25
@@ -35,12 +35,35 @@ LATENCY_TIMEOUT_MS = 8000
 MAX_RETRIES = 3
 MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
+MAX_US_OUTPUT_NODES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "10"))
 
 ALLOWED_REGIONS = {
     "HK",
     "JP",
     "SG",
     "KR",
+    "US",
+}
+
+# 非美国地区继续保留原来支持的协议。
+SUPPORTED_PROXY_TYPES = {
+    "ss",
+    "ssr",
+    "vmess",
+    "vless",
+    "trojan",
+    "hysteria",
+    "hysteria2",
+    "hy2",
+    "tuic",
+    "socks5",
+    "http",
+}
+
+# 美国只允许这两个协议，hy2 会统一转换成 hysteria2。
+US_ALLOWED_PROXY_TYPES = {
+    "hysteria",
+    "hysteria2",
 }
 
 SOURCE_GROUPS = [
@@ -86,26 +109,13 @@ SOURCE_GROUPS = [
     },
 ]
 
-SUPPORTED_PROXY_TYPES = {
-    "ss",
-    "ssr",
-    "vmess",
-    "vless",
-    "trojan",
-    "hysteria",
-    "hysteria2",
-    "hy2",
-    "tuic",
-    "socks5",
-    "http",
-}
-
 REQUIRED_GROUPS = (
     "AUTO-FAST",
     "HK-POOL",
     "JP-POOL",
     "SG-POOL",
     "KR-POOL",
+    "US-POOL",
     "AI-POOL",
     "FALLBACK",
     "PROXY",
@@ -292,14 +302,21 @@ def sanitize_and_deduplicate(proxies: list[dict[str, Any]]) -> list[dict[str, An
 def normalize_proxy(raw: dict[str, Any], index: int) -> dict[str, Any] | None:
     proxy = {key: value for key, value in raw.items() if value is not None}
     proxy_type = str(proxy.get("type", "")).lower().strip()
-    if proxy_type not in SUPPORTED_PROXY_TYPES:
-        return None
 
     if proxy_type == "hy2":
         proxy_type = "hysteria2"
-    proxy["type"] = proxy_type
+
+    # 先判断协议是否属于全局支持范围。
+    if proxy_type not in SUPPORTED_PROXY_TYPES:
+        return None
 
     name = str(proxy.get("name", "")).strip() or f"node-{index}"
+    region = detect_region(name)
+
+    # 美国只保留 hysteria / hysteria2。
+    if region == "US" and proxy_type not in US_ALLOWED_PROXY_TYPES:
+        return None
+
     server = str(proxy.get("server", "")).strip()
     if not server:
         return None
@@ -312,6 +329,7 @@ def normalize_proxy(raw: dict[str, Any], index: int) -> dict[str, Any] | None:
         return None
 
     proxy["name"] = name
+    proxy["type"] = proxy_type
     proxy["server"] = server
     proxy["port"] = port
     return proxy
@@ -544,7 +562,7 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
     last_error = "unknown error"
     saw_503 = False
 
-    # 最多测试 2 次；任意一次成功就保留，最终取最低延迟
+    # 最多测试 2 次；任意一次成功就保留，最终取最低延迟。
     for attempt in range(1, 3):
         try:
             response = requests.get(
@@ -587,7 +605,7 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
             health_score=score,
         )
 
-    # 503：没有真实延迟，也强制保留，使用占位延迟
+    # 503：没有真实延迟，也强制保留，使用占位延迟。
     if saw_503:
         region = detect_region(name)
         score = health_score(name, LATENCY_TIMEOUT_MS, region)
@@ -669,9 +687,17 @@ def filter_allowed_proxies(
 ) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     for proxy in proxies:
-        region = detect_region(str(proxy.get("name", "")))
-        if region in ALLOWED_REGIONS:
-            result.append(proxy)
+        name = str(proxy.get("name", ""))
+        region = detect_region(name)
+        proxy_type = str(proxy.get("type", "")).lower().strip()
+
+        if region not in ALLOWED_REGIONS:
+            continue
+
+        if region == "US" and proxy_type not in US_ALLOWED_PROXY_TYPES:
+            continue
+
+        result.append(proxy)
 
     print(f"[FILTER] allowed proxies: {len(result)}/{len(proxies)}")
     return result
@@ -680,18 +706,44 @@ def filter_allowed_proxies(
 def filter_allowed_metrics(
     metrics: list[ProxyMetric],
 ) -> list[ProxyMetric]:
-    result = [
-        metric
-        for metric in metrics
-        if metric.region in ALLOWED_REGIONS
-    ]
+    result: list[ProxyMetric] = []
+    for metric in metrics:
+        if metric.region not in ALLOWED_REGIONS:
+            continue
+
+        proxy_type = str(metric.proxy.get("type", "")).lower().strip()
+        if metric.region == "US" and proxy_type not in US_ALLOWED_PROXY_TYPES:
+            continue
+
+        result.append(metric)
 
     print(f"[FILTER] allowed metrics: {len(result)}/{len(metrics)}")
     return result
 
 
+def limit_us_metrics(metrics: list[ProxyMetric]) -> list[ProxyMetric]:
+    """
+    美国节点最多保留 MAX_US_OUTPUT_NODES 个；
+    其他地区不限制数量。
+    """
+    us_metrics = [item for item in metrics if item.region == "US"]
+    other_metrics = [item for item in metrics if item.region != "US"]
+
+    us_metrics.sort(key=lambda item: (item.latency, -item.health_score))
+    limited_us_metrics = us_metrics[:MAX_US_OUTPUT_NODES]
+
+    dropped_us = len(us_metrics) - len(limited_us_metrics)
+    print(
+        f"[LIMIT-US] US nodes: {len(limited_us_metrics)}/{len(us_metrics)} "
+        f"max={MAX_US_OUTPUT_NODES} dropped={dropped_us}"
+    )
+    print(f"[LIMIT-OTHER] other regions: {len(other_metrics)} unlimited")
+
+    return limited_us_metrics + other_metrics
+
+
 def region_bonus(region: str) -> int:
-    if region in {"HK", "JP", "SG", "KR"}:
+    if region in {"HK", "JP", "SG", "KR", "US"}:
         return 3
     return 1
 
@@ -736,12 +788,28 @@ def load_existing_metrics() -> list[ProxyMetric]:
         return []
     if not isinstance(data, dict) or not isinstance(data.get("proxies"), list):
         return []
+
     metrics: list[ProxyMetric] = []
     for proxy in data["proxies"]:
         if not isinstance(proxy, dict):
             continue
+
+        proxy_type = str(proxy.get("type", "")).lower().strip()
+        if proxy_type == "hy2":
+            proxy_type = "hysteria2"
+
+        if proxy_type not in SUPPORTED_PROXY_TYPES:
+            continue
+
         name = str(proxy.get("name", ""))
         region = detect_region(name)
+
+        if region not in ALLOWED_REGIONS:
+            continue
+
+        if region == "US" and proxy_type not in US_ALLOWED_PROXY_TYPES:
+            continue
+
         metrics.append(
             ProxyMetric(
                 proxy=dict(proxy),
@@ -763,6 +831,7 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
     jp_names = names_for_region(metrics, "JP")
     sg_names = names_for_region(metrics, "SG")
     kr_names = names_for_region(metrics, "KR")
+    us_names = names_for_region(metrics, "US")
     ai_names = low_latency_pool(metrics)
 
     return {
@@ -814,6 +883,13 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
                 "interval": 120,
             },
             {
+                "name": "US-POOL",
+                "type": "url-test",
+                "proxies": us_names,
+                "url": TEST_URL,
+                "interval": 120,
+            },
+            {
                 "name": "AI-POOL",
                 "type": "url-test",
                 "proxies": ai_names,
@@ -823,14 +899,29 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
             {
                 "name": "FALLBACK",
                 "type": "fallback",
-                "proxies": ["AUTO-FAST", "HK-POOL", "JP-POOL", "SG-POOL", "KR-POOL"],
+                "proxies": [
+                    "AUTO-FAST",
+                    "HK-POOL",
+                    "JP-POOL",
+                    "SG-POOL",
+                    "KR-POOL",
+                    "US-POOL",
+                ],
                 "url": TEST_URL,
                 "interval": 120,
             },
             {
                 "name": "PROXY",
                 "type": "select",
-                "proxies": ["AUTO-FAST", "FALLBACK", "HK-POOL", "JP-POOL", "SG-POOL", "KR-POOL"],
+                "proxies": [
+                    "AUTO-FAST",
+                    "FALLBACK",
+                    "HK-POOL",
+                    "JP-POOL",
+                    "SG-POOL",
+                    "KR-POOL",
+                    "US-POOL",
+                ],
             },
         ],
         "rules": [
@@ -855,11 +946,28 @@ def write_config(config: dict[str, Any]) -> None:
 def validate_config(config: dict[str, Any]) -> None:
     if not isinstance(config.get("proxies"), list) or not config["proxies"]:
         raise RuntimeError("generated config has no proxies")
+
+    # 最终输出再校验一次地区和协议。
+    for proxy in config["proxies"]:
+        proxy_type = str(proxy.get("type", "")).lower().strip()
+        name = str(proxy.get("name", ""))
+        region = detect_region(name)
+
+        if region not in ALLOWED_REGIONS:
+            raise RuntimeError(f"unsupported region in output: {region}")
+
+        if proxy_type not in SUPPORTED_PROXY_TYPES:
+            raise RuntimeError(f"unsupported proxy type in output: {proxy_type}")
+
+        if region == "US" and proxy_type not in US_ALLOWED_PROXY_TYPES:
+            raise RuntimeError(f"US node uses unsupported protocol: {proxy_type}")
+
     groups = config.get("proxy-groups", [])
     group_names = {group.get("name") for group in groups if isinstance(group, dict)}
     missing = [name for name in REQUIRED_GROUPS if name not in group_names]
     if missing:
         raise RuntimeError(f"generated config missing groups: {missing}")
+
     rules = config.get("rules", [])
     for rule in (
         "DOMAIN-SUFFIX,openai.com,AI-POOL",
@@ -878,11 +986,28 @@ def print_summary(total_nodes: int, candidates: int, metrics: list[ProxyMetric])
     jp_count = sum(1 for item in metrics if item.region == "JP")
     sg_count = sum(1 for item in metrics if item.region == "SG")
     kr_count = sum(1 for item in metrics if item.region == "KR")
+    us_count = sum(1 for item in metrics if item.region == "US")
+
+    us_hysteria_count = sum(
+        1 for item in metrics
+        if item.region == "US"
+        and str(item.proxy.get("type", "")).lower() == "hysteria"
+    )
+    us_hysteria2_count = sum(
+        1 for item in metrics
+        if item.region == "US"
+        and str(item.proxy.get("type", "")).lower() == "hysteria2"
+    )
+
     avg_latency = round(sum(item.latency for item in metrics) / len(metrics), 2) if metrics else 0
+
     print(f"[SUMMARY] total_nodes={total_nodes}")
     print(f"[SUMMARY] legal_candidates={candidates}")
     print(f"[SUMMARY] passed_latency_test={len(metrics)}")
     print(f"[SUMMARY] region_HK={hk_count} region_JP={jp_count} region_SG={sg_count} region_KR={kr_count}")
+    print(f"[SUMMARY] region_US={us_count}")
+    print(f"[SUMMARY] US_hysteria={us_hysteria_count} US_hysteria2={us_hysteria2_count}")
+    print(f"[SUMMARY] max_US_output_nodes={MAX_US_OUTPUT_NODES}")
     print(f"[SUMMARY] avg_latency_ms={avg_latency}")
     print(f"[SUMMARY] output={OUTPUT_PATH}")
 
@@ -890,7 +1015,7 @@ def print_summary(total_nodes: int, candidates: int, metrics: list[ProxyMetric])
 def main() -> None:
     total_nodes, candidates = collect_proxies()
 
-    # 测试前先过滤，只保留指定地区的节点
+    # 测试前先过滤地区、协议。
     candidates = filter_allowed_proxies(candidates)
 
     metrics: list[ProxyMetric] = []
@@ -901,7 +1026,7 @@ def main() -> None:
         except Exception as exc:
             print(f"[WARN] real latency benchmark unavailable: {exc}")
 
-    # 测试完成后再过滤一次
+    # 测试完成后再过滤一次。
     metrics = filter_allowed_metrics(metrics)
 
     if not metrics:
@@ -913,6 +1038,9 @@ def main() -> None:
     if not metrics:
         metrics = [build_direct_fallback_metric()]
         print("[WARN] no live or previous nodes; using DIRECT-FALLBACK degraded config")
+
+    # 美国最多保留 10 个，其他地区不限制。
+    metrics = limit_us_metrics(metrics)
 
     metrics.sort(key=lambda item: item.health_score, reverse=True)
     config = build_config(metrics)
