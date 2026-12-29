@@ -31,9 +31,9 @@ VERSION = "v7"
 OUTPUT_PATH = Path("output/clash.yaml")
 TEST_URL = "http://www.gstatic.com/generate_204"
 SOURCE_TIMEOUT = 25
-LATENCY_TIMEOUT_MS = 5000
+LATENCY_TIMEOUT_MS = 8000
 MAX_RETRIES = 3
-MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "24"))
+MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 
 ALLOWED_REGIONS = {
@@ -482,24 +482,32 @@ def benchmark_proxies(proxies: list[dict[str, Any]]) -> list[ProxyMetric]:
     with tempfile.TemporaryDirectory(prefix="free-proxy-airport-") as temp_name:
         temp_dir = Path(temp_name)
         config_path = temp_dir / "benchmark.yaml"
+        log_path = temp_dir / "mihomo.log"
         controller_port = find_free_port()
         controller_url = f"http://127.0.0.1:{controller_port}"
         write_benchmark_config(config_path, proxies, controller_port)
 
-        process = subprocess.Popen(
-            [str(engine), "-d", str(temp_dir), "-f", str(config_path)],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        try:
-            wait_for_controller(controller_url, process)
-            metrics = run_delay_tests(controller_url, proxies)
-        finally:
-            process.terminate()
+        with log_path.open("w", encoding="utf-8") as log_file:
+            process = subprocess.Popen(
+                [str(engine), "-d", str(temp_dir), "-f", str(config_path)],
+                stdout=log_file,
+                stderr=subprocess.STDOUT,
+            )
             try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
+                try:
+                    wait_for_controller(controller_url, process)
+                    metrics = run_delay_tests(controller_url, proxies)
+                except Exception:
+                    if log_path.exists():
+                        print("[WARN] Mihomo log:\n" + log_path.read_text(encoding="utf-8", errors="replace"))
+                    raise
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
         return metrics
 
 
@@ -532,36 +540,69 @@ def test_single_proxy(controller_url: str, proxy: dict[str, Any]) -> ProxyMetric
         f"{controller_url}/proxies/{quote(name, safe='')}/delay"
         f"?timeout={LATENCY_TIMEOUT_MS}&url={quote(TEST_URL, safe='')}"
     )
-    response = requests.get(url, timeout=(LATENCY_TIMEOUT_MS / 1000) + 3)
-    if response.status_code != 200:
+
+    best_latency: int | None = None
+    last_error = "unknown error"
+
+    # 最多测试 2 次；任意一次成功就保留，最终取最低延迟
+    for attempt in range(1, 3):
+        try:
+            response = requests.get(
+                url,
+                timeout=(3, LATENCY_TIMEOUT_MS / 1000 + 2),
+            )
+            if response.status_code != 200:
+                last_error = f"HTTP {response.status_code}"
+                continue
+
+            data = response.json()
+            latency = int(data.get("delay", 0))
+
+            if latency <= 0:
+                last_error = "delay <= 0"
+                continue
+
+            if latency > LATENCY_TIMEOUT_MS:
+                last_error = f"delay {latency} > {LATENCY_TIMEOUT_MS}"
+                continue
+
+            if best_latency is None or latency < best_latency:
+                best_latency = latency
+        except Exception as exc:
+            last_error = str(exc)
+
+    if best_latency is None:
+        print(f"[FAIL] {name}: {last_error}")
         return None
-    data = response.json()
-    latency = int(data.get("delay", 0))
-    if latency <= 0 or latency > LATENCY_TIMEOUT_MS:
-        return None
+
     region = detect_region(name)
-    score = health_score(name, latency, region)
-    return ProxyMetric(proxy=proxy, latency=latency, region=region, health_score=score)
+    score = health_score(name, best_latency, region)
+    return ProxyMetric(
+        proxy=proxy,
+        latency=best_latency,
+        region=region,
+        health_score=score,
+    )
 
 
 def detect_region(name: str) -> str:
     text = name.lower()
     patterns = {
         "HK": (
-            "regex:\\bhk\\b",
+            r"\bhk\b",
             "hong kong",
             "\u9999\u6e2f",
             "\U0001f1ed\U0001f1f0",
         ),
         "JP": (
-            "regex:\\bjp\\b",
+            r"\bjp\b",
             "japan",
             "\u65e5\u672c",
             "\U0001f1ef\U0001f1f5",
         ),
         "US": (
-            "regex:\\bus\\b",
-            "regex:\\busa\\b",
+            r"\bus\b",
+            r"\busa\b",
             "united states",
             "america",
             "\u7f8e\u56fd",
@@ -569,20 +610,20 @@ def detect_region(name: str) -> str:
             "\U0001f1fa\U0001f1f8",
         ),
         "SG": (
-            "regex:\\bsg\\b",
+            r"\bsg\b",
             "singapore",
             "\u65b0\u52a0\u5761",
             "\U0001f1f8\U0001f1ec",
         ),
         "DE": (
-            "regex:\\bde\\b",
+            r"\bde\b",
             "germany",
             "deutschland",
             "\u5fb7\u56fd",
             "\u5fb7\u5fd7",
         ),
         "NL": (
-            "regex:\\bnl\\b",
+            r"\bnl\b",
             "netherlands",
             "holland",
             "dutch",
@@ -592,13 +633,7 @@ def detect_region(name: str) -> str:
     }
     for region, tokens in patterns.items():
         for token in tokens:
-            if token.startswith("regex:"):
-                if re.search(token.removeprefix("regex:"), text):
-                    return region
-                continue
-            if token.startswith("\\u"):
-                token = token.encode("utf-8").decode("unicode_escape")
-            if token in text:
+            if re.search(token, text):
                 return region
     return "OTHER"
 
@@ -650,7 +685,7 @@ def low_latency_pool(metrics: list[ProxyMetric]) -> list[str]:
     if not metrics:
         return ["DIRECT"]
     ordered = sorted(metrics, key=lambda item: (item.latency, -item.health_score))
-    size = min(max(3, len(ordered) // 5), 30, len(ordered))
+    size = min(max(3, len(ordered)), 30, len(ordered))
     return [item.proxy["name"] for item in ordered[:size]]
 
 
@@ -763,7 +798,7 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
             {
                 "name": "PROXY",
                 "type": "select",
-                "proxies": ["AUTO-FAST", "FALLBACK"],
+                "proxies": ["AUTO-FAST", "FALLBACK", "HK-POOL", "JP-POOL", "US-POOL"],
             },
         ],
         "rules": [
