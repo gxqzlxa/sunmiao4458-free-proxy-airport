@@ -40,15 +40,13 @@ ALLOWED_REGIONS = {
     "HK",
     "JP",
     "SG",
-    "US",
-    "DE",
-    "NL",
+    "KR",
 }
 
 SOURCE_GROUPS = [
     {
         "name": "ripaojiedian",
-        "enabled": True ,
+        "enabled": False,
         "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
         "fallbacks": [
             "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
@@ -72,7 +70,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "zhuhaiuk free-nodes",
-        "enabled": True ,
+        "enabled": False,
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
@@ -106,7 +104,8 @@ REQUIRED_GROUPS = (
     "AUTO-FAST",
     "HK-POOL",
     "JP-POOL",
-    "US-POOL",
+    "SG-POOL",
+    "KR-POOL",
     "AI-POOL",
     "FALLBACK",
     "PROXY",
@@ -619,6 +618,20 @@ def detect_region(name: str) -> str:
             "\u65e5\u672c",
             "\U0001f1ef\U0001f1f5",
         ),
+        "SG": (
+            r"\bsg\b",
+            "singapore",
+            "\u65b0\u52a0\u5761",
+            "\U0001f1f8\U0001f1ec",
+        ),
+        "KR": (
+            r"\bkr\b",
+            "korea",
+            "south korea",
+            "\u97e9\u56fd",
+            "\u5357\u97e9",
+            "\U0001f1f0\U0001f1f7",
+        ),
         "US": (
             r"\bus\b",
             r"\busa\b",
@@ -627,12 +640,6 @@ def detect_region(name: str) -> str:
             "\u7f8e\u56fd",
             "\u7f8e\u570b",
             "\U0001f1fa\U0001f1f8",
-        ),
-        "SG": (
-            r"\bsg\b",
-            "singapore",
-            "\u65b0\u52a0\u5761",
-            "\U0001f1f8\U0001f1ec",
         ),
         "DE": (
             r"\bde\b",
@@ -684,10 +691,8 @@ def filter_allowed_metrics(
 
 
 def region_bonus(region: str) -> int:
-    if region in {"HK", "SG", "JP"}:
+    if region in {"HK", "JP", "SG", "KR"}:
         return 3
-    if region in {"US", "DE", "NL"}:
-        return 2
     return 1
 
 
@@ -756,7 +761,8 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
     all_names = [item.proxy["name"] for item in metrics]
     hk_names = names_for_region(metrics, "HK")
     jp_names = names_for_region(metrics, "JP")
-    us_names = names_for_region(metrics, "US")
+    sg_names = names_for_region(metrics, "SG")
+    kr_names = names_for_region(metrics, "KR")
     ai_names = low_latency_pool(metrics)
 
     return {
@@ -794,9 +800,16 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
                 "interval": 120,
             },
             {
-                "name": "US-POOL",
+                "name": "SG-POOL",
                 "type": "url-test",
-                "proxies": us_names,
+                "proxies": sg_names,
+                "url": TEST_URL,
+                "interval": 120,
+            },
+            {
+                "name": "KR-POOL",
+                "type": "url-test",
+                "proxies": kr_names,
                 "url": TEST_URL,
                 "interval": 120,
             },
@@ -810,14 +823,14 @@ def build_config(metrics: list[ProxyMetric]) -> dict[str, Any]:
             {
                 "name": "FALLBACK",
                 "type": "fallback",
-                "proxies": ["AUTO-FAST", "HK-POOL", "JP-POOL", "US-POOL"],
+                "proxies": ["AUTO-FAST", "HK-POOL", "JP-POOL", "SG-POOL", "KR-POOL"],
                 "url": TEST_URL,
                 "interval": 120,
             },
             {
                 "name": "PROXY",
                 "type": "select",
-                "proxies": ["AUTO-FAST", "FALLBACK", "HK-POOL", "JP-POOL", "US-POOL"],
+                "proxies": ["AUTO-FAST", "FALLBACK", "HK-POOL", "JP-POOL", "SG-POOL", "KR-POOL"],
             },
         ],
         "rules": [
@@ -863,12 +876,13 @@ def validate_config(config: dict[str, Any]) -> None:
 def print_summary(total_nodes: int, candidates: int, metrics: list[ProxyMetric]) -> None:
     hk_count = sum(1 for item in metrics if item.region == "HK")
     jp_count = sum(1 for item in metrics if item.region == "JP")
-    us_count = sum(1 for item in metrics if item.region == "US")
+    sg_count = sum(1 for item in metrics if item.region == "SG")
+    kr_count = sum(1 for item in metrics if item.region == "KR")
     avg_latency = round(sum(item.latency for item in metrics) / len(metrics), 2) if metrics else 0
     print(f"[SUMMARY] total_nodes={total_nodes}")
     print(f"[SUMMARY] legal_candidates={candidates}")
     print(f"[SUMMARY] passed_latency_test={len(metrics)}")
-    print(f"[SUMMARY] region_HK={hk_count} region_JP={jp_count} region_US={us_count}")
+    print(f"[SUMMARY] region_HK={hk_count} region_JP={jp_count} region_SG={sg_count} region_KR={kr_count}")
     print(f"[SUMMARY] avg_latency_ms={avg_latency}")
     print(f"[SUMMARY] output={OUTPUT_PATH}")
 
