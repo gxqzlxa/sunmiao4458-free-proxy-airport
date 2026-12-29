@@ -48,6 +48,7 @@ ALLOWED_REGIONS = {
 SOURCE_GROUPS = [
     {
         "name": "ripaojiedian",
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
         "fallbacks": [
             "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
@@ -55,6 +56,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "shaoyouvip free",
+        "enabled": False,   # False = 暂时禁用；以后改成 True 恢复
         "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
         "fallbacks": [
             "https://d.zrfme.com/vless-all",
@@ -62,6 +64,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "Barabama FreeNodes-datiya",
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
         "fallbacks": [
             "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
@@ -69,6 +72,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "zhuhaiuk free-nodes",
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
@@ -76,6 +80,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "snakem982",
+        "enabled": False,
         "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json",
