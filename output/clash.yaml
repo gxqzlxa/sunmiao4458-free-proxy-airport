@@ -7,7 +7,7 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7
-generated-at: '2026-12-29T04:12:36.709021+00:00'
+generated-at: '2026-12-29T04:28:51.327966+00:00'
 proxies:
 - name: 🇸🇬 新加坡3
   server: 91.124.168.7
@@ -24,6 +24,66 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
+  udp: true
+- name: 🇯🇵 日本5
+  server: 139.162.91.209
+  port: 443
+  type: vless
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
+    short-id: 83fcd6d1
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本1
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本3
+  server: 139.162.91.182
+  port: 443
+  type: vless
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
   udp: true
 - name: 🇸🇬 新加坡 2
   server: 91.124.168.6
@@ -62,35 +122,57 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
+- name: 🇺🇸 美国
+  server: 172.235.51.71
+  port: 443
+  type: vless
+  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8
+    short-id: 4bf84b30
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
 proxy-groups:
 - name: AUTO-FAST
   type: url-test
   proxies:
   - 🇸🇬 新加坡3
+  - 🇯🇵 日本5
+  - 🇯🇵 日本1
+  - 🇯🇵 日本3
   - 🇸🇬 新加坡 2
   - 🇸🇬 新加坡2
   - 🇺🇸 美国5
   - 🇺🇸 美国4
+  - 🇺🇸 美国
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: HK-POOL
   type: url-test
   proxies:
   - 🇸🇬 新加坡3
+  - 🇯🇵 日本5
+  - 🇯🇵 日本1
+  - 🇯🇵 日本3
   - 🇸🇬 新加坡 2
-  - 🇸🇬 新加坡2
-  - 🇺🇸 美国5
-  - 🇺🇸 美国4
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: JP-POOL
   type: url-test
   proxies:
-  - 🇸🇬 新加坡3
-  - 🇸🇬 新加坡 2
-  - 🇸🇬 新加坡2
-  - 🇺🇸 美国5
-  - 🇺🇸 美国4
+  - 🇯🇵 日本5
+  - 🇯🇵 日本1
+  - 🇯🇵 日本3
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: US-POOL
@@ -98,6 +180,7 @@ proxy-groups:
   proxies:
   - 🇺🇸 美国5
   - 🇺🇸 美国4
+  - 🇺🇸 美国
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: AI-POOL
@@ -108,6 +191,10 @@ proxy-groups:
   - 🇸🇬 新加坡2
   - 🇸🇬 新加坡 2
   - 🇸🇬 新加坡3
+  - 🇯🇵 日本5
+  - 🇯🇵 日本1
+  - 🇯🇵 日本3
+  - 🇺🇸 美国
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
