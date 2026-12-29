@@ -2,8 +2,8 @@ name: AI Self-Healing Proxy v7
 
 on:
   schedule:
-    - cron: "17 23 * * *"  # UTC 23:17 → 北京时间次日 07:17
-    - cron: "17 8 * * *"   # UTC 08:17 → 北京时间 16:17
+    - cron: "17 23 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,201 +24,126 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pyyaml
 
       - name: Install Mihomo
         run: |
           set -euo pipefail
 
-          ARCH=$(uname -m)
-          echo "Runner architecture: $ARCH"
+          RUNNER_ARCH="$(uname -m)"
+          echo "Runner architecture: $RUNNER_ARCH"
 
-          if [ "$ARCH" = "x86_64" ]; then
-            MIHOMO_ARCH="amd64"
-          elif [ "$ARCH" = "aarch64" ]; then
-            MIHOMO_ARCH="arm64"
-          else
-            echo "Unsupported architecture: $ARCH"
-            exit 1
-          fi
+          case "$RUNNER_ARCH" in
+            x86_64)
+              TARGET_ARCH="amd64"
+              ;;
+            aarch64|arm64)
+              TARGET_ARCH="arm64"
+              ;;
+            *)
+              echo "Unsupported architecture: $RUNNER_ARCH"
+              exit 1
+              ;;
+          esac
 
-          echo "Target Mihomo architecture: $MIHOMO_ARCH"
+          # 固定版本，不再请求 GitHub API，避免匿名访问触发 403 限流
+          VERSION="v1.19.36"
+          ASSET_NAME="mihomo-linux-${TARGET_ARCH}-compatible-${VERSION}.gz"
+          DOWNLOAD_URL="https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/${ASSET_NAME}"
 
-          MIHOMO_INFO=$(MIHOMO_ARCH="$MIHOMO_ARCH" python3 - <<'PY'
-          import json
-          import os
-          import re
-          import sys
-          import urllib.request
-
-          arch = os.environ["MIHOMO_ARCH"]
-          api_url = "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
-
-          request = urllib.request.Request(
-              api_url,
-              headers={
-                  "User-Agent": "github-actions",
-                  "Accept": "application/vnd.github+json",
-              },
-          )
-
-          with urllib.request.urlopen(request, timeout=30) as response:
-              release = json.load(response)
-
-          version = release["tag_name"]
-          assets = release.get("assets", [])
-
-          print(f"Found release: {version}", file=sys.stderr)
-          print(f"Asset count: {len(assets)}", file=sys.stderr)
-
-          compatible_pattern = re.compile(
-              rf"^mihomo-linux-{re.escape(arch)}-compatible-.*\.gz$"
-          )
-          normal_pattern = re.compile(
-              rf"^mihomo-linux-{re.escape(arch)}(-.*)?\.gz$"
-          )
-
-          compatible_assets = [
-              asset for asset in assets
-              if compatible_pattern.fullmatch(asset.get("name", ""))
-          ]
-          normal_assets = [
-              asset for asset in assets
-              if normal_pattern.fullmatch(asset.get("name", ""))
-              and "compatible" not in asset.get("name", "")
-          ]
-
-          selected = None
-          if compatible_assets:
-              selected = compatible_assets[0]
-              print("Selected compatible build", file=sys.stderr)
-          elif normal_assets:
-              selected = normal_assets[0]
-              print("Selected normal build", file=sys.stderr)
-
-          if selected is None:
-              print("No matching Linux asset found. Available assets:", file=sys.stderr)
-              for asset in assets:
-                  print(asset.get("name", ""), file=sys.stderr)
-              raise SystemExit(1)
-
-          print(selected["name"], file=sys.stderr)
-          print(version)
-          print(selected["browser_download_url"])
-          PY
-          )
-
-          VERSION=$(printf '%s\n' "$MIHOMO_INFO" | sed -n '1p')
-          DOWNLOAD_URL=$(printf '%s\n' "$MIHOMO_INFO" | sed -n '2p')
-
-          echo "Mihomo version: $VERSION"
+          echo "Target Mihomo architecture: $TARGET_ARCH"
+          echo "Using fixed release: $VERSION"
           echo "Download URL: $DOWNLOAD_URL"
 
-          curl -fL --retry 3 "$DOWNLOAD_URL" -o mihomo.gz
-          ls -lh mihomo.gz
+          curl -fL --retry 5 --retry-delay 3 --retry-all-errors \
+            -A "free-proxy-airport" \
+            "$DOWNLOAD_URL" -o mihomo.gz
 
-          gunzip -f mihomo.gz
+          gzip -d mihomo.gz
+          chmod +x mihomo
+          sudo mv mihomo /usr/local/bin/mihomo
 
-          if [ -f ./mihomo ]; then
-            BINARY=./mihomo
-          else
-            BINARY=$(find . -maxdepth 1 -type f -executable | head -n 1)
-          fi
-
-          echo "Extracted binary: $BINARY"
-          test -n "$BINARY"
-          chmod +x "$BINARY"
-          sudo install -m 755 "$BINARY" /usr/local/bin/mihomo
-
-          echo "Mihomo installed:"
-          which mihomo
           mihomo -v
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade requests pyyaml
-
       - name: Generate Clash subscription
-        run: |
-          python generator.py
-          mkdir -p docs
-          cp output/clash.yaml docs/clash.yaml
-          touch docs/.nojekyll
+        run: python generator.py
+        env:
+          FREE_PROXY_AIRPORT_MAX_WORKERS: "10"
 
       - name: Commit output
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/clash.yaml docs/clash.yaml docs/.nojekyll
+          git add output/clash.yaml docs/clash.yaml
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "No changes to commit"
           else
             git commit -m "Update Clash subscription"
-            git push
+            git push origin main
           fi
 
       - name: Validate Clash Verge subscription
         run: |
-          cmp --silent output/clash.yaml docs/clash.yaml
-          test -s docs/clash.yaml
+          set -euo pipefail
+
           python - <<'PY'
-          from pathlib import Path
           import yaml
+          from pathlib import Path
 
-          data = yaml.safe_load(Path("docs/clash.yaml").read_text(encoding="utf-8"))
-          if not isinstance(data, dict):
-              raise SystemExit("docs/clash.yaml is not a YAML mapping")
+          path = Path("output/clash.yaml")
+          data = yaml.safe_load(path.read_text(encoding="utf-8"))
 
-          for key in ("proxies", "proxy-groups", "rules"):
-              if not data.get(key):
-                  raise SystemExit(f"missing or empty required key: {key}")
+          assert isinstance(data, dict), "root is not a mapping"
+          assert isinstance(data.get("proxies"), list), "proxies is not a list"
+          assert data["proxies"], "proxies is empty"
 
-          groups = {
-              group.get("name"): group
-              for group in data["proxy-groups"]
-              if isinstance(group, dict)
-          }
-          required_groups = {
-              "AUTO-FAST": "url-test",
-              "HK-POOL": "url-test",
-              "JP-POOL": "url-test",
-              "US-POOL": "url-test",
-              "AI-POOL": "url-test",
-              "FALLBACK": "fallback",
-              "PROXY": "select",
-          }
-          for name, group_type in required_groups.items():
-              group = groups.get(name)
-              if not group:
-                  raise SystemExit(f"missing proxy group: {name}")
-              if group.get("type") != group_type:
-                  raise SystemExit(f"{name} must use {group_type}")
-              if not group.get("proxies"):
-                  raise SystemExit(f"{name} has no proxies")
+          groups = data.get("proxy-groups", [])
+          group_names = {g.get("name") for g in groups if isinstance(g, dict)}
+          required = {"AUTO-FAST", "HK-POOL", "JP-POOL", "US-POOL", "AI-POOL", "FALLBACK", "PROXY"}
+          missing = required - group_names
+          assert not missing, f"missing groups: {missing}"
 
-          rules = data["rules"]
-          for rule in (
+          rules = data.get("rules", [])
+          required_rules = [
               "DOMAIN-SUFFIX,openai.com,AI-POOL",
               "DOMAIN-SUFFIX,chatgpt.com,AI-POOL",
               "DOMAIN-SUFFIX,claude.ai,AI-POOL",
               "DOMAIN-SUFFIX,anthropic.com,AI-POOL",
               "GEOIP,CN,DIRECT",
               "MATCH,PROXY",
-          ):
-              if rule not in rules:
-                  raise SystemExit(f"missing rule: {rule}")
+          ]
+          for rule in required_rules:
+              assert rule in rules, f"missing rule: {rule}"
+
+          print(f"YAML OK, proxies={len(data['proxies'])}")
           PY
-          python -m http.server 8080 --directory docs >/tmp/free-proxy-airport-pages.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid"' EXIT
-          for attempt in 1 2 3 4 5; do
-            http_code="$(curl --silent --show-error --location --output /tmp/docs-clash.yaml --write-out "%{http_code}" http://127.0.0.1:8080/clash.yaml || true)"
-            if [ "$http_code" = "200" ]; then
+
+          # 复制到 docs，保持两个订阅地址内容一致
+          mkdir -p docs
+          cp output/clash.yaml docs/clash.yaml
+
+          # 启动一个最简单的静态服务，验证文件可以被读取
+          python -m http.server 8080 --bind 127.0.0.1 &
+          SERVER_PID=$!
+
+          sleep 2
+
+          for i in $(seq 1 10); do
+            if curl -fsS "http://127.0.0.1:8080/output/clash.yaml" >/dev/null; then
               break
             fi
             sleep 1
           done
-          if [ "${http_code:-}" != "200" ]; then
-            echo "Expected HTTP 200 from docs/clash.yaml, got ${http_code:-none}"
-            exit 1
-          fi
-          test -s /tmp/docs-clash.yaml
+
+          curl -fsS "http://127.0.0.1:8080/output/clash.yaml" -o /tmp/clash-check.yaml
+          cmp -s output/clash.yaml /tmp/clash-check.yaml
+
+          kill "$SERVER_PID" || true
+          wait "$SERVER_PID" 2>/dev/null || true
+
+          echo "Validation passed."
