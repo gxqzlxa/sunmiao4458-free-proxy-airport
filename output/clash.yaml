@@ -7,14 +7,8 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7
-generated-at: '2026-12-29T01:37:16.223992+00:00'
+generated-at: '2026-12-29T02:20:06.478917+00:00'
 proxies:
-- name: 🇯🇵JP_1|1009KB/s
-  password: EGJDy5Kg
-  port: 42000
-  server: 103.248.150.66
-  type: socks5
-  username: paZFN3JA
 - name: 🇯🇵 日本2|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -27,23 +21,6 @@ proxies:
   servername: prem.pythoncdn.com
   client-fingerprint: chrome
   network: tcp
-  udp: true
-- name: 🇭🇰 香港 | HKG 2
-  server: 47.86.198.75
-  port: 80
-  type: vmess
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: 0
-  cipher: auto
-  tls: false
-  alpn:
-  - ''
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
   udp: true
 - name: 🇸🇬 新加坡3
   server: 91.124.168.7
@@ -90,13 +67,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇭🇰HK_1|1.4MB/s
-  password: pLBgZ2mOWDopvTI6CUWu5ZkI
-  port: 31003
-  server: 2.26.204.46
-  skip-cert-verify: true
-  type: socks5
-  username: socks
 - name: 🇭🇰 香港|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -110,12 +80,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: SG - zhuhai.uk
-  type: http
-  server: 213.35.107.110
-  port: 443
-  tls: true
-  skip-cert-verify: true
 - name: 🇯🇵 日本5|@ripaojiedian
   server: 107.148.1.50
   port: 443
@@ -132,33 +96,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇸🇬 新加坡 | SGP 3
-  server: of.interviewpig.xyz
-  port: 443
-  type: vless
-  uuid: 35d4f917-83ff-479e-97f1-a8c83778c33d
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: of.interviewpig.xyz
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇸🇬 新加坡 | SGP
-  server: 138.2.102.168
-  port: 45119
-  type: vless
-  uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
-  tls: false
-  packet-encoding: xudp
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 138.2.102.168
-  udp: true
 - name: 🇸🇬 新加坡 2
   server: 91.124.168.6
   port: 11371
@@ -169,6 +106,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
+  udp: true
+- name: 🇸🇬 新加坡|@ripaojiedian
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - name: 🇸🇬 新加坡3|@ripaojiedian
   server: 129.150.32.12
@@ -184,19 +134,6 @@ proxies:
     headers:
       Host: 129.150.32.12
     v2ray-http-upgrade: false
-  udp: true
-- name: 🇸🇬 新加坡|@ripaojiedian
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
   udp: true
 - name: 🇸🇬 新加坡2|@ripaojiedian
   server: 107.149.188.208
@@ -220,15 +157,6 @@ proxies:
   port: 21467
   uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92
   network: ws
-- name: 🇸🇬 新加坡 | SGP 2
-  server: 13.212.57.108
-  port: 443
-  type: hysteria2
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  fingerprint: C1:FD:40:94:1F:91:9B:5C:78:96:24:40:97:F2:2D:9D:95:8E:62:5C:D9:58:B7:5F:34:CC:FA:42:18:1F:50:B2
-  sni: www.bing.com
-  skip-cert-verify: true
 - name: 🇸🇬 新加坡2
   server: 91.124.168.9
   port: 19999
@@ -248,42 +176,6 @@ proxies:
   servername: prem.pythoncdn.com
   client-fingerprint: chrome
   network: tcp
-  udp: true
-- name: 🇺🇸US_17|2.9MB/s
-  password: 'null'
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_10|2.2MB/s
-  password: 'null'
-  port: 9002
-  server: 138.199.35.201
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇳🇱 荷兰 | NLD 7
-  server: speedtest.velaroorts.ir
-  port: 443
-  type: vless
-  uuid: 91354a25-a7d5-4e9e-a8b1-7dcefe17d148
-  tls: true
-  alpn:
-  - h2
-  servername: speedtest.velaroorts.ir
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /tulip
-    host: speedtest.velaroorts.ir
-    mode: stream-one
-    no-grpc-header: true
-    x-padding-bytes: 100-1000
   udp: true
 - name: US - zhuhai.uk 17
   type: vless
@@ -321,33 +213,15 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇺🇸 美国 | USA 11
-  server: 137.175.82.42
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 🇺🇸US_26|2.3MB/s
-  port: 443
-  server: 3.224.225.34
-  skip-cert-verify: true
-  tls: true
+- name: US - zhuhai.uk 11
   type: http
-  udp: true
-- name: 🇺🇸US_12|3.3MB/s
-  port: 443
-  server: 64.98.50.100
-  skip-cert-verify: true
+  server: 138.199.35.215
+  port: 9002
+  username: 'null'
+  password: 'null'
   tls: true
-  type: http
-  udp: true
+  sni: 138.199.35.215
+  skip-cert-verify: true
 - name: DE - zhuhai.uk
   type: http
   server: 158.173.154.5
@@ -355,52 +229,6 @@ proxies:
   tls: true
   sni: 158.173.154.5
   skip-cert-verify: true
-- name: 🇺🇸 美国 | USA 9
-  server: 151.101.65.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: barbered-mattocks.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: barbered-mattocks.video-streams.org
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: 🇺🇸US_27|1.4MB/s
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.20
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-- name: 🇺🇸 美国 | USA 8
-  server: 69.63.214.118
-  port: 8880
-  type: vmess
-  uuid: ec2070f7-407a-4b6a-9241-6805539ef817
-  alterId: 0
-  cipher: auto
-  tls: false
-  alpn:
-  - ''
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /ec2070f7-407a-4b6a-9241-6805539ef817-vm
-    headers:
-      Host: www.bing.com
-  udp: true
 - name: 🇩🇪 德国2|@ripaojiedian
   server: 47.254.173.61
   port: 443
@@ -417,22 +245,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: US - zhuhai.uk 03
-  type: http
-  server: 138.199.35.198
-  port: 9002
-  username: 'null'
-  password: None
-  tls: true
-  sni: 138.199.35.198
-  skip-cert-verify: true
-- name: 🇺🇸US_29|1.0MB/s
-  password: 75bPoRcB
-  port: 62000
-  server: 216.132.114.27
-  skip-cert-verify: true
-  type: socks5
-  username: JzufiJ62
 - name: US - zhuhai.uk 18
   type: vless
   server: piracy-android.video-streams.org
@@ -447,118 +259,15 @@ proxies:
     path: /ws
     headers:
       Host: piracy-android.video-streams.org
-- name: 🇺🇸US_9|1.0MB/s
-  port: 9002
-  server: 138.199.35.209
-  skip-cert-verify: true
-  tls: true
+- name: US - zhuhai.uk 03
   type: http
-  udp: true
-- name: 🇳🇱 荷兰 | NLD
-  server: api.ferrin.uk
-  port: 443
-  type: vless
-  uuid: a7eb55b9-4309-4c82-a50b-913ea60afa58
-  tls: true
-  alpn:
-  - h2
-  servername: a7eb55b9.ferrin.uk
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: api.ferrin.uk
-    mode: auto
-  udp: true
-- name: 🇳🇱 荷兰 | NLD 4
-  server: 164.37.224.249
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  servername: 80cb66x.nl13.h1clayd.click
-  client-fingerprint: qq
-  network: xhttp
-  xhttp-opts:
-    path: /d610f026b146
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-  udp: true
-- name: 🇺🇸US_30|4.7MB/s
-  network: ws
-  port: 80
-  server: www.hcaptcha.com
-  servername: www.hcaptcha.com
-  type: vless
-  udp: true
-  uuid: 42c5efc2-9479-49c3-8f4a-88855427cb0c
-  ws-opts:
-    headers:
-      Host: worker3.cipek2755.workers.dev
-      User-Agent: Mozilla/5.0 (Linux; Android 6.0.1; vivo 1603 Build/MMB29M) AppleWebKit/537.36
-        (KHTML, like Gecko) Chrome/58.0.3029.83 Mobile Safari/537.36
-    path: /LOGZPldfDGZEtuMh?ed=2560
-  xudp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  name: 🇺🇸US_1|1.2MB/s
-  port: 35678
-  protocol: udp
-  server: 204.202.24.22
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20
-- name: 🇺🇸US_19|2.0MB/s
-  password: 'null'
+  server: 138.199.35.198
   port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
   username: 'null'
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 🇺🇸US_14|1.3MB/s
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 11
-- name: 🇺🇸 美国 | USA 16
-  server: joyfuller-altruists.quick-cdn.net
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: joyfuller-altruists.quick-cdn.net
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: joyfuller-altruists.quick-cdn.net
-  udp: true
-- name: 🇺🇸US_16|1.9MB/s
   password: None
-  port: 9002
-  server: 138.199.35.207
-  skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
+  sni: 138.199.35.198
+  skip-cert-verify: true
 - name: 🇺🇸 美国4|@ripaojiedian
   server: 151.101.1.242
   port: 443
@@ -576,45 +285,6 @@ proxies:
       Host: anecdotal-part.video-streams.org
     v2ray-http-upgrade: false
   udp: true
-- name: 🇺🇸 美国 | USA 3
-  server: 45.43.206.43
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇩🇪 德国 | DEU 3
-  server: 151.242.31.125
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸 美国 | USA 6
-  server: 151.101.21.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: imaginary-warren.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: imaginary-warren.video-streams.org
-  udp: true
 - name: US - zhuhai.uk 05
   type: http
   server: 138.199.35.216
@@ -622,98 +292,6 @@ proxies:
   tls: true
   sni: 138.199.35.216
   skip-cert-verify: true
-- name: 🇺🇸 美国 | USA 7
-  server: 137.175.82.43
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 🇺🇸US_25|3.4MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.211
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸 美国 | USA 4
-  server: 137.175.82.41
-  port: 25674
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- client-fingerprint: chrome
-  encryption: none
-  name: 🇺🇸US_4|3.8MB/s
-  network: ws
-  port: 443
-  server: 104.18.155.229
-  servername: www.genflix.co.id.r3xxe.eu.cc
-  tls: true
-  type: vless
-  udp: true
-  uuid: 42026ed0-7d74-4585-8e46-0fe6aa4d665a
-  ws-opts:
-    headers:
-      Host: www.genflix.co.id.r3xxe.eu.cc
-      User-Agent: Mozilla/5.0 (Linux; Android 5.1; A1601 Build/LMY47I) AppleWebKit/537.36
-        (KHTML, like Gecko) Chrome/52.0.2743.98 Mobile Safari/537.36
-    path: /au-do
-  xudp: true
-- name: 🇩🇪 德国 | DEU 5
-  server: 35.180.134.33
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  udp: true
-- name: 🇺🇸US_2|1.6MB/s
-  network: ws
-  port: 52709
-  server: 129.146.20.52
-  tls: false
-  type: vless
-  udp: true
-  uuid: 53f28446-c866-4e3a-ba8e-be9e888d90a8
-  ws-opts:
-    headers:
-      Host: 129.146.20.52
-    path: /
-- name: 🇺🇸US_21|2.5MB/s
-  port: 9002
-  server: 138.199.35.198
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸 美国 | USA 5
-  server: 137.175.82.41
-  port: 25672
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: NL - zhuhai.uk
   type: http
   server: 161.129.60.66
@@ -721,47 +299,12 @@ proxies:
   tls: true
   sni: 161.129.60.66
   skip-cert-verify: true
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: 🇺🇸US_28|1.8MB/s
-  network: raw
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 45.43.206.43
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  xudp: true
-- name: 🇺🇸 美国 | USA
-  server: 38.174.184.194
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: NL - zhuhai.uk 02
   type: http
   server: 149.36.51.173
   port: 9443
   tls: true
   skip-cert-verify: true
-- name: 🇺🇸US_22|3.3MB/s
-  port: 9002
-  server: 138.199.35.215
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: US - zhuhai.uk 06
   type: http
   server: 138.199.35.220
@@ -770,92 +313,9 @@ proxies:
   password: 'null'
   tls: true
   skip-cert-verify: true
-- name: 🇺🇸 美国 | USA 10
-  server: 38.174.184.195
-  port: 25674
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 🇩🇪 德国 | DEU 11
-  server: 45.92.160.85
-  port: 8443
-  type: hysteria2
-  password: 1Bao3iudBk7TXRea
-  auth: 1Bao3iudBk7TXRea
-  sni: ru4-selfsni-node.nekopass.ru
-  skip-cert-verify: true
-  alpn:
-  - h3
-- name: 🇩🇪 德国 | DEU 8
-  server: zhenti.zalize.com
-  port: 443
-  type: vless
-  uuid: 97ff65fa-ce80-42ed-b546-1514829c4ce1
-  tls: true
-  encryption: mlkem768x25519plus.native.0rtt.L5jXw-7wN-AfP8yL2ZAcXrjC-ExaHJuPnOB6Q2p6BTg
-  servername: ded1.ircdn.lat
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /30262/api
-    headers:
-      Host: ded1.ircdn.lat
-    v2ray-http-upgrade: true
-  udp: true
-- name: 🇺🇸US_23|1.0MB/s
-  port: 9002
-  server: 138.199.35.213
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_8|3.1MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.195
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_20|2.9MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_24|2.5MB/s
-  password: 'null'
-  port: 9002
-  server: 138.199.35.215
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
 - name: 🇺🇸 美国4
   server: 188.208.49.15
   port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇩🇪 德国 | DEU 14
-  server: 64.204.147.80
-  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -872,210 +332,17 @@ proxies:
   sni: qwec35.sadmartini.com
   skip-cert-verify: true
   udp: true
-- name: 🇺🇸 美国 | USA 17
-  server: 204.202.24.21
-  port: 35678
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 🇩🇪 德国 | DEU 4
-  server: grs3.camellora1.ir
-  port: 80
-  type: vless
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  tls: false
-  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /api/v1/stream
-    headers:
-      Host:
-      - tgju.org
-  udp: true
-- client-fingerprint: chrome
-  name: 🇺🇸US_3|2.5MB/s
-  network: ws
-  port: 443
-  server: www.zzh9.cc.cd
-  servername: www.zzh9.cc.cd
-  tls: true
-  type: vless
-  udp: true
-  uuid: cf2f070b-5bac-4fed-8e93-73b29eae513f
-  ws-opts:
-    headers:
-      Host: www.zzh9.cc.cd
-      User-Agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko)
-        Chrome/39.0.2171.95 Safari/537.36
-    path: /
-  xudp: true
-- name: 🇳🇱 荷兰 | NLD 6
-  server: 79.182.39.16
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: jIRVNEf9SpuWP2nJrAbHGGIUnfzOmwZZlrNGw-Y-O2Q
-    short-id: 2d2598d60447a967
-  servername: e60833x.nl7.h1clayd.click
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /d20896a4ce30
-    host: e60833x.nl7.h1clayd.click
-    mode: auto
-  udp: true
 - name: US - zhuhai.uk
   type: http
   server: fan.365747.xyz
   port: 443
   username: bnVsbDpudWxs
   tls: true
-- name: 🇺🇸US_18|2.9MB/s
-  port: 9002
-  server: 138.199.35.205
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇳🇱 荷兰 | NLD 2
-  server: 13.141.36.33
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  servername: 80cb66x.nl13.h1clayd.click
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /d610f026b146
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-  udp: true
-- name: 🇩🇪 德国 | DEU 9
-  server: 64.204.147.233
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸US_15|2.0MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.202
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: 🇺🇸 美国1|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
   type: vless
   uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0391
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇺🇸 美国 | USA 14
-  server: 199.232.153.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: anecdotal-part.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: anecdotal-part.video-streams.org
-  udp: true
-- name: US - zhuhai.uk 02
-  type: http
-  server: 104.36.250.217
-  port: 443
-  tls: true
-  sni: 104.36.250.217
-  skip-cert-verify: true
-- name: 🇺🇸US_13|2.9MB/s|R002-260618
-  port: 9002
-  server: 138.199.35.220
-  skip-cert-verify: true
-  sni: 138.199.35.220
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-- name: 🇺🇸US_11|2.8MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.210
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- alpn:
-  - h3
-  auth_str: dongtaiwang.com
-  down: '55'
-  name: 🇺🇸US_32|1.3MB/s
-  obfs: ''
-  port: 45678
-  protocol: ''
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: '11'
-- name: 🇺🇸US_7|1.7MB/s
-  password: None
-  port: 9002
-  server: 138.199.35.214
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸 美国 | USA 18
-  server: 188.114.97.6
-  port: 2083
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-  udp: true
-- name: 🇩🇪 德国|@ripaojiedian
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0633
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -1098,70 +365,6 @@ proxies:
     path: /ws
     headers:
       Host: piracy-android.video-streams.org
-- client-fingerprint: chrome
-  encryption: none
-  name: 🇺🇸US_31|2.7MB/s
-  network: ws
-  port: 443
-  server: 66.154.108.187
-  servername: v5-4b5.pages.dev
-  tls: true
-  type: vless
-  udp: true
-  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-  ws-opts:
-    headers:
-      Host: v5-4b5.pages.dev
-      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like
-        Gecko) Chrome/48.0.2564.116 Safari/537.36
-    path: /
-  xudp: true
-- name: 🇩🇪 德国 | DEU 12
-  server: 64.204.147.134
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 🇺🇸 美国 | USA 12
-  server: 137.175.82.41
-  port: 25671
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 100
-  name: 🇺🇸US_5|1.0MB/s
-  port: 35678
-  protocol: udp
-  server: 204.202.24.20
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 100
-- name: 🇺🇸US_6|2.9MB/s|R002-260618
-  port: 443
-  server: 68.235.56.59
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - name: US - zhuhai.uk 10
   type: http
   server: 84.233.159.193
@@ -1175,139 +378,56 @@ proxies:
   tls: true
   sni: 149.36.50.1
   skip-cert-verify: true
-- name: 🇩🇪 德国 | DEU 10
-  server: 64.204.147.98
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
 proxy-groups:
 - name: AUTO-FAST
   type: url-test
   proxies:
-  - 🇯🇵JP_1|1009KB/s
   - 🇯🇵 日本2|@ripaojiedian
-  - 🇭🇰 香港 | HKG 2
   - 🇸🇬 新加坡3
   - 🇭🇰 香港2|@ripaojiedian
   - 🇭🇰 香港3|@ripaojiedian
-  - 🇭🇰HK_1|1.4MB/s
   - 🇭🇰 香港|@ripaojiedian
-  - SG - zhuhai.uk
   - 🇯🇵 日本5|@ripaojiedian
-  - 🇸🇬 新加坡 | SGP 3
-  - 🇸🇬 新加坡 | SGP
   - 🇸🇬 新加坡 2
-  - 🇸🇬 新加坡3|@ripaojiedian
   - 🇸🇬 新加坡|@ripaojiedian
+  - 🇸🇬 新加坡3|@ripaojiedian
   - 🇸🇬 新加坡2|@ripaojiedian
   - JP - zhuhai.uk
-  - 🇸🇬 新加坡 | SGP 2
   - 🇸🇬 新加坡2
   - 🇯🇵 日本1|@ripaojiedian
-  - 🇺🇸US_17|2.9MB/s
-  - 🇺🇸US_10|2.2MB/s
-  - 🇳🇱 荷兰 | NLD 7
   - US - zhuhai.uk 17
   - US - zhuhai.uk 09
   - US - zhuhai.uk 07
-  - 🇺🇸 美国 | USA 11
-  - 🇺🇸US_26|2.3MB/s
-  - 🇺🇸US_12|3.3MB/s
+  - US - zhuhai.uk 11
   - DE - zhuhai.uk
-  - 🇺🇸 美国 | USA 9
-  - 🇺🇸US_27|1.4MB/s
-  - 🇺🇸 美国 | USA 8
   - 🇩🇪 德国2|@ripaojiedian
-  - US - zhuhai.uk 03
-  - 🇺🇸US_29|1.0MB/s
   - US - zhuhai.uk 18
-  - 🇺🇸US_9|1.0MB/s
-  - 🇳🇱 荷兰 | NLD
-  - 🇳🇱 荷兰 | NLD 4
-  - 🇺🇸US_30|4.7MB/s
-  - 🇺🇸US_1|1.2MB/s
-  - 🇺🇸US_19|2.0MB/s
-  - 🇺🇸US_14|1.3MB/s
-  - 🇺🇸 美国 | USA 16
-  - 🇺🇸US_16|1.9MB/s
+  - US - zhuhai.uk 03
   - 🇺🇸 美国4|@ripaojiedian
-  - 🇺🇸 美国 | USA 3
-  - 🇩🇪 德国 | DEU 3
-  - 🇺🇸 美国 | USA 6
   - US - zhuhai.uk 05
-  - 🇺🇸 美国 | USA 7
-  - 🇺🇸US_25|3.4MB/s
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸US_4|3.8MB/s
-  - 🇩🇪 德国 | DEU 5
-  - 🇺🇸US_2|1.6MB/s
-  - 🇺🇸US_21|2.5MB/s
-  - 🇺🇸 美国 | USA 5
   - NL - zhuhai.uk
-  - 🇺🇸US_28|1.8MB/s
-  - 🇺🇸 美国 | USA
   - NL - zhuhai.uk 02
-  - 🇺🇸US_22|3.3MB/s
   - US - zhuhai.uk 06
-  - 🇺🇸 美国 | USA 10
-  - 🇩🇪 德国 | DEU 11
-  - 🇩🇪 德国 | DEU 8
-  - 🇺🇸US_23|1.0MB/s
-  - 🇺🇸US_8|3.1MB/s
-  - 🇺🇸US_20|2.9MB/s
-  - 🇺🇸US_24|2.5MB/s
   - 🇺🇸 美国4
-  - 🇩🇪 德国 | DEU 14
   - 🇺🇸 美国5|@ripaojiedian
-  - 🇺🇸 美国 | USA 17
-  - 🇩🇪 德国 | DEU 4
-  - 🇺🇸US_3|2.5MB/s
-  - 🇳🇱 荷兰 | NLD 6
   - US - zhuhai.uk
-  - 🇺🇸US_18|2.9MB/s
-  - 🇳🇱 荷兰 | NLD 2
-  - 🇩🇪 德国 | DEU 9
-  - 🇺🇸US_15|2.0MB/s
   - 🇺🇸 美国1|@ripaojiedian
-  - 🇺🇸 美国 | USA 14
-  - US - zhuhai.uk 02
-  - 🇺🇸US_13|2.9MB/s|R002-260618
-  - 🇺🇸US_11|2.8MB/s
-  - 🇺🇸US_32|1.3MB/s
-  - 🇺🇸US_7|1.7MB/s
-  - 🇺🇸 美国 | USA 18
-  - 🇩🇪 德国|@ripaojiedian
   - US - zhuhai.uk 14
-  - 🇺🇸US_31|2.7MB/s
-  - 🇩🇪 德国 | DEU 12
-  - 🇺🇸 美国 | USA 12
-  - 🇺🇸US_5|1.0MB/s
-  - 🇺🇸US_6|2.9MB/s|R002-260618
   - US - zhuhai.uk 10
   - DE - zhuhai.uk 02
-  - 🇩🇪 德国 | DEU 10
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: HK-POOL
   type: url-test
   proxies:
-  - 🇭🇰 香港 | HKG 2
   - 🇭🇰 香港2|@ripaojiedian
   - 🇭🇰 香港3|@ripaojiedian
-  - 🇭🇰HK_1|1.4MB/s
   - 🇭🇰 香港|@ripaojiedian
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: JP-POOL
   type: url-test
   proxies:
-  - 🇯🇵JP_1|1009KB/s
   - 🇯🇵 日本2|@ripaojiedian
   - 🇯🇵 日本5|@ripaojiedian
   - JP - zhuhai.uk
@@ -1317,93 +437,32 @@ proxy-groups:
 - name: US-POOL
   type: url-test
   proxies:
-  - 🇺🇸US_17|2.9MB/s
-  - 🇺🇸US_10|2.2MB/s
   - US - zhuhai.uk 17
   - US - zhuhai.uk 09
   - US - zhuhai.uk 07
-  - 🇺🇸 美国 | USA 11
-  - 🇺🇸US_26|2.3MB/s
-  - 🇺🇸US_12|3.3MB/s
-  - 🇺🇸 美国 | USA 9
-  - 🇺🇸US_27|1.4MB/s
-  - 🇺🇸 美国 | USA 8
-  - US - zhuhai.uk 03
-  - 🇺🇸US_29|1.0MB/s
+  - US - zhuhai.uk 11
   - US - zhuhai.uk 18
-  - 🇺🇸US_9|1.0MB/s
-  - 🇺🇸US_30|4.7MB/s
-  - 🇺🇸US_1|1.2MB/s
-  - 🇺🇸US_19|2.0MB/s
-  - 🇺🇸US_14|1.3MB/s
-  - 🇺🇸 美国 | USA 16
-  - 🇺🇸US_16|1.9MB/s
+  - US - zhuhai.uk 03
   - 🇺🇸 美国4|@ripaojiedian
-  - 🇺🇸 美国 | USA 3
-  - 🇺🇸 美国 | USA 6
   - US - zhuhai.uk 05
-  - 🇺🇸 美国 | USA 7
-  - 🇺🇸US_25|3.4MB/s
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸US_4|3.8MB/s
-  - 🇺🇸US_2|1.6MB/s
-  - 🇺🇸US_21|2.5MB/s
-  - 🇺🇸 美国 | USA 5
-  - 🇺🇸US_28|1.8MB/s
-  - 🇺🇸 美国 | USA
-  - 🇺🇸US_22|3.3MB/s
   - US - zhuhai.uk 06
-  - 🇺🇸 美国 | USA 10
-  - 🇺🇸US_23|1.0MB/s
-  - 🇺🇸US_8|3.1MB/s
-  - 🇺🇸US_20|2.9MB/s
-  - 🇺🇸US_24|2.5MB/s
   - 🇺🇸 美国4
   - 🇺🇸 美国5|@ripaojiedian
-  - 🇺🇸 美国 | USA 17
-  - 🇺🇸US_3|2.5MB/s
   - US - zhuhai.uk
-  - 🇺🇸US_18|2.9MB/s
-  - 🇺🇸US_15|2.0MB/s
   - 🇺🇸 美国1|@ripaojiedian
-  - 🇺🇸 美国 | USA 14
-  - US - zhuhai.uk 02
-  - 🇺🇸US_13|2.9MB/s|R002-260618
-  - 🇺🇸US_11|2.8MB/s
-  - 🇺🇸US_32|1.3MB/s
-  - 🇺🇸US_7|1.7MB/s
-  - 🇺🇸 美国 | USA 18
   - US - zhuhai.uk 14
-  - 🇺🇸US_31|2.7MB/s
-  - 🇺🇸 美国 | USA 12
-  - 🇺🇸US_5|1.0MB/s
-  - 🇺🇸US_6|2.9MB/s|R002-260618
   - US - zhuhai.uk 10
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: AI-POOL
   type: url-test
   proxies:
-  - 🇺🇸 美国5|@ripaojiedian
-  - 🇺🇸 美国 | USA 8
-  - 🇺🇸 美国 | USA 3
-  - 🇺🇸US_22|3.3MB/s
-  - 🇺🇸US_16|1.9MB/s
-  - 🇺🇸US_11|2.8MB/s
-  - 🇺🇸US_25|3.4MB/s
-  - 🇺🇸US_2|1.6MB/s
-  - 🇺🇸US_13|2.9MB/s|R002-260618
-  - 🇺🇸US_23|1.0MB/s
-  - 🇺🇸US_20|2.9MB/s
-  - 🇺🇸US_7|1.7MB/s
-  - 🇺🇸US_17|2.9MB/s
-  - 🇺🇸US_19|2.0MB/s
-  - 🇺🇸US_15|2.0MB/s
-  - US - zhuhai.uk 03
-  - US - zhuhai.uk 05
-  - 🇺🇸US_21|2.5MB/s
-  - 🇺🇸US_24|2.5MB/s
-  - 🇺🇸US_10|2.2MB/s
+  - 🇺🇸 美国4
+  - 🇺🇸 美国4|@ripaojiedian
+  - US - zhuhai.uk 14
+  - US - zhuhai.uk 09
+  - US - zhuhai.uk 10
+  - US - zhuhai.uk 06
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
