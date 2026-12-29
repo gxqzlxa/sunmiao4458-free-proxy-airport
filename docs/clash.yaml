@@ -7,7 +7,7 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7
-generated-at: '2026-12-29T03:30:30.418111+00:00'
+generated-at: '2026-12-29T03:53:04.254406+00:00'
 proxies:
 - name: 🇸🇬 新加坡3
   server: 91.124.168.7
@@ -103,9 +103,11 @@ proxy-groups:
 - name: AI-POOL
   type: url-test
   proxies:
-  - 🇺🇸 美国4
   - 🇺🇸 美国5
+  - 🇺🇸 美国4
   - 🇸🇬 新加坡2
+  - 🇸🇬 新加坡 2
+  - 🇸🇬 新加坡3
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
@@ -122,6 +124,9 @@ proxy-groups:
   proxies:
   - AUTO-FAST
   - FALLBACK
+  - HK-POOL
+  - JP-POOL
+  - US-POOL
 rules:
 - DOMAIN-SUFFIX,openai.com,AI-POOL
 - DOMAIN-SUFFIX,chatgpt.com,AI-POOL
