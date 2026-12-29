@@ -46,7 +46,7 @@ ALLOWED_REGIONS = {
 SOURCE_GROUPS = [
     {
         "name": "ripaojiedian",
-        "enabled": False,
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
         "fallbacks": [
             "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
@@ -70,7 +70,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "zhuhaiuk free-nodes",
-        "enabled": False,
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
