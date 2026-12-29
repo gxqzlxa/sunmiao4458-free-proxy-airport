@@ -104,7 +104,16 @@ jobs:
 
           groups = data.get("proxy-groups", [])
           group_names = {g.get("name") for g in groups if isinstance(g, dict)}
-          required = {"AUTO-FAST", "HK-POOL", "JP-POOL", "US-POOL", "AI-POOL", "FALLBACK", "PROXY"}
+          required = {
+              "AUTO-FAST",
+              "HK-POOL",
+              "JP-POOL",
+              "SG-POOL",
+              "KR-POOL",
+              "AI-POOL",
+              "FALLBACK",
+              "PROXY",
+          }
           missing = required - group_names
           assert not missing, f"missing groups: {missing}"
 
