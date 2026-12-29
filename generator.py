@@ -54,7 +54,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "shaoyouvip free",
-        "enabled": False,
+        "enabled": True,
         "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
         "fallbacks": [
             "https://d.zrfme.com/vless-all",
@@ -78,7 +78,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "snakem982",
-        "enabled": False,
+        "enabled": True,
         "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json",
