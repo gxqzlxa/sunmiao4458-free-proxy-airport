@@ -379,6 +379,13 @@ def split_source_and_tag(name: str) -> tuple[str, str, str]:
     return source, tag, text
 
 
+def stable_node_name(name: str) -> str:
+    """返回用于 Mihomo 延迟/下载测速的稳定节点名。"""
+    return strip_download_suffix(
+        strip_node_tag(strip_source_prefix(str(name or "")))
+    ).strip()
+
+
 def format_download_speed(speed_mbps: float | None) -> str:
     if speed_mbps is None or speed_mbps <= 0:
         return ""
@@ -412,11 +419,16 @@ def annotate_proxy_name(
     proxy: dict[str, Any],
     tag: str,
 ) -> dict[str, Any]:
-    """在节点名称前添加测试结果标记，同时保留来源。"""
+    """生成展示名，但不改变测速使用的稳定节点名。"""
     annotated = dict(proxy)
-    source, _, original_name = split_source_and_tag(annotated.get("name", ""))
-    original_name = strip_download_suffix(original_name).strip()
+    source = str(annotated.get("_source_name", "")).strip()
+    original_name = str(
+        annotated.get("original_name")
+        or stable_node_name(annotated.get("name", ""))
+    ).strip()
 
+    annotated["original_name"] = original_name
+    annotated["_test_tag"] = tag
     tagged_name = f"{tag}｜{original_name}"
 
     if source:
@@ -450,13 +462,19 @@ def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
     raw_name = str(proxy.get("name", "")).strip() or f"{server}:{port}"
-    name = strip_download_suffix(strip_node_tag(raw_name))
+    source_name, _, base_name = split_source_and_tag(raw_name)
+    name = strip_download_suffix(base_name).strip()
 
     result = dict(proxy)
     result["type"] = proxy_type
     result["server"] = server
     result["port"] = port
     result["name"] = name
+
+    # 来源只作为展示元数据；测速配置和接口使用 original_name。
+    if source_name:
+        result["_source_name"] = source_name
+    result["original_name"] = name
 
     # 修复 Shadowsocks 的 cipher: auto。
     if proxy_type == "ss":
@@ -1039,18 +1057,39 @@ def write_benchmark_config(
 ) -> None:
     # 下载测速组只保留当前候选节点。
     # 这里显式使用 select，避免被 Mihomo 识别成其他类型。
+    # 注意：benchmark 阶段的 proxy["name"] 必须始终是稳定节点名，
+    # 不能提前写入 [来源] 或 A/B/B503 展示前缀。
+    benchmark_proxies = []
+    group_names: list[str] = []
+
+    for proxy in proxies:
+        stable_name = str(
+            proxy.get("original_name")
+            or stable_node_name(proxy.get("name", ""))
+        ).strip()
+        if not stable_name:
+            continue
+
+        item = dict(proxy)
+        item["name"] = stable_name
+        item.pop("_source_name", None)
+        item.pop("original_name", None)
+        item.pop("_test_tag", None)
+        benchmark_proxies.append(item)
+        group_names.append(stable_name)
+
     config = {
         "mixed-port": mixed_port,
         "allow-lan": False,
         "mode": "rule",
         "log-level": "error",
         "external-controller": f"127.0.0.1:{controller_port}",
-        "proxies": proxies,
+        "proxies": benchmark_proxies,
         "proxy-groups": [
             {
                 "name": "DOWNLOAD-SELECT",
                 "type": "select",
-                "proxies": [proxy["name"] for proxy in proxies],
+                "proxies": group_names,
             }
         ],
         "rules": [
@@ -1175,12 +1214,25 @@ def benchmark_proxies(
 
 def apply_display_names(metrics: list[ProxyMetric]) -> None:
     for metric in metrics:
-        original_name = str(metric.proxy.get("name", ""))
+        source_name = str(metric.proxy.get("_source_name", "")).strip()
+        original_name = str(
+            metric.proxy.get("original_name")
+            or stable_node_name(metric.proxy.get("name", ""))
+        ).strip()
+        tag = str(metric.proxy.get("_test_tag", "")).strip()
+
+        display_base = original_name
+        if tag:
+            display_base = f"{tag}{original_name}"
+        if source_name:
+            display_base = f"[{source_name}] {display_base}"
+
         metric.display_name = build_display_name(
-            original_name,
+            display_base,
             metric.download_speed_mbps,
         )
         metric.proxy["name"] = metric.display_name
+        metric.proxy["original_name"] = original_name
 
 
 def measure_download_speed(
@@ -1343,12 +1395,10 @@ def run_download_tests(
     download_jobs: list[tuple[ProxyMetric, str]] = []
 
     for metric in metrics:
-        current_name = str(metric.proxy.get("name", ""))
-
-        # 依次去掉：来源前缀、A/B/B503 前缀、下载速度后缀。
-        base_name = strip_source_prefix(current_name)
-        base_name = strip_node_tag(base_name)
-        base_name = strip_download_suffix(base_name).strip()
+        # 优先使用归一化阶段保存的稳定名称；兼容旧状态时再剥离展示前缀。
+        base_name = str(metric.proxy.get("original_name", "")).strip()
+        if not base_name:
+            base_name = stable_node_name(metric.proxy.get("name", ""))
 
         if base_name:
             download_jobs.append((metric, base_name))
@@ -1529,7 +1579,13 @@ def test_single_proxy(
     stage: str,
     keep_503: bool,
 ) -> ProxyMetric | None:
-    name = str(proxy["name"])
+    name = str(
+        proxy.get("original_name")
+        or stable_node_name(proxy.get("name", ""))
+    ).strip()
+    if not name:
+        name = str(proxy.get("name", ""))
+
     best_latency: int | None = None
     last_error = "unknown error"
     saw_503 = False
@@ -1742,6 +1798,9 @@ def save_state(metrics: list[ProxyMetric]) -> None:
             {
                 "name": metric.proxy.get("name"),
                 "display_name": metric.display_name or metric.proxy.get("name"),
+                "source_name": metric.proxy.get("_source_name", ""),
+                "original_name": metric.proxy.get("original_name", ""),
+                "test_tag": metric.proxy.get("_test_tag", ""),
                 "type": metric.proxy.get("type"),
                 "server": metric.proxy.get("server"),
                 "port": metric.proxy.get("port"),
@@ -1796,6 +1855,12 @@ def load_existing_metrics() -> list[ProxyMetric]:
             speed = float(speed) if speed is not None else None
         except (TypeError, ValueError):
             speed = None
+
+        source_name, tag, base_name = split_source_and_tag(normalized["name"])
+        original_name = strip_download_suffix(base_name).strip()
+        normalized["_source_name"] = source_name
+        normalized["original_name"] = original_name
+        normalized["_test_tag"] = tag
 
         display_name = str(
             proxy.get("display_name")
@@ -1857,15 +1922,11 @@ def main() -> int:
         fetched = fetch_source_group(group)
 
         for proxy, source_name in fetched:
-            # 保留来源名，便于后续添加 [来源] 前缀。
+            # 来源只保存为元数据。测速配置、延迟接口和下载切换均使用
+            # original_name；最终展示名在输出前统一生成。
             proxy["_source_name"] = source_name
+            proxy["original_name"] = str(proxy.get("name", "")).strip()
             all_proxies.append(proxy)
-
-    # 在地区和协议过滤前添加来源前缀。
-    for proxy in all_proxies:
-        source_name = str(proxy.get("_source_name", "")).strip()
-        if source_name:
-            proxy["name"] = add_source_prefix(proxy.get("name", ""), source_name)
 
     all_proxies = deduplicate_proxies(all_proxies)
     all_proxies = filter_allowed_regions(all_proxies)
@@ -1902,12 +1963,29 @@ def main() -> int:
 
     # 兜底：缓存节点或未执行测速的节点也要统一显示名。
     for metric in metrics:
-        if not metric.display_name:
-            metric.display_name = build_display_name(
-                str(metric.proxy.get("name", "")),
-                metric.download_speed_mbps,
-            )
+        source_name = str(metric.proxy.get("_source_name", "")).strip()
+        original_name = str(
+            metric.proxy.get("original_name")
+            or stable_node_name(metric.proxy.get("name", ""))
+        ).strip()
+
+        tag = str(metric.proxy.get("_test_tag", "")).strip()
+        if not tag:
+            _, parsed_tag, _ = split_source_and_tag(metric.proxy.get("name", ""))
+            tag = parsed_tag
+
+        display_base = original_name
+        if tag:
+            display_base = f"{tag}{original_name}"
+        if source_name:
+            display_base = f"[{source_name}] {display_base}"
+
+        metric.display_name = build_display_name(
+            display_base,
+            metric.download_speed_mbps,
+        )
         metric.proxy["name"] = metric.display_name
+        metric.proxy["original_name"] = original_name
 
     write_output(metrics)
 
