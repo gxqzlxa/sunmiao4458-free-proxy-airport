@@ -980,6 +980,8 @@ def write_benchmark_config(
     controller_port: int,
     mixed_port: int,
 ) -> None:
+    # 下载测速组只保留当前候选节点。
+    # 这里显式使用 select，避免被 Mihomo 识别成其他类型。
     config = {
         "mixed-port": mixed_port,
         "allow-lan": False,
@@ -989,15 +991,10 @@ def write_benchmark_config(
         "proxies": proxies,
         "proxy-groups": [
             {
-                "name": "SELECT",
-                "type": "select",
-                "proxies": [proxy["name"] for proxy in proxies],
-            },
-            {
                 "name": "DOWNLOAD-SELECT",
                 "type": "select",
                 "proxies": [proxy["name"] for proxy in proxies],
-            },
+            }
         ],
         "rules": [
             "MATCH,DOWNLOAD-SELECT",
@@ -1147,19 +1144,74 @@ def measure_download_speed(
 
     proxy_url = f"http://127.0.0.1:{mixed_port}"
     last_error = "download failed"
+    group_name = "DOWNLOAD-SELECT"
 
     with select_lock:
-        select_url = f"{controller_url}/proxies/DOWNLOAD-SELECT"
+        # 先确认策略组存在、类型是 Selector，并且当前节点在组内。
+        group_url = (
+            f"{controller_url}/proxies/"
+            f"{urllib.parse.quote(group_name, safe='')}"
+        )
+
+        try:
+            group_response = requests.get(group_url, timeout=5)
+            if group_response.status_code != 200:
+                return (
+                    None,
+                    0,
+                    None,
+                    f"group HTTP {group_response.status_code}: "
+                    f"{group_response.text[:300]}",
+                )
+
+            group_data = group_response.json()
+            group_type = str(group_data.get("type", ""))
+            members = group_data.get("all", []) or []
+
+            if group_type != "Selector":
+                return None, 0, None, f"group type is {group_type}"
+
+            if name not in members:
+                return None, 0, None, "node not in DOWNLOAD-SELECT"
+
+        except Exception as exc:
+            return None, 0, None, f"group check failed: {exc}"
+
+        # 切换到当前节点。
         try:
             response = requests.put(
-                select_url,
+                group_url,
                 json={"name": name},
                 timeout=5,
             )
+
             if response.status_code not in (200, 204):
-                return None, 0, None, f"select HTTP {response.status_code}"
+                return (
+                    None,
+                    0,
+                    None,
+                    f"select HTTP {response.status_code}: "
+                    f"{response.text[:300]}",
+                )
+
         except Exception as exc:
             return None, 0, None, f"select failed: {exc}"
+
+        # 再确认 Mihomo 实际选中的节点。
+        try:
+            verify_response = requests.get(group_url, timeout=5)
+            if verify_response.status_code == 200:
+                current = verify_response.json().get("now")
+                if current != name:
+                    return (
+                        None,
+                        0,
+                        None,
+                        f"select not applied, now={current}",
+                    )
+        except Exception:
+            # 校验失败不直接中断，继续尝试下载。
+            pass
 
         for url_template in DOWNLOAD_TEST_URLS:
             url = url_template.format(bytes=DOWNLOAD_TEST_BYTES)
@@ -1195,6 +1247,7 @@ def measure_download_speed(
                 measured_bytes = min(downloaded, DOWNLOAD_TEST_BYTES)
                 speed_mbps = (measured_bytes * 8 / 1_000_000) / elapsed
                 return speed_mbps, measured_bytes, elapsed, ""
+
             except Exception as exc:
                 last_error = str(exc)
 
@@ -1778,10 +1831,12 @@ def main() -> int:
     print(f"[DONE] kept={len(metrics)}")
 
     for metric in metrics[:20]:
+        speed_text = format_download_speed(metric.download_speed_mbps)
+        speed_display = f"{speed_text}MB/s" if speed_text else "-"
+
         print(
             f"[NODE] {metric.region} | {metric.test_stage} | "
-            f"{metric.latency}ms | "
-            f"{format_download_speed(metric.download_speed_mbps) or '-'}MB/s | "
+            f"{metric.latency}ms | {speed_display} | "
             f"{metric.proxy.get('type')} | "
             f"{metric.proxy.get('name')}"
         )
