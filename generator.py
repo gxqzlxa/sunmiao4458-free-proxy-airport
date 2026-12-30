@@ -132,17 +132,16 @@ A_TEST_URLS = [
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
     "http://cp.cloudflare.com/generate_204",
-    "https://www.google.com/generate_204",
 ]
 
 LATENCY_TIMEOUT_MS = 5000
-B_LATENCY_TIMEOUT_MS = 10000
+B_LATENCY_TIMEOUT_MS = 8000
 
 MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "24"))
 B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "6"))
 
 A_URL_ATTEMPTS = 2
-B_URL_ATTEMPTS = 2
+B_URL_ATTEMPTS = 1
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
@@ -309,9 +308,9 @@ NODE_TAG_PREFIXES = (
     "A-Pass｜",
     "B-Pass｜",
     "B-503｜",
-    "A｜",
-    "B｜",
-    "B503｜",
+    "A#",
+    "B#",
+    "B503#",
 )
 
 
