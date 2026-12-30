@@ -1279,16 +1279,30 @@ def run_download_tests(
     workers = max(1, min(DOWNLOAD_TEST_WORKERS, len(metrics)))
     select_lock = threading.Lock()
 
+    # A/B 测试完成后，metric.proxy["name"] 可能已经带有：
+    # A｜、B｜、B503｜ 前缀。
+    # 但 DOWNLOAD-SELECT 里的成员仍是原始节点名，
+    # 所以测速切换必须使用去掉前缀和速度后缀后的名称。
+    download_jobs: list[tuple[ProxyMetric, str]] = []
+
+    for metric in metrics:
+        current_name = str(metric.proxy.get("name", ""))
+        base_name = strip_node_tag(current_name)
+        base_name = strip_download_suffix(base_name).strip()
+
+        if base_name:
+            download_jobs.append((metric, base_name))
+
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
             executor.submit(
                 measure_download_speed,
                 controller_url,
-                metric.proxy,
+                {"name": base_name},
                 mixed_port,
                 select_lock,
             ): metric
-            for metric in metrics
+            for metric, base_name in download_jobs
         }
 
         for completed, future in enumerate(as_completed(futures), start=1):
