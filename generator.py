@@ -98,11 +98,11 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "Au1rxx",
+        "name": "Barabama-yudou",
         "enabled": True,
-        "primary": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/clash.yaml",
+        "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/yudou.yaml",
         "fallbacks": [
-            "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt",
+            "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/yudou.yaml",
         ],
     },
 ]
