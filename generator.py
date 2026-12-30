@@ -66,7 +66,7 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "shaoyouvip free",
+        "name": "shaoyouvip",
         "enabled": True,
         "primary": "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml",
         "fallbacks": [
@@ -74,7 +74,7 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "Barabama FreeNodes-datiya",
+        "name": "Barabama-datiya",
         "enabled": True,
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
         "fallbacks": [
@@ -82,7 +82,7 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "zhuhaiuk free-nodes",
+        "name": "zhuhaiuk",
         "enabled": True,
         "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
         "fallbacks": [
@@ -98,7 +98,7 @@ SOURCE_GROUPS = [
         ],
     },
     {
-        "name": "Au1rxx / free-vpn-subscriptions",
+        "name": "Au1rxx",
         "enabled": True,
         "primary": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/clash.yaml",
         "fallbacks": [
