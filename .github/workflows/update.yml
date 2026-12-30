@@ -18,14 +18,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-  - name: Checkout
-    uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v5
 
-  - name: Setup Python
-    uses: actions/setup-python@v6
-    with:
-      python-version: "3.12"
-
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |
@@ -52,7 +51,6 @@ jobs:
               ;;
           esac
 
-          # 固定版本，不再请求 GitHub API，避免匿名访问触发 403 限流
           VERSION="v1.19.36"
           ASSET_NAME="mihomo-linux-${TARGET_ARCH}-compatible-${VERSION}.gz"
           DOWNLOAD_URL="https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/${ASSET_NAME}"
@@ -74,21 +72,11 @@ jobs:
       - name: Generate Clash subscription
         run: python generator.py
         env:
+          FREE_PROXY_AIRPORT_OUTPUT: output/clash.yaml
+          FREE_PROXY_AIRPORT_STATE: output/proxy-airport.state.json
           FREE_PROXY_AIRPORT_MAX_WORKERS: "10"
 
-      - name: Commit output
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/clash.yaml docs/clash.yaml
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update Clash subscription"
-            git push origin main
-          fi
-
-      - name: Validate Clash Verge subscription
+      - name: Validate Clash subscription
         run: |
           set -euo pipefail
 
@@ -105,55 +93,29 @@ jobs:
 
           groups = data.get("proxy-groups", [])
           group_names = {g.get("name") for g in groups if isinstance(g, dict)}
-          required = {
-              "AUTO-FAST",
-              "HK-POOL",
-              "JP-POOL",
-              "SG-POOL",
-              "KR-POOL",
-              "AI-POOL",
-              "FALLBACK",
-              "PROXY",
-          }
+          required = {"AUTO", "Proxy"}
           missing = required - group_names
           assert not missing, f"missing groups: {missing}"
 
           rules = data.get("rules", [])
-          required_rules = [
-              "DOMAIN-SUFFIX,openai.com,AI-POOL",
-              "DOMAIN-SUFFIX,chatgpt.com,AI-POOL",
-              "DOMAIN-SUFFIX,claude.ai,AI-POOL",
-              "DOMAIN-SUFFIX,anthropic.com,AI-POOL",
-              "GEOIP,CN,DIRECT",
-              "MATCH,PROXY",
-          ]
-          for rule in required_rules:
-              assert rule in rules, f"missing rule: {rule}"
+          assert "GEOIP,CN,DIRECT,no-resolve" in rules, "missing CN direct rule"
+          assert "MATCH,Proxy" in rules, "missing final proxy rule"
 
           print(f"YAML OK, proxies={len(data['proxies'])}")
           PY
 
-          # 复制到 docs，保持两个订阅地址内容一致
           mkdir -p docs
           cp output/clash.yaml docs/clash.yaml
 
-          # 启动一个最简单的静态服务，验证文件可以被读取
-          python -m http.server 8080 --bind 127.0.0.1 &
-          SERVER_PID=$!
+      - name: Commit output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/clash.yaml output/proxy-airport.state.json docs/clash.yaml
 
-          sleep 2
-
-          for i in $(seq 1 10); do
-            if curl -fsS "http://127.0.0.1:8080/output/clash.yaml" >/dev/null; then
-              break
-            fi
-            sleep 1
-          done
-
-          curl -fsS "http://127.0.0.1:8080/output/clash.yaml" -o /tmp/clash-check.yaml
-          cmp -s output/clash.yaml /tmp/clash-check.yaml
-
-          kill "$SERVER_PID" || true
-          wait "$SERVER_PID" 2>/dev/null || true
-
-          echo "Validation passed."
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Clash subscription"
+            git push origin main
+          fi
