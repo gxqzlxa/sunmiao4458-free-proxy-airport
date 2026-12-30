@@ -122,7 +122,7 @@ B_TEST_URLS = [
 
 # C 方案：B 仍失败的所有节点都进入，不再限制协议。
 C_TEST_URLS = [
-    "https://www.gstatic.com/generate_204",
+    "https://www.google.com/generate_204",
 ]
 
 LATENCY_TIMEOUT_MS = 8000
