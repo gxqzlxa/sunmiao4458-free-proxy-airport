@@ -22,6 +22,10 @@ Download speed test:
 - Only nodes that pass A/B latency testing are tested.
 - Each node downloads 1 MB.
 - Speed is written to state.json and displayed in the node name.
+
+Source prefix:
+- The subscription source name is added before the node name.
+- Example: [ripaojiedian] A｜日本节点 ↓8.23MB/s
 """
 
 from __future__ import annotations
@@ -302,9 +306,30 @@ NODE_TAG_PREFIXES = (
 )
 
 
-def strip_node_tag(name: str) -> str:
-    """去掉上一次运行添加的测试标记，避免重复叠加。"""
+def strip_source_prefix(name: str) -> str:
+    """去掉节点名前面的来源标记，例如 [ripaojiedian]。"""
     text = str(name or "").strip()
+    match = re.match(r"^\[[^\]]+\]\s*", text)
+    if match:
+        return text[match.end():].strip()
+    return text
+
+
+def add_source_prefix(name: str, source_name: str) -> str:
+    """给节点名添加来源标记。"""
+    base = strip_source_prefix(name)
+    source = str(source_name or "").strip()
+
+    if not source:
+        return base
+
+    return f"[{source}] {base}"
+
+
+def strip_node_tag(name: str) -> str:
+    """去掉来源标记和上一次运行添加的测试标记，避免重复叠加。"""
+    text = str(name or "").strip()
+    text = strip_source_prefix(text)
 
     for prefix in NODE_TAG_PREFIXES:
         if text.startswith(prefix):
@@ -325,13 +350,33 @@ def strip_download_suffix(name: str) -> str:
 
 def split_node_name(name: str) -> tuple[str, str]:
     """拆分为测试前缀和原始节点名。"""
-    text = str(name or "").strip()
+    text = strip_source_prefix(str(name or "").strip())
 
     for prefix in NODE_TAG_PREFIXES:
         if text.startswith(prefix):
             return prefix, text[len(prefix):].strip()
 
     return "", text
+
+
+def split_source_and_tag(name: str) -> tuple[str, str, str]:
+    """拆分为来源、测试前缀、原始节点名。"""
+    text = str(name or "").strip()
+
+    source = ""
+    source_match = re.match(r"^\[([^\]]+)\]\s*", text)
+    if source_match:
+        source = source_match.group(1).strip()
+        text = text[source_match.end():].strip()
+
+    tag = ""
+    for prefix in NODE_TAG_PREFIXES:
+        if text.startswith(prefix):
+            tag = prefix
+            text = text[len(prefix):].strip()
+            break
+
+    return source, tag, text
 
 
 def format_download_speed(speed_mbps: float | None) -> str:
@@ -344,14 +389,17 @@ def build_display_name(
     original_name: str,
     speed_mbps: float | None,
 ) -> str:
-    """保留 A/B/B503 前缀，并在末尾追加下载速度。"""
-    tag, base_name = split_node_name(original_name)
+    """保留来源和 A/B/B503 前缀，并在末尾追加下载速度。"""
+    source, tag, base_name = split_source_and_tag(original_name)
     base_name = strip_download_suffix(base_name).strip()
 
+    result = base_name
+
     if tag:
-        result = f"{tag}{base_name}"
-    else:
-        result = base_name
+        result = f"{tag}{result}"
+
+    if source:
+        result = f"[{source}] {result}"
 
     speed_text = format_download_speed(speed_mbps)
     if speed_text:
@@ -364,11 +412,18 @@ def annotate_proxy_name(
     proxy: dict[str, Any],
     tag: str,
 ) -> dict[str, Any]:
-    """在节点名称前添加测试结果标记。"""
+    """在节点名称前添加测试结果标记，同时保留来源。"""
     annotated = dict(proxy)
-    original_name = strip_node_tag(annotated.get("name", ""))
-    original_name = strip_download_suffix(original_name)
-    annotated["name"] = f"{tag}｜{original_name}"
+    source, _, original_name = split_source_and_tag(annotated.get("name", ""))
+    original_name = strip_download_suffix(original_name).strip()
+
+    tagged_name = f"{tag}｜{original_name}"
+
+    if source:
+        annotated["name"] = f"[{source}] {tagged_name}"
+    else:
+        annotated["name"] = tagged_name
+
     return annotated
 
 
@@ -761,7 +816,9 @@ def parse_subscription_content(content: str) -> list[dict[str, Any]]:
     return []
 
 
-def fetch_source_group(group: dict[str, Any]) -> list[dict[str, Any]]:
+def fetch_source_group(
+    group: dict[str, Any],
+) -> list[tuple[dict[str, Any], str]]:
     group_name = str(group.get("name", "unknown"))
     urls: list[str] = []
 
@@ -784,7 +841,7 @@ def fetch_source_group(group: dict[str, Any]) -> list[dict[str, Any]]:
                 f"[INFO] source={group_name} "
                 f"fetched={len(proxies)} from {url}"
             )
-            return proxies
+            return [(proxy, group_name) for proxy in proxies]
 
         print(f"[WARN] no parseable proxies from: {url}")
 
@@ -1280,14 +1337,17 @@ def run_download_tests(
     select_lock = threading.Lock()
 
     # A/B 测试完成后，metric.proxy["name"] 可能已经带有：
-    # A｜、B｜、B503｜ 前缀。
+    # [来源] A｜、[来源] B｜、[来源] B503｜ 前缀。
     # 但 DOWNLOAD-SELECT 里的成员仍是原始节点名，
-    # 所以测速切换必须使用去掉前缀和速度后缀后的名称。
+    # 所以测速切换必须去掉来源、测试前缀和速度后缀。
     download_jobs: list[tuple[ProxyMetric, str]] = []
 
     for metric in metrics:
         current_name = str(metric.proxy.get("name", ""))
-        base_name = strip_node_tag(current_name)
+
+        # 依次去掉：来源前缀、A/B/B503 前缀、下载速度后缀。
+        base_name = strip_source_prefix(current_name)
+        base_name = strip_node_tag(base_name)
         base_name = strip_download_suffix(base_name).strip()
 
         if base_name:
@@ -1794,8 +1854,18 @@ def main() -> int:
     all_proxies: list[dict[str, Any]] = []
 
     for group in enabled_groups:
-        proxies = fetch_source_group(group)
-        all_proxies.extend(proxies)
+        fetched = fetch_source_group(group)
+
+        for proxy, source_name in fetched:
+            # 保留来源名，便于后续添加 [来源] 前缀。
+            proxy["_source_name"] = source_name
+            all_proxies.append(proxy)
+
+    # 在地区和协议过滤前添加来源前缀。
+    for proxy in all_proxies:
+        source_name = str(proxy.get("_source_name", "")).strip()
+        if source_name:
+            proxy["name"] = add_source_prefix(proxy.get("name", ""), source_name)
 
     all_proxies = deduplicate_proxies(all_proxies)
     all_proxies = filter_allowed_regions(all_proxies)
