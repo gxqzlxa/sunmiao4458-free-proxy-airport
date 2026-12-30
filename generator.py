@@ -115,13 +115,13 @@ SOURCE_TIMEOUT = 25
 
 # A 方案：快速测试。
 A_TEST_URLS = [
-    "http://www.gstatic.com/generate_204",
+    "https://cp.cloudflare.com/generate_204",
 ]
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
-    "https://cp.cloudflare.com/generate_204",
-    "https://www.cloudflare.com/cdn-cgi/trace",
+    "http://cp.cloudflare.com/generate_204",
+    "https://www.google.com/generate_204",
 ]
 
 LATENCY_TIMEOUT_MS = 5000
