@@ -96,15 +96,16 @@ SOURCE_GROUPS = [
 OUTPUT_PATH = Path(
     os.getenv(
         "FREE_PROXY_AIRPORT_OUTPUT",
-        "/workspace/configs/proxy-airport.yaml",
+        "public/proxy-airport.yaml",
     )
 )
 STATE_PATH = Path(
     os.getenv(
         "FREE_PROXY_AIRPORT_STATE",
-        "/workspace/configs/proxy-airport.state.json",
+        "public/proxy-airport.state.json",
     )
 )
+
 
 SOURCE_TIMEOUT = 25
 
