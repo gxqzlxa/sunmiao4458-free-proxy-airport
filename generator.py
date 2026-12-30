@@ -16,6 +16,12 @@ Final retention rules:
 - B success: keep.
 - B HTTP 503: keep.
 - B other failures: discard.
+
+Download speed test:
+- Enabled by default.
+- Only nodes that pass A/B latency testing are tested.
+- Each node downloads 1 MB.
+- Speed is written to state.json and displayed in the node name.
 """
 
 from __future__ import annotations
@@ -29,6 +35,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -138,6 +145,26 @@ MAX_US_OUTPUT_NODES = int(
     os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "10")
 )
 
+# 下载测速默认开启；设置为 0/false/no/off 可关闭。
+DOWNLOAD_TEST_ENABLED = os.getenv(
+    "FREE_PROXY_AIRPORT_DOWNLOAD_TEST",
+    "1",
+).strip().lower() not in {"0", "false", "no", "off", "disable", "disabled"}
+DOWNLOAD_TEST_BYTES = int(
+    os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_TEST_BYTES", str(1024 * 1024))
+)
+DOWNLOAD_TEST_TIMEOUT = float(
+    os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_TEST_TIMEOUT", "20")
+)
+DOWNLOAD_TEST_WORKERS = max(
+    1,
+    int(os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_TEST_WORKERS", "4")),
+)
+DOWNLOAD_TEST_URLS = [
+    "https://speed.cloudflare.com/__down?bytes={bytes}",
+    "https://cachefly.cachefly.net/1mb.test",
+]
+
 # 美国节点只允许 Hysteria / Hysteria2。
 US_ALLOWED_TYPES = {"hysteria", "hysteria2"}
 
@@ -212,6 +239,11 @@ class ProxyMetric:
     region: str
     health_score: float
     test_stage: str = "A"
+    download_speed_mbps: float | None = None
+    download_bytes: int = 0
+    download_seconds: float | None = None
+    download_error: str = ""
+    display_name: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -281,6 +313,53 @@ def strip_node_tag(name: str) -> str:
     return text
 
 
+def strip_download_suffix(name: str) -> str:
+    """去掉节点名末尾已有的下载速度后缀。"""
+    return re.sub(
+        r"\s*↓\s*[0-9]+(?:\.[0-9]+)?\s*MB/s\s*$",
+        "",
+        str(name or ""),
+        flags=re.IGNORECASE,
+    ).strip()
+
+
+def split_node_name(name: str) -> tuple[str, str]:
+    """拆分为测试前缀和原始节点名。"""
+    text = str(name or "").strip()
+
+    for prefix in NODE_TAG_PREFIXES:
+        if text.startswith(prefix):
+            return prefix, text[len(prefix):].strip()
+
+    return "", text
+
+
+def format_download_speed(speed_mbps: float | None) -> str:
+    if speed_mbps is None or speed_mbps <= 0:
+        return ""
+    return f"{speed_mbps:.2f}"
+
+
+def build_display_name(
+    original_name: str,
+    speed_mbps: float | None,
+) -> str:
+    """保留 A/B/B503 前缀，并在末尾追加下载速度。"""
+    tag, base_name = split_node_name(original_name)
+    base_name = strip_download_suffix(base_name).strip()
+
+    if tag:
+        result = f"{tag}{base_name}"
+    else:
+        result = base_name
+
+    speed_text = format_download_speed(speed_mbps)
+    if speed_text:
+        result = f"{result} ↓{speed_text}MB/s"
+
+    return result
+
+
 def annotate_proxy_name(
     proxy: dict[str, Any],
     tag: str,
@@ -288,6 +367,7 @@ def annotate_proxy_name(
     """在节点名称前添加测试结果标记。"""
     annotated = dict(proxy)
     original_name = strip_node_tag(annotated.get("name", ""))
+    original_name = strip_download_suffix(original_name)
     annotated["name"] = f"{tag}｜{original_name}"
     return annotated
 
@@ -315,7 +395,7 @@ def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
     raw_name = str(proxy.get("name", "")).strip() or f"{server}:{port}"
-    name = strip_node_tag(raw_name)
+    name = strip_download_suffix(strip_node_tag(raw_name))
 
     result = dict(proxy)
     result["type"] = proxy_type
@@ -898,9 +978,10 @@ def write_benchmark_config(
     path: Path,
     proxies: list[dict[str, Any]],
     controller_port: int,
+    mixed_port: int,
 ) -> None:
     config = {
-        "mixed-port": 0,
+        "mixed-port": mixed_port,
         "allow-lan": False,
         "mode": "rule",
         "log-level": "error",
@@ -911,10 +992,15 @@ def write_benchmark_config(
                 "name": "SELECT",
                 "type": "select",
                 "proxies": [proxy["name"] for proxy in proxies],
-            }
+            },
+            {
+                "name": "DOWNLOAD-SELECT",
+                "type": "select",
+                "proxies": [proxy["name"] for proxy in proxies],
+            },
         ],
         "rules": [
-            "MATCH,SELECT",
+            "MATCH,DOWNLOAD-SELECT",
         ],
     }
 
@@ -981,9 +1067,15 @@ def benchmark_proxies(
         config_path = temp_dir / "benchmark.yaml"
         log_path = temp_dir / "mihomo.log"
         controller_port = find_free_port()
+        mixed_port = find_free_port()
         controller_url = f"http://127.0.0.1:{controller_port}"
 
-        write_benchmark_config(config_path, proxies, controller_port)
+        write_benchmark_config(
+            config_path,
+            proxies,
+            controller_port,
+            mixed_port,
+        )
 
         with log_path.open("w", encoding="utf-8") as log_file:
             process = subprocess.Popen(
@@ -1004,6 +1096,7 @@ def benchmark_proxies(
                     metrics = run_two_stage_tests(
                         controller_url,
                         proxies,
+                        mixed_port,
                     )
                 except Exception:
                     if log_path.exists():
@@ -1026,9 +1119,165 @@ def benchmark_proxies(
         return metrics
 
 
+def apply_display_names(metrics: list[ProxyMetric]) -> None:
+    for metric in metrics:
+        original_name = str(metric.proxy.get("name", ""))
+        metric.display_name = build_display_name(
+            original_name,
+            metric.download_speed_mbps,
+        )
+        metric.proxy["name"] = metric.display_name
+
+
+def measure_download_speed(
+    controller_url: str,
+    proxy: dict[str, Any],
+    mixed_port: int,
+    select_lock: threading.Lock,
+) -> tuple[float | None, int, float | None, str]:
+    """通过 Mihomo 本地混合端口下载指定字节数。
+
+    测速组是共享的，因此切换节点和发起请求必须在同一把锁内完成，
+    避免并发测速时请求走到其他节点。下载失败不影响延迟测试结果，
+    也不删除节点。
+    """
+    name = str(proxy.get("name", ""))
+    if not name:
+        return None, 0, None, "missing proxy name"
+
+    proxy_url = f"http://127.0.0.1:{mixed_port}"
+    last_error = "download failed"
+
+    with select_lock:
+        select_url = f"{controller_url}/proxies/DOWNLOAD-SELECT"
+        try:
+            response = requests.put(
+                select_url,
+                json={"name": name},
+                timeout=5,
+            )
+            if response.status_code not in (200, 204):
+                return None, 0, None, f"select HTTP {response.status_code}"
+        except Exception as exc:
+            return None, 0, None, f"select failed: {exc}"
+
+        for url_template in DOWNLOAD_TEST_URLS:
+            url = url_template.format(bytes=DOWNLOAD_TEST_BYTES)
+            try:
+                started = time.monotonic()
+                with requests.get(
+                    url,
+                    timeout=(5, DOWNLOAD_TEST_TIMEOUT),
+                    stream=True,
+                    proxies={"http": proxy_url, "https": proxy_url},
+                    headers={
+                        "User-Agent": "free-proxy-airport-download-test/1.0",
+                        "Cache-Control": "no-cache",
+                    },
+                ) as response:
+                    if response.status_code != 200:
+                        last_error = f"HTTP {response.status_code}"
+                        continue
+
+                    downloaded = 0
+                    for chunk in response.iter_content(chunk_size=64 * 1024):
+                        if not chunk:
+                            continue
+                        downloaded += len(chunk)
+                        if downloaded >= DOWNLOAD_TEST_BYTES:
+                            break
+
+                elapsed = time.monotonic() - started
+                if downloaded <= 0 or elapsed <= 0:
+                    last_error = "downloaded 0 bytes"
+                    continue
+
+                measured_bytes = min(downloaded, DOWNLOAD_TEST_BYTES)
+                speed_mbps = (measured_bytes * 8 / 1_000_000) / elapsed
+                return speed_mbps, measured_bytes, elapsed, ""
+            except Exception as exc:
+                last_error = str(exc)
+
+    return None, 0, None, last_error
+
+
+def run_download_tests(
+    controller_url: str,
+    metrics: list[ProxyMetric],
+    mixed_port: int,
+) -> None:
+    if not DOWNLOAD_TEST_ENABLED:
+        print("[DOWNLOAD] disabled by FREE_PROXY_AIRPORT_DOWNLOAD_TEST")
+        for metric in metrics:
+            metric.display_name = build_display_name(
+                str(metric.proxy.get("name", "")),
+                None,
+            )
+        return
+
+    if not metrics:
+        return
+
+    print(
+        f"[DOWNLOAD] start 1MB test, candidates={len(metrics)}, "
+        f"workers={DOWNLOAD_TEST_WORKERS}"
+    )
+
+    workers = max(1, min(DOWNLOAD_TEST_WORKERS, len(metrics)))
+    select_lock = threading.Lock()
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {
+            executor.submit(
+                measure_download_speed,
+                controller_url,
+                metric.proxy,
+                mixed_port,
+                select_lock,
+            ): metric
+            for metric in metrics
+        }
+
+        for completed, future in enumerate(as_completed(futures), start=1):
+            metric = futures[future]
+
+            try:
+                speed, downloaded, elapsed, error = future.result()
+            except Exception as exc:
+                speed, downloaded, elapsed, error = None, 0, None, str(exc)
+
+            metric.download_speed_mbps = speed
+            metric.download_bytes = downloaded
+            metric.download_seconds = elapsed
+            metric.download_error = error
+
+            if speed is not None:
+                print(
+                    f"[DOWNLOAD-PASS] {metric.proxy.get('name')} "
+                    f"↓{format_download_speed(speed)}MB/s "
+                    f"({downloaded} bytes, {elapsed:.2f}s)"
+                )
+            else:
+                print(
+                    f"[DOWNLOAD-FAIL] {metric.proxy.get('name')}: {error}"
+                )
+
+            if completed % 25 == 0 or completed == len(futures):
+                passed = sum(
+                    1 for item in metrics if item.download_speed_mbps is not None
+                )
+                print(
+                    f"[DOWNLOAD-INFO] tested={completed}/{len(futures)} "
+                    f"passed={passed}"
+                )
+
+    apply_display_names(metrics)
+
+
 def run_two_stage_tests(
     controller_url: str,
     proxies: list[dict[str, Any]],
+    mixed_port: int,
 ) -> list[ProxyMetric]:
     print(f"[STAGE-A] start fast test, candidates={len(proxies)}")
 
@@ -1081,6 +1330,9 @@ def run_two_stage_tests(
         f"[STAGE-RESULT] total_passed={len(metrics)} "
         f"A={len(a_metrics)} B={len(b_metrics)}"
     )
+
+    # 只对通过 A/B 延迟测试的节点执行 1MB 下载测速。
+    run_download_tests(controller_url, metrics, mixed_port)
 
     return metrics
 
@@ -1347,6 +1599,7 @@ def build_direct_fallback_metric() -> ProxyMetric:
         region="未知",
         health_score=0,
         test_stage="FALLBACK",
+        display_name="DIRECT-FALLBACK",
     )
 
 
@@ -1356,13 +1609,20 @@ def save_state(metrics: list[ProxyMetric]) -> None:
     payload = {
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "count": len(metrics),
+        "download_test_enabled": DOWNLOAD_TEST_ENABLED,
+        "download_test_bytes": DOWNLOAD_TEST_BYTES,
         "proxies": [
             {
                 "name": metric.proxy.get("name"),
+                "display_name": metric.display_name or metric.proxy.get("name"),
                 "type": metric.proxy.get("type"),
                 "server": metric.proxy.get("server"),
                 "port": metric.proxy.get("port"),
                 "latency": metric.latency,
+                "download_speed_mbps": metric.download_speed_mbps,
+                "download_bytes": metric.download_bytes,
+                "download_seconds": metric.download_seconds,
+                "download_error": metric.download_error,
                 "region": metric.region,
                 "health_score": metric.health_score,
                 "test_stage": metric.test_stage,
@@ -1404,6 +1664,18 @@ def load_existing_metrics() -> list[ProxyMetric]:
         latency = int(proxy.get("latency", 0) or 0)
         score = health_score(normalized["name"], latency, region)
 
+        speed = proxy.get("download_speed_mbps")
+        try:
+            speed = float(speed) if speed is not None else None
+        except (TypeError, ValueError):
+            speed = None
+
+        display_name = str(
+            proxy.get("display_name")
+            or build_display_name(normalized["name"], speed)
+        )
+        normalized["name"] = display_name
+
         metrics.append(
             ProxyMetric(
                 proxy=normalized,
@@ -1411,6 +1683,11 @@ def load_existing_metrics() -> list[ProxyMetric]:
                 region=region,
                 health_score=score,
                 test_stage="CACHED",
+                download_speed_mbps=speed,
+                download_bytes=int(proxy.get("download_bytes", 0) or 0),
+                download_seconds=proxy.get("download_seconds"),
+                download_error=str(proxy.get("download_error", "") or ""),
+                display_name=display_name,
             )
         )
 
@@ -1442,6 +1719,10 @@ def main() -> int:
     ]
 
     print(f"[INFO] source groups={len(enabled_groups)}")
+    print(
+        "[INFO] download test="
+        f"{'enabled' if DOWNLOAD_TEST_ENABLED else 'disabled'}"
+    )
 
     all_proxies: list[dict[str, Any]] = []
 
@@ -1482,6 +1763,15 @@ def main() -> int:
     metrics = limit_us_metrics(metrics)
     metrics.sort(key=lambda item: item.health_score, reverse=True)
 
+    # 兜底：缓存节点或未执行测速的节点也要统一显示名。
+    for metric in metrics:
+        if not metric.display_name:
+            metric.display_name = build_display_name(
+                str(metric.proxy.get("name", "")),
+                metric.download_speed_mbps,
+            )
+        metric.proxy["name"] = metric.display_name
+
     write_output(metrics)
 
     print(f"[DONE] output={OUTPUT_PATH}")
@@ -1490,7 +1780,9 @@ def main() -> int:
     for metric in metrics[:20]:
         print(
             f"[NODE] {metric.region} | {metric.test_stage} | "
-            f"{metric.latency}ms | {metric.proxy.get('type')} | "
+            f"{metric.latency}ms | "
+            f"{format_download_speed(metric.download_speed_mbps) or '-'}MB/s | "
+            f"{metric.proxy.get('type')} | "
             f"{metric.proxy.get('name')}"
         )
 
