@@ -25,7 +25,7 @@ Download speed test:
 
 Source prefix:
 - The subscription source name is added before the node name.
-- Example: [ripaojiedian] A｜日本节点 ↓8.23MB/s
+- Example: [ripaojiedian] A#日本节点 ↓8.23MB/s
 """
 
 from __future__ import annotations
@@ -302,12 +302,20 @@ def normalize_ss_cipher(cipher: Any) -> str:
     return aliases.get(cipher, "")
 
 
-# 节点测试结果前缀。
-# 前三个是旧版本前缀，用于兼容清除；后三个是当前使用的短前缀。
+# 节点测试结果标签。
+# 前六个是旧版本前缀，用于兼容清除；后三个是当前使用的短前缀。
+TAG_LABELS = {
+    "A": "A#",
+    "B": "B#",
+    "B503": "B503#",
+}
 NODE_TAG_PREFIXES = (
     "A-Pass｜",
     "B-Pass｜",
     "B-503｜",
+    "A｜",
+    "B｜",
+    "B503｜",
     "A#",
     "B#",
     "B503#",
@@ -347,9 +355,9 @@ def strip_node_tag(name: str) -> str:
 
 
 def strip_download_suffix(name: str) -> str:
-    """去掉节点名末尾已有的下载速度后缀。"""
+    """去掉节点名末尾已有的下载速度后缀，兼容旧版 | 分隔写法。"""
     return re.sub(
-        r"\s*↓\s*[0-9]+(?:\.[0-9]+)?\s*MB/s\s*$",
+        r"\s*(?:↓|\|)\s*[0-9]+(?:\.[0-9]+)?\s*MB/s\s*$",
         "",
         str(name or ""),
         flags=re.IGNORECASE,
@@ -400,6 +408,12 @@ def format_download_speed(speed_mbps: float | None) -> str:
     return f"{speed_mbps:.2f}"
 
 
+def download_url_label(url: str) -> str:
+    """生成日志/错误信息里可读的测速地址标识。"""
+    parsed = urllib.parse.urlparse(url)
+    return f"{parsed.scheme}://{parsed.netloc}{parsed.path}"
+
+
 def build_display_name(
     original_name: str,
     speed_mbps: float | None,
@@ -430,14 +444,17 @@ def annotate_proxy_name(
     """生成展示名，但不改变测速使用的稳定节点名。"""
     annotated = dict(proxy)
     source = str(annotated.get("_source_name", "")).strip()
-    original_name = str(
-        annotated.get("original_name")
-        or stable_node_name(annotated.get("name", ""))
-    ).strip()
+    original_name = strip_download_suffix(
+        str(
+            annotated.get("original_name")
+            or stable_node_name(annotated.get("name", ""))
+        ).strip()
+    )
 
+    label = TAG_LABELS.get(tag, tag)
     annotated["original_name"] = original_name
-    annotated["_test_tag"] = tag
-    tagged_name = f"{tag}｜{original_name}"
+    annotated["_test_tag"] = label
+    tagged_name = f"{label}{original_name}"
 
     if source:
         annotated["name"] = f"[{source}] {tagged_name}"
@@ -1223,10 +1240,12 @@ def benchmark_proxies(
 def apply_display_names(metrics: list[ProxyMetric]) -> None:
     for metric in metrics:
         source_name = str(metric.proxy.get("_source_name", "")).strip()
-        original_name = str(
-            metric.proxy.get("original_name")
-            or stable_node_name(metric.proxy.get("name", ""))
-        ).strip()
+        original_name = strip_download_suffix(
+            str(
+                metric.proxy.get("original_name")
+                or stable_node_name(metric.proxy.get("name", ""))
+            ).strip()
+        )
         tag = str(metric.proxy.get("_test_tag", "")).strip()
 
         display_base = original_name
@@ -1333,8 +1352,11 @@ def measure_download_speed(
             # 校验失败不直接中断，继续尝试下载。
             pass
 
+        url_errors: list[str] = []
+
         for url_index, url_template in enumerate(DOWNLOAD_TEST_URLS):
             url = url_template.format(bytes=DOWNLOAD_TEST_BYTES)
+            url_label = download_url_label(url)
             url_error = ""
 
             for attempt in range(max(1, DOWNLOAD_URL_ATTEMPTS)):
@@ -1377,18 +1399,33 @@ def measure_download_speed(
                 if attempt + 1 < max(1, DOWNLOAD_URL_ATTEMPTS):
                     time.sleep(DOWNLOAD_RETRY_DELAY)
 
-            last_error = (
-                f"{url.split('/')[2]}: {url_error}"
+            url_errors.append(
+                f"{url_label}: {url_error}"
                 if url_error
-                else f"{url.split('/')[2]}: download failed"
+                else f"{url_label}: download failed"
             )
+
             if url_index + 1 < len(DOWNLOAD_TEST_URLS):
                 print(
                     f"[DOWNLOAD-FALLBACK] {name} "
-                    f"failed on {url.split('/')[2]}, trying next URL"
+                    f"failed on {url_label}, trying next URL"
                 )
 
+        last_error = " | ".join(url_errors) if url_errors else "download failed"
+
     return None, 0, None, last_error, "download_failed"
+
+
+def clear_download_results(
+    metrics: list[ProxyMetric],
+    status: str = "download_skipped",
+) -> None:
+    for metric in metrics:
+        metric.download_speed_mbps = None
+        metric.download_bytes = 0
+        metric.download_seconds = None
+        metric.download_error = ""
+        metric.download_status = status
 
 
 def run_download_tests(
@@ -1398,8 +1435,8 @@ def run_download_tests(
 ) -> None:
     if not DOWNLOAD_TEST_ENABLED:
         print("[DOWNLOAD] disabled by FREE_PROXY_AIRPORT_DOWNLOAD_TEST")
+        clear_download_results(metrics)
         for metric in metrics:
-            metric.download_status = "download_skipped"
             metric.display_name = build_display_name(
                 str(metric.proxy.get("name", "")),
                 None,
@@ -1418,7 +1455,7 @@ def run_download_tests(
     select_lock = threading.Lock()
 
     # A/B 测试完成后，metric.proxy["name"] 可能已经带有：
-    # [来源] A｜、[来源] B｜、[来源] B503｜ 前缀。
+    # [来源] A#、[来源] B#、[来源] B503# 前缀。
     # 但 DOWNLOAD-SELECT 里的成员仍是原始节点名，
     # 所以测速切换必须去掉来源、测试前缀和速度后缀。
     download_jobs: list[tuple[ProxyMetric, str]] = []
@@ -2002,13 +2039,18 @@ def main() -> int:
     metrics = limit_us_metrics(metrics)
     metrics.sort(key=lambda item: item.health_score, reverse=True)
 
+    if not DOWNLOAD_TEST_ENABLED:
+        clear_download_results(metrics)
+
     # 兜底：缓存节点或未执行测速的节点也要统一显示名。
     for metric in metrics:
         source_name = str(metric.proxy.get("_source_name", "")).strip()
-        original_name = str(
-            metric.proxy.get("original_name")
-            or stable_node_name(metric.proxy.get("name", ""))
-        ).strip()
+        original_name = strip_download_suffix(
+            str(
+                metric.proxy.get("original_name")
+                or stable_node_name(metric.proxy.get("name", ""))
+            ).strip()
+        )
 
         tag = str(metric.proxy.get("_test_tag", "")).strip()
         if not tag:
