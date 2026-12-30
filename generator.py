@@ -260,9 +260,9 @@ def normalize_ss_cipher(cipher: Any) -> str:
 
 # 节点测试结果前缀
 NODE_TAG_PREFIXES = (
-    "A-Pass｜",
-    "B-Pass｜",
-    "B-503｜",
+    "A｜",
+    "B｜",
+    "B503｜",
 )
 
 
