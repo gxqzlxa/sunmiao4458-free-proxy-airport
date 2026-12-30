@@ -258,6 +258,36 @@ def normalize_ss_cipher(cipher: Any) -> str:
     return aliases.get(cipher, "")
 
 
+# 节点测试结果前缀
+NODE_TAG_PREFIXES = (
+    "A-Pass｜",
+    "B-Pass｜",
+    "B-503｜",
+)
+
+
+def strip_node_tag(name: str) -> str:
+    """去掉上一次运行添加的测试标记，避免重复叠加。"""
+    text = str(name or "").strip()
+
+    for prefix in NODE_TAG_PREFIXES:
+        if text.startswith(prefix):
+            return text[len(prefix):].strip()
+
+    return text
+
+
+def annotate_proxy_name(
+    proxy: dict[str, Any],
+    tag: str,
+) -> dict[str, Any]:
+    """在节点名称前添加测试结果标记。"""
+    annotated = dict(proxy)
+    original_name = strip_node_tag(annotated.get("name", ""))
+    annotated["name"] = f"{tag}｜{original_name}"
+    return annotated
+
+
 def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(proxy, dict):
         return None
@@ -280,7 +310,8 @@ def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
     if not 1 <= port <= 65535:
         return None
 
-    name = str(proxy.get("name", "")).strip() or f"{server}:{port}"
+    raw_name = str(proxy.get("name", "")).strip() or f"{server}:{port}"
+    name = strip_node_tag(raw_name)
 
     result = dict(proxy)
     result["type"] = proxy_type
@@ -1173,13 +1204,17 @@ def test_single_proxy(
         region = detect_region(name)
         score = health_score(name, best_latency, region)
 
+        tag = f"{stage}-Pass"
+        annotated_proxy = annotate_proxy_name(proxy, tag)
+        annotated_name = annotated_proxy["name"]
+
         print(
-            f"[PASS-{stage}] {name} latency={best_latency}ms "
-            f"region={region}"
+            f"[PASS-{stage}] {annotated_name} "
+            f"latency={best_latency}ms region={region}"
         )
 
         return ProxyMetric(
-            proxy=proxy,
+            proxy=annotated_proxy,
             latency=best_latency,
             region=region,
             health_score=score,
@@ -1192,12 +1227,16 @@ def test_single_proxy(
         region = detect_region(name)
         score = health_score(name, timeout_ms, region)
 
+        tag = f"{stage}-503"
+        annotated_proxy = annotate_proxy_name(proxy, tag)
+        annotated_name = annotated_proxy["name"]
+
         print(
-            f"[FORCE-PASS-503-{stage}] {name}: {last_error}"
+            f"[FORCE-PASS-503-{stage}] {annotated_name}: {last_error}"
         )
 
         return ProxyMetric(
-            proxy=proxy,
+            proxy=annotated_proxy,
             latency=timeout_ms,
             region=region,
             health_score=score,
