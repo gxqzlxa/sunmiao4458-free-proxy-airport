@@ -152,7 +152,7 @@ MAX_US_OUTPUT_NODES = int(
 # 下载测速默认开启；设置为 0/false/no/off 可关闭。
 DOWNLOAD_TEST_ENABLED = os.getenv(
     "FREE_PROXY_AIRPORT_DOWNLOAD_TEST",
-    "1",
+    "0",
 ).strip().lower() not in {"0", "false", "no", "off", "disable", "disabled"}
 DOWNLOAD_TEST_BYTES = int(
     os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_TEST_BYTES", str(1024 * 1024))
