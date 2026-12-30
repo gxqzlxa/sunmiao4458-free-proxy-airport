@@ -142,7 +142,7 @@ B_URL_ATTEMPTS = 2
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
-    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "10")
+    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "24")
 )
 
 # 下载测速默认开启；设置为 0/false/no/off 可关闭。
