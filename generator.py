@@ -111,24 +111,17 @@ SOURCE_TIMEOUT = 25
 # A 方案：快速测试。
 A_TEST_URLS = [
     "http://www.gstatic.com/generate_204",
-    "https://www.gstatic.com/generate_204",
-    "https://www.google.com/generate_204",
 ]
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
     "https://cp.cloudflare.com/generate_204",
     "https://www.cloudflare.com/cdn-cgi/trace",
-    "https://www.microsoft.com/",
-    "https://www.baidu.com/",
 ]
 
 # C 方案：B 仍失败的所有节点都进入，不再限制协议。
 C_TEST_URLS = [
     "https://www.gstatic.com/generate_204",
-    "https://cp.cloudflare.com/generate_204",
-    "https://www.cloudflare.com/cdn-cgi/trace",
-    "https://www.microsoft.com/",
 ]
 
 LATENCY_TIMEOUT_MS = 8000
