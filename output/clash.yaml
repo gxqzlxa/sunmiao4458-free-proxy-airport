@@ -21,17 +21,1475 @@ proxies:
   original_name: 🇺🇸US_8
   _source_name: shaoyouvip
   _test_tag: A#
-- name: '[Barabama-datiya] B#🇹🇼 台湾1'
-  server: zhilegelian444.bpca2026.top
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_72|670KB/s|A004-260618 [cc87f908fc3a]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.18
+  sub_tag: A004-260618
+  type: ss
   udp: true
-  original_name: 🇹🇼 台湾1
-  _source_name: Barabama-datiya
+  original_name: 🇯🇵JP_72|670KB/s|A004-260618 [cc87f908fc3a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_6|694KB/s|A001-260618 [f41514608274]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_6|694KB/s|A001-260618 [f41514608274]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_77|716KB/s|A004-260618 [cc87f908fc3a]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_77|716KB/s|A004-260618 [cc87f908fc3a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_69|777KB/s|A004-260618 [87614e449974]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.103.207
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_69|777KB/s|A004-260618 [87614e449974]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_64|765KB/s|A004-260618 [87614e449974]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.103.207
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_64|765KB/s|A004-260618 [87614e449974]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_13|815KB/s|A001-260618 [f41514608274]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_13|815KB/s|A001-260618 [f41514608274]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_93|768KB/s|M003-260806 [41b342c6a469]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.209.222.150
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_93|768KB/s|M003-260806 [41b342c6a469]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_91|779KB/s|B004-260618 [1ee37f771a2d]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.211.131.30
+  sub_tag: B004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_91|779KB/s|B004-260618 [1ee37f771a2d]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_86|777KB/s|A001-260618 [da00d53774e1]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.209.221.90
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_86|777KB/s|A001-260618 [da00d53774e1]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_83|757KB/s|M003-260806 [c90be000fb9a]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.0.168
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_83|757KB/s|M003-260806 [c90be000fb9a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_70|884KB/s|A004-260618 [2d65d1243cf2]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.27
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_70|884KB/s|A004-260618 [2d65d1243cf2]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] B#🇯🇵JP_25|740KB/s|A001-260618 [e6089ad258b3]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.24
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_25|740KB/s|A001-260618 [e6089ad258b3]
+  _source_name: Barabama-freeclashnode
   _test_tag: B#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_76|709KB/s|A004-260618 [628946b20f24]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_76|709KB/s|A004-260618 [628946b20f24]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_71|712KB/s|A004-260618 [628946b20f24]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_71|712KB/s|A004-260618 [628946b20f24]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_42|657KB/s|A004-260618 [426d84de95a5]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_42|657KB/s|A004-260618 [426d84de95a5]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] B#🇯🇵JP_48|710KB/s|A004-260618 [a4aab8e57789]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 163.8.44.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_48|710KB/s|A004-260618 [a4aab8e57789]
+  _source_name: Barabama-freeclashnode
+  _test_tag: B#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_75|701KB/s|A004-260618 [2d65d1243cf2]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.47.148.27
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_75|701KB/s|A004-260618 [2d65d1243cf2]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_6|741KB/s|C001-260618 [40a0c43ccb10]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.9
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_6|741KB/s|C001-260618 [40a0c43ccb10]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_22|736KB/s|C001-260618 [40a0c43ccb10]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.9
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_22|736KB/s|C001-260618 [40a0c43ccb10]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_38|700KB/s|F003-260618 [269ba763de36]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.18
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_38|700KB/s|F003-260618 [269ba763de36]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_40|736KB/s|F003-260618 [269ba763de36]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 136.176.200.18
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_40|736KB/s|F003-260618 [269ba763de36]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_46|705KB/s|R001-260618 [a794459e6103]'
+  alterId: 0
+  cipher: auto
+  port: 11371
+  server: 82.47.148.33
+  skip-cert-verify: true
+  sub_tag: R001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_46|705KB/s|R001-260618 [a794459e6103]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_52|751KB/s|A004-260618 [d27efd7f9212]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.26
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_52|751KB/s|A004-260618 [d27efd7f9212]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_53|630KB/s|A004-260618 [68830f0a160f]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.8
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_53|630KB/s|A004-260618 [68830f0a160f]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_3|542KB/s|A004-260618 [550cb4940160]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.83.171.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_3|542KB/s|A004-260618 [550cb4940160]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_55|727KB/s|A004-260618 [d27efd7f9212]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.26
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_55|727KB/s|A004-260618 [d27efd7f9212]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_52|718KB/s|A004-260618 [876a29701107]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_52|718KB/s|A004-260618 [876a29701107]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_47|724KB/s|A004-260618 [9a7dc324640d]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.33
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_47|724KB/s|A004-260618 [9a7dc324640d]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_46|639KB/s|A004-260618 [9a7dc324640d]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.33
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_46|639KB/s|A004-260618 [9a7dc324640d]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_57|663KB/s|A004-260618 [5885ddb18355]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_57|663KB/s|A004-260618 [5885ddb18355]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_96|659KB/s|A004-260618 [57399537a3a5]'
+  network: ws
+  port: 52923
+  server: 140.245.91.236
+  sub_tag: A004-260618
+  type: vless
+  udp: true
+  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
+  ws-opts:
+    headers:
+      Host: ''
+      User-Agent: Mozilla/5.0 (Windows NT 6.3; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_96|659KB/s|A004-260618 [57399537a3a5]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_2|532KB/s|A004-260618 [f9a4ab0419b8]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_2|532KB/s|A004-260618 [f9a4ab0419b8]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_1|568KB/s|A001-260618 [4c3f2184d918]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_1|568KB/s|A001-260618 [4c3f2184d918]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇰🇷KR_12|550KB/s|A004-260618 [b4328e033f25]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 800
+  server: 129.154.61.196
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇰🇷KR_12|550KB/s|A004-260618 [b4328e033f25]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇰🇷KR_13|627KB/s|A004-260618 [b15207ff264e]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 800
+  server: 129.154.61.196
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇰🇷KR_13|627KB/s|A004-260618 [b15207ff264e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_1|514KB/s|A001-260618 [4c3f2184d918]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_1|514KB/s|A001-260618 [4c3f2184d918]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_3|560KB/s|A004-260618 [550cb4940160]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.83.171.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_3|560KB/s|A004-260618 [550cb4940160]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_50|677KB/s|A004-260618 [68830f0a160f]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.8
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_50|677KB/s|A004-260618 [68830f0a160f]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_49|593KB/s|A004-260618 [876a29701107]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_49|593KB/s|A004-260618 [876a29701107]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_45|638KB/s|R001-260618 [a794459e6103]'
+  alterId: 0
+  cipher: auto
+  port: 11371
+  server: 82.47.148.33
+  skip-cert-verify: true
+  sub_tag: R001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_45|638KB/s|R001-260618 [a794459e6103]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_35|677KB/s|A004-260618 [5e9c9cca9812]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 8880
+  server: 161.33.20.255
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  ws-opts:
+    headers:
+      Host: 161.33.20.255
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+  xudp: true
+  packet-encoding: xudp
+  servername: 161.33.20.255
+  original_name: 🇯🇵JP_35|677KB/s|A004-260618 [5e9c9cca9812]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_38|640KB/s|C001-260618 [862818d4beec]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 1270
+  server: 163.8.44.8
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_38|640KB/s|C001-260618 [862818d4beec]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_39|704KB/s|C001-260618 [872bf3992b0c]'
+  alterId: 0
+  cipher: auto
+  port: 11371
+  server: 82.47.148.24
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_39|704KB/s|C001-260618 [872bf3992b0c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇰🇷KR_9|589KB/s|A004-260618 [b15207ff264e]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 800
+  server: 129.154.61.196
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇰🇷KR_9|589KB/s|A004-260618 [b15207ff264e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_54|615KB/s|A004-260618 [5885ddb18355]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_54|615KB/s|A004-260618 [5885ddb18355]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_63|714KB/s|A001-260618 [e6089ad258b3]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.24
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_63|714KB/s|A001-260618 [e6089ad258b3]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_5|543KB/s|M003-260806 [3262cce121ba]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 138.199.62.226
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_5|543KB/s|M003-260806 [3262cce121ba]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_37|764KB/s|C001-260618 [872bf3992b0c]'
+  alterId: 0
+  cipher: auto
+  port: 11371
+  server: 82.47.148.24
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_37|764KB/s|C001-260618 [872bf3992b0c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_33|665KB/s|A004-260618 [5e9c9cca9812]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 8880
+  server: 161.33.20.255
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  ws-opts:
+    headers:
+      Host: 161.33.20.255
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+  xudp: true
+  packet-encoding: xudp
+  servername: 161.33.20.255
+  original_name: 🇯🇵JP_33|665KB/s|A004-260618 [5e9c9cca9812]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_23|708KB/s|A001-260618 [4a4bc39bc62e]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 163.8.44.8
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_23|708KB/s|A001-260618 [4a4bc39bc62e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_84|683KB/s|A004-260618 [d82f85d321f7]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 80
+  server: 168.138.43.75
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  ws-opts:
+    headers:
+      Host: jp01.a0a.xyz
+    path: /cctv13.m3u8
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_84|683KB/s|A004-260618 [d82f85d321f7]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_3|693KB/s|A004-260618 [9b979370a274]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 8880
+  server: 161.33.20.255
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  ws-opts:
+    headers:
+      Host: 161.33.20.255
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_3|693KB/s|A004-260618 [9b979370a274]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_53|681KB/s|A004-260618 [3aba00d81d76]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_53|681KB/s|A004-260618 [3aba00d81d76]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_51|577KB/s|A004-260618 [95aa42d66d7b]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.35
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_51|577KB/s|A004-260618 [95aa42d66d7b]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_51|644KB/s|P002-260618 [6d155312b3ea]'
+  alterId: 0
+  cipher: auto
+  port: 1270
+  server: 163.8.44.17
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_51|644KB/s|P002-260618 [6d155312b3ea]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_54|717KB/s|A004-260618 [95aa42d66d7b]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.35
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_54|717KB/s|A004-260618 [95aa42d66d7b]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_24|704KB/s|A001-260618 [4a4bc39bc62e]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 163.8.44.8
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_24|704KB/s|A001-260618 [4a4bc39bc62e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_2|531KB/s|A004-260618 [f9a4ab0419b8]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_2|531KB/s|A004-260618 [f9a4ab0419b8]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_48|742KB/s|P002-260618 [6d155312b3ea]'
+  alterId: 0
+  cipher: auto
+  port: 1270
+  server: 163.8.44.17
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_48|742KB/s|P002-260618 [6d155312b3ea]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_20|688KB/s|A004-260618 [9b979370a274]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 8880
+  server: 161.33.20.255
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  ws-opts:
+    headers:
+      Host: 161.33.20.255
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_20|688KB/s|A004-260618 [9b979370a274]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_68|709KB/s|A004-260618 [a4aab8e57789]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 163.8.44.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_68|709KB/s|A004-260618 [a4aab8e57789]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_36|682KB/s|C001-260618 [862818d4beec]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 1270
+  server: 163.8.44.8
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_36|682KB/s|C001-260618 [862818d4beec]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_56|731KB/s|A004-260618 [3aba00d81d76]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_56|731KB/s|A004-260618 [3aba00d81d76]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_86|628KB/s|M003-260806 [d88b016446e5]'
+  alpn:
+  - ''
+  alterId: '0'
+  cipher: auto
+  network: ws
+  port: 2082
+  server: 126.25.69.241
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 3b819471-cb38-41a8-ad11-81325bc16ee3
+  ws-opts:
+    headers:
+      Host: www.bing.com
+    path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_86|628KB/s|M003-260806 [d88b016446e5]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_79|616KB/s|M003-260806 [d88b016446e5]'
+  alpn:
+  - ''
+  alterId: '0'
+  cipher: auto
+  network: ws
+  port: 2082
+  server: 126.25.69.241
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 3b819471-cb38-41a8-ad11-81325bc16ee3
+  ws-opts:
+    headers:
+      Host: www.bing.com
+    path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
+  xudp: true
+  packet-encoding: xudp
+  original_name: 🇯🇵JP_79|616KB/s|M003-260806 [d88b016446e5]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_24|519KB/s|M003-260806 [01d1cf0e8ceb]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.110.49.18
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_24|519KB/s|M003-260806 [01d1cf0e8ceb]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|A004-260618 [52f1a1bed831]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 147.136.86.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_6|518KB/s|A004-260618 [52f1a1bed831]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_30|648KB/s|A004-260618 [1f764f58ae8a]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_30|648KB/s|A004-260618 [1f764f58ae8a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_10|515KB/s|A004-260618 [302d371dd5d8]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.119.143.20
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_10|515KB/s|A004-260618 [302d371dd5d8]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_12|514KB/s|A004-260618 [5b5619493f72]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.119.143.11
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_12|514KB/s|A004-260618 [5b5619493f72]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_32|631KB/s|A004-260618 [1f764f58ae8a]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_32|631KB/s|A004-260618 [1f764f58ae8a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_37|647KB/s|C001-260618 [722306446387]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_37|647KB/s|C001-260618 [722306446387]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_8|646KB/s|C001-260618 [bc8ab15e6bbe]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_8|646KB/s|C001-260618 [bc8ab15e6bbe]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_15|642KB/s|C001-260618 [bc8ab15e6bbe]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_15|642KB/s|C001-260618 [bc8ab15e6bbe]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_25|527KB/s|A004-260618 [1f891e249a49]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.83.114.108
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_25|527KB/s|A004-260618 [1f891e249a49]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_30|575KB/s|A004-260618 [427b6e140577]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_30|575KB/s|A004-260618 [427b6e140577]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_66|637KB/s|A004-260618 [15ea083ee749]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 1270
+  server: 136.176.200.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_66|637KB/s|A004-260618 [15ea083ee749]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_35|637KB/s|C001-260618 [722306446387]'
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: true
+  sub_tag: C001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_35|637KB/s|C001-260618 [722306446387]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_22|630KB/s|A001-260618 [d3f58c8a5f38]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_22|630KB/s|A001-260618 [d3f58c8a5f38]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|A004-260618 [9404c5e2ae2b]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 164.37.216.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_9|529KB/s|A004-260618 [9404c5e2ae2b]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_68|643KB/s|A004-260618 [da7540025668]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 136.176.200.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_68|643KB/s|A004-260618 [da7540025668]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_16|518KB/s|M003-260806 [59f79578a1d7]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.229.48.9
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_16|518KB/s|M003-260806 [59f79578a1d7]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_40|611KB/s|A004-260618 [7164ca6b751c]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_40|611KB/s|A004-260618 [7164ca6b751c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_23|629KB/s|A001-260618 [d3f58c8a5f38]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: false
+  sub_tag: A001-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_23|629KB/s|A001-260618 [d3f58c8a5f38]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_7|521KB/s|C001-260618 [ece57f5b49ed]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.134.118.18
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_7|521KB/s|C001-260618 [ece57f5b49ed]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [486fd3e8a5aa]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 155.117.215.18
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_3|514KB/s|F003-260618 [486fd3e8a5aa]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_5|522KB/s|A004-260618 [9404c5e2ae2b]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 164.37.216.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_5|522KB/s|A004-260618 [9404c5e2ae2b]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|F003-260618 [325d2306a02c]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 164.37.216.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_6|518KB/s|F003-260618 [325d2306a02c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_7|515KB/s|A004-260618 [52f1a1bed831]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 147.136.86.9
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_7|515KB/s|A004-260618 [52f1a1bed831]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_1|526KB/s|F003-260618 [e5b1e8a76c83]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 155.117.215.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_1|526KB/s|F003-260618 [e5b1e8a76c83]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_19|513KB/s|A004-260618 [f91ef2ef1509]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.209
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_19|513KB/s|A004-260618 [f91ef2ef1509]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_28|643KB/s|A004-260618 [427b6e140577]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_28|643KB/s|A004-260618 [427b6e140577]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_8|522KB/s|A004-260618 [5b5619493f72]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.119.143.11
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_8|522KB/s|A004-260618 [5b5619493f72]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_42|528KB/s|A004-260618 [7164ca6b751c]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 1270
+  server: 136.176.200.8
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_42|528KB/s|A004-260618 [7164ca6b751c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_10|521KB/s|Z001-260618 [0ba1abd2a935]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.18
+  sub_tag: Z001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_10|521KB/s|Z001-260618 [0ba1abd2a935]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_27|645KB/s|A004-260618 [78bb12bb470f]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 136.176.200.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_27|645KB/s|A004-260618 [78bb12bb470f]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_12|525KB/s|M003-260806 [01d1cf0e8ceb]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.110.49.18
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_12|525KB/s|M003-260806 [01d1cf0e8ceb]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_62|643KB/s|A004-260618 [da7540025668]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 136.176.200.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_62|643KB/s|A004-260618 [da7540025668]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
 - name: '[Barabama-datiya] A#🇸🇬 新加坡2'
   server: 91.124.168.9
   port: 19999
@@ -42,15 +1500,324 @@ proxies:
   original_name: 🇸🇬 新加坡2
   _source_name: Barabama-datiya
   _test_tag: A#
-- name: '[Barabama-datiya] A#🇸🇬 新加坡2_2'
-  server: 91.124.168.9
-  port: 19999
-  type: ss
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_72|599KB/s|A004-260618 [15ea083ee749]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 1270
+  server: 136.176.200.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_72|599KB/s|A004-260618 [15ea083ee749]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_5|527KB/s|M003-260806 [59f79578a1d7]'
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.229.48.9
+  sub_tag: M003-260806
+  type: ss
   udp: true
-  original_name: 🇸🇬 新加坡2_2
-  _source_name: Barabama-datiya
+  original_name: 🇸🇬SG_5|527KB/s|M003-260806 [59f79578a1d7]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_33|649KB/s|A004-260618 [68abc71848dd]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 11371
+  server: 136.176.200.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_33|649KB/s|A004-260618 [68abc71848dd]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_29|608KB/s|A004-260618 [78bb12bb470f]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 136.176.200.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_29|608KB/s|A004-260618 [78bb12bb470f]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_17|521KB/s|Z001-260618 [0ba1abd2a935]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.18
+  sub_tag: Z001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_17|521KB/s|Z001-260618 [0ba1abd2a935]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_2|521KB/s|F003-260618 [486fd3e8a5aa]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 155.117.215.18
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_2|521KB/s|F003-260618 [486fd3e8a5aa]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_16|523KB/s|C001-260618 [768358374c49]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_16|523KB/s|C001-260618 [768358374c49]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_23|521KB/s|M003-260806 [b1079a5a2ff7]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.53
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_23|521KB/s|M003-260806 [b1079a5a2ff7]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_1|514KB/s|F003-260618 [325d2306a02c]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 164.37.216.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_1|514KB/s|F003-260618 [325d2306a02c]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_4|533KB/s|F003-260618 [9a4c513e76c9]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_4|533KB/s|F003-260618 [9a4c513e76c9]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_18|516KB/s|M003-260806 [67d5c0edadd0]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.83
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_18|516KB/s|M003-260806 [67d5c0edadd0]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_31|638KB/s|A004-260618 [68abc71848dd]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 11371
+  server: 136.176.200.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+  original_name: 🇯🇵JP_31|638KB/s|A004-260618 [68abc71848dd]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_13|519KB/s|A004-260618 [1f891e249a49]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.83.114.108
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_13|519KB/s|A004-260618 [1f891e249a49]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_14|515KB/s|A004-260618 [f91ef2ef1509]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.209
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_14|515KB/s|A004-260618 [f91ef2ef1509]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_31|515KB/s|M003-260806 [67d5c0edadd0]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.83
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_31|515KB/s|M003-260806 [67d5c0edadd0]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [e5b1e8a76c83]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 155.117.215.9
+  sub_tag: F003-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_3|514KB/s|F003-260618 [e5b1e8a76c83]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|C001-260618 [768358374c49]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_9|529KB/s|C001-260618 [768358374c49]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_4|515KB/s|C001-260618 [ece57f5b49ed]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.134.118.18
+  sub_tag: C001-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_4|515KB/s|C001-260618 [ece57f5b49ed]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_32|565KB/s|M003-260806 [780b1aa55911]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.83.114.90
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_32|565KB/s|M003-260806 [780b1aa55911]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_18|523KB/s|A004-260618 [a994038d8ff3]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.37
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_18|523KB/s|A004-260618 [a994038d8ff3]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_30|516KB/s|M003-260806 [6ac62e7a9852]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.70
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_30|516KB/s|M003-260806 [6ac62e7a9852]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_27|512KB/s|B006-260618 [56cafd6a018a]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.73
+  sub_tag: B006-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_27|512KB/s|B006-260618 [56cafd6a018a]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_20|513KB/s|A004-260618 [28fba5fcad59]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.49
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_20|513KB/s|A004-260618 [28fba5fcad59]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇸🇬SG_22|526KB/s|M003-260806 [ad9fca64dbea]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.50
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇸🇬SG_22|526KB/s|M003-260806 [ad9fca64dbea]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇰🇷KR_16|598KB/s|M003-260806 [cceb9d3d6579]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 800
+  server: 129.154.61.196
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  type: vmess
+  udp: true
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  xudp: true
+  packet-encoding: xudp
+  servername: 129.154.61.196
+  original_name: 🇰🇷KR_16|598KB/s|M003-260806 [cceb9d3d6579]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[shaoyouvip] A#🇯🇵JP_1'
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
+  original_name: 🇯🇵JP_1
+  _source_name: shaoyouvip
   _test_tag: A#
 - name: '[snakem982] A#🇺🇸 美国 | USA 7'
   server: 137.175.82.41
@@ -66,6 +1833,33 @@ proxies:
   - h3
   udp: true
   original_name: 🇺🇸 美国 | USA 7
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_102|766KB/s|B006-260618 [c0db2bdb0bbf]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.91.18.202
+  sub_tag: B006-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_102|766KB/s|B006-260618 [c0db2bdb0bbf]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 2'
+  server: 137.175.82.41
+  port: 45678
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 2
   _source_name: snakem982
   _test_tag: A#
 - name: '[Barabama-datiya] A#🇸🇬 新加坡 2'
@@ -127,39 +1921,6 @@ proxies:
   original_name: 新加坡(yudou99.com 玉豆分享) (2)
   _source_name: Barabama-yudou
   _test_tag: A#
-- name: '[Barabama-datiya] A#🇸🇬 新加坡 2_2'
-  server: 91.124.168.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-  original_name: 🇸🇬 新加坡 2_2
-  _source_name: Barabama-datiya
-  _test_tag: A#
-- name: '[Barabama-datiya] A#🇸🇬 新加坡3_2'
-  server: 91.124.168.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-  original_name: 🇸🇬 新加坡3_2
-  _source_name: Barabama-datiya
-  _test_tag: A#
 - name: '[Barabama-datiya] A#🇸🇬 新加坡3'
   server: 91.124.168.7
   port: 52014
@@ -179,15 +1940,35 @@ proxies:
   original_name: 🇸🇬 新加坡3
   _source_name: Barabama-datiya
   _test_tag: A#
-- name: '[zhuhaiuk] A#JP - zhuhai.uk 03'
+- name: '[zhuhaiuk] A#JP - zhuhai.uk 02'
   type: http
-  server: fan.587475.xyz
+  server: jpgmo101-cdn-route.couldflare-cdn.com
   port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
   tls: true
-  sni: fan.587475.xyz
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
   skip-cert-verify: true
-  original_name: JP - zhuhai.uk 03
+  original_name: JP - zhuhai.uk 02
   _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[zhuhaiuk] A#KR - zhuhai.uk'
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+  original_name: KR - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_77|777KB/s|A004-260618 [35de64392cbf]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.8.185
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_77|777KB/s|A004-260618 [35de64392cbf]
+  _source_name: Barabama-freeclashnode
   _test_tag: A#
 - name: '[zhuhaiuk] A#HK - zhuhai.uk'
   type: http
@@ -196,6 +1977,53 @@ proxies:
   tls: true
   skip-cert-verify: true
   original_name: HK - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 3'
+  server: 204.202.24.21
+  port: 35678
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 3
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇭🇰HK_7|541KB/s|M003-260806 [1a7236452a88]'
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇭🇰HK_7|541KB/s|M003-260806 [1a7236452a88]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[zhuhaiuk] A#JP - zhuhai.uk'
+  type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
+  original_name: JP - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[zhuhaiuk] A#HK - zhuhai.uk 02'
+  type: socks5
+  server: 47.76.186.28
+  port: 11408
+  username: '111'
+  password: '111'
+  original_name: HK - zhuhai.uk 02
   _source_name: zhuhaiuk
   _test_tag: A#
 - name: '[snakem982] A#🇭🇰 香港 | HKG'
@@ -215,6 +2043,19 @@ proxies:
   original_name: 🇭🇰 香港 | HKG
   _source_name: snakem982
   _test_tag: A#
+- type: vless
+  name: '[Barabama-freeclashnode] A#HK香港(mibei77.com 米贝节点分享) (2)'
+  server: 216.167.115.108
+  port: 443
+  uuid: 3fa19440-0e1f-468d-ba4b-fcc5f08d4573
+  udp: true
+  tls: true
+  servername: tt.hysenvedio.top
+  sni: tt.hysenvedio.top
+  skip-cert-verify: false
+  original_name: HK香港(mibei77.com 米贝节点分享) (2)
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
 - name: '[ripaojiedian] B503#🇭🇰 香港2|@ripaojiedian'
   server: 191.223.39.187
   port: 443
@@ -233,6 +2074,57 @@ proxies:
   udp: true
   original_name: 🇭🇰 香港2|@ripaojiedian
   _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇭🇰 香港2_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0495
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇭🇰 香港2_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇭🇰 香港3_2'
+  server: 191.223.39.187
+  port: 443
+  type: vless
+  uuid: afad8e36-5e33-4bc3-85c9-ae5d56d38fb7
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇭🇰 香港3_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇭🇰 香港_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0282
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇭🇰 香港_2
+  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇭🇰 香港2_3'
   server: prem-n1.go-cdn.dev
@@ -285,31 +2177,57 @@ proxies:
   original_name: 🇭🇰 香港3_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[zhuhaiuk] B#HK - zhuhai.uk 02'
-  type: socks5
-  server: 47.76.186.28
-  port: 11408
-  username: '111'
-  password: '111'
-  original_name: HK - zhuhai.uk 02
-  _source_name: zhuhaiuk
-  _test_tag: B#
-- name: '[zhuhaiuk] A#KR - zhuhai.uk'
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-  original_name: KR - zhuhai.uk
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[shaoyouvip] A#🇯🇵JP_1'
+- type: vless
+  name: '[Barabama-freeclashnode] B503#HK香港(mibei77.com 米贝节点分享)'
+  server: cf.3666888.xyz
   port: 443
-  server: 18.182.134.122
-  skip-cert-verify: true
+  uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+  udp: true
   tls: true
-  type: http
-  original_name: 🇯🇵JP_1
-  _source_name: shaoyouvip
+  servername: cf-1rm.pages.dev
+  sni: cf-1rm.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+  original_name: HK香港(mibei77.com 米贝节点分享)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[ripaojiedian] A#🇹🇼 台湾|@ripaojiedian'
+  server: 104.192.82.52
+  port: 443
+  type: vless
+  uuid: f7a7f0a5-b321-4572-9e76-12d733d294fc
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
+    short-id: 664f6c2dcbea3b3d
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇹🇼 台湾|@ripaojiedian
+  _source_name: ripaojiedian
   _test_tag: A#
+- name: '[Barabama-datiya] B503#🇹🇼 台湾_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇹🇼 台湾_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇹🇼 台湾_3'
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -326,7 +2244,23 @@ proxies:
   original_name: 🇹🇼 台湾_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B#🇹🇼 台湾1_2'
+- name: '[Barabama-datiya] B503#🇹🇼 台湾2_2'
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  type: trojan
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  sni: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
+  udp: true
+  original_name: 🇹🇼 台湾2_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B#🇹🇼 台湾1'
   server: zhilegelian444.bpca2026.top
   port: 443
   type: trojan
@@ -334,7 +2268,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-  original_name: 🇹🇼 台湾1_2
+  original_name: 🇹🇼 台湾1
   _source_name: Barabama-datiya
   _test_tag: B#
 - name: '[Barabama-datiya] B503#🇹🇼 台湾2_3'
@@ -353,47 +2287,239 @@ proxies:
   original_name: 🇹🇼 台湾2_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[ripaojiedian] B#🇹🇼 台湾|@ripaojiedian'
-  server: 104.192.82.52
+- name: '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾'
+  type: vmess
+  server: 654168416355441.oylfmxz.cn
   port: 443
-  type: vless
-  uuid: f7a7f0a5-b321-4572-9e76-12d733d294fc
+  uuid: d90e4077-bc7e-414d-a650-70bf1baae4d6
+  alterId: 0
+  cipher: auto
   tls: true
-  tfo: false
-  flow: xtls-rprx-vision
   skip-cert-verify: true
-  reality-opts:
-    public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
-    short-id: 664f6c2dcbea3b3d
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
+  network: ws
   udp: true
-  original_name: 🇹🇼 台湾|@ripaojiedian
-  _source_name: ripaojiedian
-  _test_tag: B#
-- name: '[zhuhaiuk] A#JP - zhuhai.uk'
-  type: http
-  server: jpgmo101-cdn-route.couldflare-cdn.com
+  original_name: 🇹🇼_TW_中国台湾
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_2'
+  type: vmess
+  server: 654168416355441.oylfmxz.cn
   port: 443
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
+  uuid: d90e4077-bc7e-414d-a650-70bf1baae4d6
+  alterId: 0
+  cipher: auto
   tls: true
-  sni: jpgmo101-cdn-route.couldflare-cdn.com
-  original_name: JP - zhuhai.uk
+  skip-cert-verify: true
+  network: ws
+  udp: true
+  original_name: 🇹🇼_TW_中国台湾_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_3'
+  type: vmess
+  server: 654168416355441.oylfmxz.cn
+  port: 443
+  uuid: d90e4077-bc7e-414d-a650-70bf1baae4d6
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  network: ws
+  udp: true
+  original_name: 🇹🇼_TW_中国台湾_3
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  type: http
+  server: fan.587475.xyz
+  port: 443
+  tls: true
+  sni: fan.587475.xyz
+  skip-cert-verify: true
+  original_name: JP - zhuhai.uk 03
   _source_name: zhuhaiuk
   _test_tag: A#
-- name: '[zhuhaiuk] A#JP - zhuhai.uk 02'
-  type: http
-  server: jpgmo101-cdn-route.couldflare-cdn.com
-  port: 443
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
+- type: vmess
+  name: '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚'
+  server: 31.57.98.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
   tls: true
-  sni: jpgmo101-cdn-route.couldflare-cdn.com
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  original_name: 🇳🇬NG尼日利亚
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- type: ss
+  name: '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)'
+  server: 47.91.15.175
+  port: 5555
+  password: '123456'
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  original_name: 🇯🇵JP日本丨yoyapai.com (4)
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- type: ss
+  name: '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)_2'
+  server: 47.91.15.175
+  port: 5555
+  password: '123456'
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  original_name: 🇯🇵JP日本丨yoyapai.com (4)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- type: vmess
+  name: '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚_2'
+  server: 31.57.98.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  original_name: 🇳🇬NG尼日利亚_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_43|729KB/s|A004-260618 [426d84de95a5]'
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 163.8.44.18
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_43|729KB/s|A004-260618 [426d84de95a5]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_74|681KB/s|A004-260618 [71cefaa6623e]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 80
+  server: 168.138.43.75
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  ws-opts:
+    headers:
+      Host: 168.138.43.75
+    path: /cctv13.m3u8
+  xudp: true
+  packet-encoding: xudp
+  servername: 168.138.43.75
+  original_name: 🇯🇵JP_74|681KB/s|A004-260618 [71cefaa6623e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_97|558KB/s|B006-260618 [4673edc1710d]'
+  password: EGJDy5Kg
+  port: 42000
+  server: 103.248.150.50
   skip-cert-verify: true
-  original_name: JP - zhuhai.uk 02
-  _source_name: zhuhaiuk
+  sub_tag: B006-260618
+  type: socks5
+  username: paZFN3JA
+  udp: true
+  original_name: 🇯🇵JP_97|558KB/s|B006-260618 [4673edc1710d]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_92|584KB/s|M003-260806 [b54fed9f3634]'
+  client-fingerprint: chrome
+  password: F3NzMNuYnG7akU2mSlBY
+  port: 8443
+  server: 193.123.160.109
+  skip-cert-verify: true
+  sni: www.microsoft.com
+  sub_tag: M003-260806
+  type: trojan
+  udp: true
+  network: tcp
+  original_name: 🇯🇵JP_92|584KB/s|M003-260806 [b54fed9f3634]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_75|531KB/s|A004-260618 [71cefaa6623e]'
+  alterId: 0
+  cipher: auto
+  network: ws
+  port: 80
+  server: 168.138.43.75
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  ws-opts:
+    headers:
+      Host: 168.138.43.75
+    path: /cctv13.m3u8
+  xudp: true
+  packet-encoding: xudp
+  servername: 168.138.43.75
+  original_name: 🇯🇵JP_75|531KB/s|A004-260618 [71cefaa6623e]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_104|732KB/s|M003-260806 [74bbbf597eab]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.91.16.50
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_104|732KB/s|M003-260806 [74bbbf597eab]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_71|668KB/s|M003-260806 [8ac1dc0f9623]'
+  client-fingerprint: chrome
+  password: F3NzMNuYnG7akU2mSlBY
+  port: 8443
+  server: 193.123.160.109
+  skip-cert-verify: true
+  sni: 193.123.160.109
+  sub_tag: M003-260806
+  type: trojan
+  udp: true
+  network: tcp
+  original_name: 🇯🇵JP_71|668KB/s|M003-260806 [8ac1dc0f9623]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_92|769KB/s|A001-260618 [eb18b0bce6cd]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.18.189
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_92|769KB/s|A001-260618 [eb18b0bce6cd]
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- name: '[Barabama-freeclashnode] A#🇯🇵JP_105|725KB/s|M003-260806 [586c6429ee2f]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.3.83
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_105|725KB/s|M003-260806 [586c6429ee2f]
+  _source_name: Barabama-freeclashnode
   _test_tag: A#
 - name: '[Barabama-datiya] B503#🇯🇵 日本5'
   server: 139.162.91.209
@@ -418,17 +2544,17 @@ proxies:
   original_name: 🇯🇵 日本5
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
-  server: 45.76.100.165
+- name: '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
+  server: 139.162.90.40
   port: 443
   type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
+    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
+    short-id: d41fc650
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -438,30 +2564,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本1|@ripaojiedian
-  _source_name: ripaojiedian
-  _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  server: 139.162.91.247
-  port: 443
-  type: vless
-  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
-    short-id: 3237556a
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本4|@ripaojiedian
+  original_name: 🇯🇵 日本3|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
 - name: '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
@@ -487,17 +2590,17 @@ proxies:
   original_name: 🇯🇵 日本5|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
-  server: 139.162.90.40
+- name: '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
+  server: 139.162.91.182
   port: 443
   type: vless
-  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
-    short-id: d41fc650
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -507,54 +2610,8 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本3|@ripaojiedian
+  original_name: 🇯🇵 日本2|@ripaojiedian
   _source_name: ripaojiedian
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本1'
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本1
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本5_2'
-  server: 139.162.91.209
-  port: 443
-  type: vless
-  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
-    short-id: 83fcd6d1
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本5_2
-  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本3'
   server: 139.162.91.182
@@ -579,17 +2636,17 @@ proxies:
   original_name: 🇯🇵 日本3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
-  server: 139.162.91.182
+- name: '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
+  server: 139.162.91.247
   port: 443
   type: vless
-  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
-    short-id: db1a5f5e
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -599,7 +2656,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本2|@ripaojiedian
+  original_name: 🇯🇵 日本4|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
 - name: '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
@@ -625,29 +2682,6 @@ proxies:
   original_name: 🇯🇵 日本|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本1_2'
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本1_2
-  _source_name: Barabama-datiya
-  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本3_2'
   server: 139.162.91.182
   port: 443
@@ -671,6 +2705,91 @@ proxies:
   original_name: 🇯🇵 日本3_2
   _source_name: Barabama-datiya
   _test_tag: B503#
+- name: '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本1|@ripaojiedian
+  _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本1'
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本1
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  server: 139.162.91.247
+  port: 443
+  type: vless
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本4_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本1_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0586
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇯🇵 日本1_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本3_3'
   server: 139.162.91.182
   port: 443
@@ -692,6 +2811,22 @@ proxies:
     v2ray-http-upgrade: false
   udp: true
   original_name: 🇯🇵 日本3_3
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本2_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0491
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇯🇵 日本2_2
   _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本2_3'
@@ -749,23 +2884,6 @@ proxies:
   original_name: 🇯🇵 日本4_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[snakem982] B503#🇯🇵 日本 | JPN'
-  server: joyfuller-altruists.quick-cdn.net
-  port: 443
-  type: vless
-  uuid: e6eb0be3-3573-4d02-b940-72f4d3b11830
-  tls: true
-  servername: joyfuller-altruists.quick-cdn.net
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: joyfuller-altruists.quick-cdn.net
-  udp: true
-  original_name: 🇯🇵 日本 | JPN
-  _source_name: snakem982
-  _test_tag: B503#
 - name: '[snakem982] B503#🇯🇵 日本 | JPN 2'
   server: ridding-dreary.video-streams.org
   port: 443
@@ -783,6 +2901,235 @@ proxies:
   original_name: 🇯🇵 日本 | JPN 2
   _source_name: snakem982
   _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)'
+  server: 154.197.88.253
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  tls: true
+  servername: notls.lukongtou.eu.org
+  sni: notls.lukongtou.eu.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: notls.lukongtou.eu.org
+  original_name: 🇯🇵JP日本節點丨yoyapai.com (2)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[snakem982] B503#🇯🇵 日本 | JPN'
+  server: joyfuller-altruists.quick-cdn.net
+  port: 443
+  type: vless
+  uuid: e6eb0be3-3573-4d02-b940-72f4d3b11830
+  tls: true
+  servername: joyfuller-altruists.quick-cdn.net
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: joyfuller-altruists.quick-cdn.net
+  udp: true
+  original_name: 🇯🇵 日本 | JPN
+  _source_name: snakem982
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com'
+  server: 2.27.27.64
+  port: 443
+  uuid: 94d2d711-76e5-4d82-a3c9-4f06fd5558c8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: jp.musicwave.net
+  sni: jp.musicwave.net
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qBtxq4RZxDLCJT8i48iaGMhacv8MOI0yhIFiuwYJm08
+    short-id: 825d392c67e4
+  original_name: 🇯🇵JP日本丨yoyapai.com
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)'
+  server: 45.192.200.66
+  port: 8443
+  uuid: cf39fab0-bb85-42cb-9945-2ad69d78e575
+  udp: true
+  tls: true
+  servername: rubifen.adaspoloandco.com
+  sni: rubifen.adaspoloandco.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /GOrbEh
+    headers:
+      Host: rubifen.adaspoloandco.com
+  original_name: 🇯🇵日本丨yoyapai.com (2)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)_2'
+  server: 154.197.88.253
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  tls: true
+  servername: notls.lukongtou.eu.org
+  sni: notls.lukongtou.eu.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: notls.lukongtou.eu.org
+  original_name: 🇯🇵JP日本節點丨yoyapai.com (2)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com_2'
+  server: 2.27.27.64
+  port: 443
+  uuid: 94d2d711-76e5-4d82-a3c9-4f06fd5558c8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: jp.musicwave.net
+  sni: jp.musicwave.net
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qBtxq4RZxDLCJT8i48iaGMhacv8MOI0yhIFiuwYJm08
+    short-id: 825d392c67e4
+  original_name: 🇯🇵JP日本丨yoyapai.com_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)_2'
+  server: 45.192.200.66
+  port: 8443
+  uuid: cf39fab0-bb85-42cb-9945-2ad69d78e575
+  udp: true
+  tls: true
+  servername: rubifen.adaspoloandco.com
+  sni: rubifen.adaspoloandco.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /GOrbEh
+    headers:
+      Host: rubifen.adaspoloandco.com
+  original_name: 🇯🇵日本丨yoyapai.com (2)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)'
+  server: 154.31.112.237
+  port: 26418
+  uuid: ab2a5cc0-11d1-4bc4-a9d4-b5654ad18dc4
+  udp: true
+  tls: true
+  servername: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  sni: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  original_name: JP日本(mibei77.com 米贝节点分享) (2)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (3)'
+  server: 207.65.189.9
+  port: 443
+  uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+  udp: true
+  tls: true
+  servername: spsudu.pages.dev
+  sni: spsudu.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: spsudu.pages.dev
+  original_name: JP日本(mibei77.com 米贝节点分享) (3)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)'
+  server: 176.12.79.55
+  port: 443
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: kz2.s812331.shop
+  sni: kz2.s812331.shop
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: cCE65Z0VkOJlarZKjp-CnBB7p9G0KOGxV9u6dFex8As
+    short-id: a42edba9fd083572
+  original_name: JP日本(mibei77.com 米贝节点分享)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)_2'
+  server: 207.65.189.9
+  port: 443
+  uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
+  udp: true
+  tls: true
+  servername: spsudu.pages.dev
+  sni: spsudu.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: spsudu.pages.dev
+  original_name: JP日本(mibei77.com 米贝节点分享) (2)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)_3'
+  server: 176.12.79.55
+  port: 443
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: kz2.s812331.shop
+  sni: kz2.s812331.shop
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: cCE65Z0VkOJlarZKjp-CnBB7p9G0KOGxV9u6dFex8As
+    short-id: a42edba9fd083572
+  original_name: JP日本(mibei77.com 米贝节点分享)_3
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B#🇯🇵JP_101|694KB/s|M003-260806 [e7013ab8672d]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.7.48
+  sub_tag: M003-260806
+  type: ss
+  udp: true
+  original_name: 🇯🇵JP_101|694KB/s|M003-260806 [e7013ab8672d]
+  _source_name: Barabama-freeclashnode
+  _test_tag: B#
 - name: '[zhuhaiuk] A#SG - zhuhai.uk'
   type: http
   server: 154.26.139.24
@@ -809,22 +3156,40 @@ proxies:
   original_name: 🇸🇬 新加坡 | SGP
   _source_name: snakem982
   _test_tag: A#
-- name: '[Barabama-datiya] B503#🇸🇬 新加坡_3'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
+- type: vless
+  name: '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)'
+  server: 196.196.148.85
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   udp: true
-  original_name: 🇸🇬 新加坡_3
-  _source_name: Barabama-datiya
-  _test_tag: B503#
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  sni: 5d0319t.nl7.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  original_name: 🇸🇬SG新加坡丨yoyapai.com (3)
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
+- type: vless
+  name: '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)_2'
+  server: 196.196.148.85
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  sni: 5d0319t.nl7.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  original_name: 🇸🇬SG新加坡丨yoyapai.com (3)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: A#
 - name: '[ripaojiedian] B503#🇸🇬 新加坡2|@ripaojiedian'
   server: 107.149.188.208
   port: 443
@@ -843,6 +3208,75 @@ proxies:
   udp: true
   original_name: 🇸🇬 新加坡2|@ripaojiedian
   _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇸🇬 新加坡_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇸🇬 新加坡_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇸🇬 新加坡3_2'
+  server: 129.150.32.12
+  port: 20499
+  type: vless
+  uuid: 6e1af121-e1a6-4970-8c03-541c89b02d95
+  tls: false
+  tfo: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 129.150.32.12
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇸🇬 新加坡3_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇸🇬 新加坡2_2'
+  server: 107.149.188.208
+  port: 443
+  type: vless
+  uuid: ecf94f91-d273-44d6-aa61-b57b67668141
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
+    short-id: d775f62d2182fd20
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇸🇬 新加坡2_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇸🇬 新加坡_3'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇸🇬 新加坡_3
+  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇸🇬 新加坡3_3'
   server: 129.150.32.12
@@ -881,6 +3315,196 @@ proxies:
   original_name: 🇸🇬 新加坡2_3
   _source_name: Barabama-datiya
   _test_tag: B503#
+- type: vmess
+  name: '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡'
+  server: 2001:bc8:32d7:225::3
+  port: 55009
+  uuid: cd80d0a4-a8ef-4492-b956-da82a6cecaf9
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /0zNW56sF
+  original_name: 🇸🇬 SG新加坡
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)'
+  server: 104.21.28.176
+  port: 443
+  uuid: f5f0babe-aea2-4f07-a1fc-3c9820253f49
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Singapore1
+    headers:
+      Host: sg.lovehk.xyz
+  original_name: 🇸🇬SG新加坡丨yoyapai.com (2)
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com'
+  server: 103.25.202.102
+  port: 443
+  uuid: a853e120-3570-462b-aec1-e8f3d4f92d24
+  udp: true
+  tls: true
+  servername: asia.csmaster.site
+  sni: asia.csmaster.site
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: asia.csmaster.site
+  original_name: 🇸🇬SG新加坡丨yoyapai.com
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vmess
+  name: '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡_2'
+  server: 2001:bc8:32d7:225::3
+  port: 55009
+  uuid: cd80d0a4-a8ef-4492-b956-da82a6cecaf9
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /0zNW56sF
+  original_name: 🇸🇬 SG新加坡_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com_2'
+  server: 103.25.202.102
+  port: 443
+  uuid: a853e120-3570-462b-aec1-e8f3d4f92d24
+  udp: true
+  tls: true
+  servername: asia.csmaster.site
+  sni: asia.csmaster.site
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: asia.csmaster.site
+  original_name: 🇸🇬SG新加坡丨yoyapai.com_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)_2'
+  server: 104.21.28.176
+  port: 443
+  uuid: f5f0babe-aea2-4f07-a1fc-3c9820253f49
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Singapore1
+    headers:
+      Host: sg.lovehk.xyz
+  original_name: 🇸🇬SG新加坡丨yoyapai.com (2)_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡'
+  type: vless
+  server: 103.143.81.178
+  port: 443
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  network: ws
+  servername: shuma.ccwu.cc
+  tls: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: shuma.ccwu.cc
+  skip-cert-verify: true
+  udp: true
+  original_name: 🇭🇰_HK_中国香港->🇸🇬_SG_新加坡
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_2'
+  type: vless
+  server: 103.143.81.178
+  port: 443
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  network: ws
+  servername: shuma.ccwu.cc
+  tls: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: shuma.ccwu.cc
+  skip-cert-verify: true
+  udp: true
+  original_name: 🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_3'
+  type: vless
+  server: 103.143.81.178
+  port: 443
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  network: ws
+  servername: shuma.ccwu.cc
+  tls: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: shuma.ccwu.cc
+  skip-cert-verify: true
+  udp: true
+  original_name: 🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_3
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇰🇷 韩国_2'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0592
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇰🇷 韩国_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇰🇷 韩国_3'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0592
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇰🇷 韩国_3
+  _source_name: Barabama-datiya
+  _test_tag: B503#
 - name: '[ripaojiedian] B503#🇰🇷 韩国|@ripaojiedian'
   server: 107.149.126.51
   port: 443
@@ -899,22 +3523,6 @@ proxies:
   udp: true
   original_name: 🇰🇷 韩国|@ripaojiedian
   _source_name: ripaojiedian
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇰🇷 韩国_3'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0592
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇰🇷 韩国_3
-  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇰🇷 韩国2'
   server: 107.149.126.51
@@ -935,22 +3543,93 @@ proxies:
   original_name: 🇰🇷 韩国2
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[snakem982] A#🇺🇸 美国 | USA'
-  server: 38.174.184.194
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
+- name: '[Barabama-datiya] B503#🇰🇷 韩国2_2'
+  server: 107.149.126.51
+  port: 443
+  type: vless
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
   skip-cert-verify: true
-  alpn:
-  - h3
+  reality-opts:
+    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
+    short-id: bd4d01addd9e9d51
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-  original_name: 🇺🇸 美国 | USA
-  _source_name: snakem982
-  _test_tag: A#
+  original_name: 🇰🇷 韩国2_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com'
+  server: 104.17.144.29
+  port: 8880
+  uuid: 81d55675-8570-4b40-9a77-3125339a0f86
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=ProxyIP.KR.CMLiussss.net
+    headers:
+      Host: spring-sound-8d8e.36-9ff.workers.dev
+  original_name: 🇰🇷KR韩國丨yoyapai.com
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vmess
+  name: '[Barabama-freeclashnode] B503#🇰🇷KR韩国'
+  server: dp8yk.xiaoyan.io
+  port: 16616
+  uuid: 904f0569-8695-466f-97cf-0de2face1b46
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
+  original_name: 🇰🇷KR韩国
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vless
+  name: '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com_2'
+  server: 104.17.144.29
+  port: 8880
+  uuid: 81d55675-8570-4b40-9a77-3125339a0f86
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=ProxyIP.KR.CMLiussss.net
+    headers:
+      Host: spring-sound-8d8e.36-9ff.workers.dev
+  original_name: 🇰🇷KR韩國丨yoyapai.com_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
+- type: vmess
+  name: '[Barabama-freeclashnode] B503#🇰🇷KR韩国_2'
+  server: dp8yk.xiaoyan.io
+  port: 16616
+  uuid: 904f0569-8695-466f-97cf-0de2face1b46
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: f9309cc88637c26f552a1a64fb311cae.mobgslb.tbcache.com
+  original_name: 🇰🇷KR韩国_2
+  _source_name: Barabama-freeclashnode
+  _test_tag: B503#
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -967,25 +3646,9 @@ proxies:
   original_name: 🇺🇸US_3
   _source_name: shaoyouvip
   _test_tag: A#
-- name: '[snakem982] A#🇺🇸 美国 | USA 2'
-  server: 137.175.82.41
-  port: 45678
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-  original_name: 🇺🇸 美国 | USA 2
-  _source_name: snakem982
-  _test_tag: A#
-- name: '[snakem982] A#🇺🇸 美国 | USA 3'
-  server: 204.202.24.21
-  port: 35678
+- name: '[snakem982] A#🇺🇸 美国 | USA'
+  server: 38.174.184.194
+  port: 20022
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
@@ -996,7 +3659,7 @@ proxies:
   alpn:
   - h3
   udp: true
-  original_name: 🇺🇸 美国 | USA 3
+  original_name: 🇺🇸 美国 | USA
   _source_name: snakem982
   _test_tag: A#
 - name: '[snakem982] A#🇺🇸 美国 | USA 6'
@@ -1039,64 +3702,242 @@ proxy-groups:
   tolerance: 100
   proxies:
   - '[shaoyouvip] A#🇺🇸US_8'
-  - '[Barabama-datiya] B#🇹🇼 台湾1'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_72|670KB/s|A004-260618 [cc87f908fc3a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_6|694KB/s|A001-260618 [f41514608274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_77|716KB/s|A004-260618 [cc87f908fc3a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_69|777KB/s|A004-260618 [87614e449974]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_64|765KB/s|A004-260618 [87614e449974]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_13|815KB/s|A001-260618 [f41514608274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_93|768KB/s|M003-260806 [41b342c6a469]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_91|779KB/s|B004-260618 [1ee37f771a2d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_86|777KB/s|A001-260618 [da00d53774e1]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_83|757KB/s|M003-260806 [c90be000fb9a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_70|884KB/s|A004-260618 [2d65d1243cf2]'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_25|740KB/s|A001-260618 [e6089ad258b3]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_76|709KB/s|A004-260618 [628946b20f24]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_71|712KB/s|A004-260618 [628946b20f24]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_42|657KB/s|A004-260618 [426d84de95a5]'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_48|710KB/s|A004-260618 [a4aab8e57789]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_75|701KB/s|A004-260618 [2d65d1243cf2]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_6|741KB/s|C001-260618 [40a0c43ccb10]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_22|736KB/s|C001-260618 [40a0c43ccb10]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_38|700KB/s|F003-260618 [269ba763de36]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_40|736KB/s|F003-260618 [269ba763de36]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_46|705KB/s|R001-260618 [a794459e6103]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_52|751KB/s|A004-260618 [d27efd7f9212]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_53|630KB/s|A004-260618 [68830f0a160f]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_3|542KB/s|A004-260618 [550cb4940160]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_55|727KB/s|A004-260618 [d27efd7f9212]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_52|718KB/s|A004-260618 [876a29701107]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_47|724KB/s|A004-260618 [9a7dc324640d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_46|639KB/s|A004-260618 [9a7dc324640d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_57|663KB/s|A004-260618 [5885ddb18355]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_96|659KB/s|A004-260618 [57399537a3a5]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_2|532KB/s|A004-260618 [f9a4ab0419b8]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_1|568KB/s|A001-260618 [4c3f2184d918]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_12|550KB/s|A004-260618 [b4328e033f25]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_13|627KB/s|A004-260618 [b15207ff264e]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_1|514KB/s|A001-260618 [4c3f2184d918]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_3|560KB/s|A004-260618 [550cb4940160]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_50|677KB/s|A004-260618 [68830f0a160f]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_49|593KB/s|A004-260618 [876a29701107]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_45|638KB/s|R001-260618 [a794459e6103]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_35|677KB/s|A004-260618 [5e9c9cca9812]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_38|640KB/s|C001-260618 [862818d4beec]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_39|704KB/s|C001-260618 [872bf3992b0c]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_9|589KB/s|A004-260618 [b15207ff264e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_54|615KB/s|A004-260618 [5885ddb18355]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_63|714KB/s|A001-260618 [e6089ad258b3]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_5|543KB/s|M003-260806 [3262cce121ba]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_37|764KB/s|C001-260618 [872bf3992b0c]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_33|665KB/s|A004-260618 [5e9c9cca9812]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_23|708KB/s|A001-260618 [4a4bc39bc62e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_84|683KB/s|A004-260618 [d82f85d321f7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_3|693KB/s|A004-260618 [9b979370a274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_53|681KB/s|A004-260618 [3aba00d81d76]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_51|577KB/s|A004-260618 [95aa42d66d7b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_51|644KB/s|P002-260618 [6d155312b3ea]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_54|717KB/s|A004-260618 [95aa42d66d7b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_24|704KB/s|A001-260618 [4a4bc39bc62e]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_2|531KB/s|A004-260618 [f9a4ab0419b8]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_48|742KB/s|P002-260618 [6d155312b3ea]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_20|688KB/s|A004-260618 [9b979370a274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_68|709KB/s|A004-260618 [a4aab8e57789]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_36|682KB/s|C001-260618 [862818d4beec]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_56|731KB/s|A004-260618 [3aba00d81d76]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_86|628KB/s|M003-260806 [d88b016446e5]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_79|616KB/s|M003-260806 [d88b016446e5]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_24|519KB/s|M003-260806 [01d1cf0e8ceb]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|A004-260618 [52f1a1bed831]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_30|648KB/s|A004-260618 [1f764f58ae8a]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_10|515KB/s|A004-260618 [302d371dd5d8]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_12|514KB/s|A004-260618 [5b5619493f72]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_32|631KB/s|A004-260618 [1f764f58ae8a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_37|647KB/s|C001-260618 [722306446387]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_8|646KB/s|C001-260618 [bc8ab15e6bbe]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_15|642KB/s|C001-260618 [bc8ab15e6bbe]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_25|527KB/s|A004-260618 [1f891e249a49]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_30|575KB/s|A004-260618 [427b6e140577]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_66|637KB/s|A004-260618 [15ea083ee749]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_35|637KB/s|C001-260618 [722306446387]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_22|630KB/s|A001-260618 [d3f58c8a5f38]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|A004-260618 [9404c5e2ae2b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_68|643KB/s|A004-260618 [da7540025668]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_16|518KB/s|M003-260806 [59f79578a1d7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_40|611KB/s|A004-260618 [7164ca6b751c]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_23|629KB/s|A001-260618 [d3f58c8a5f38]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_7|521KB/s|C001-260618 [ece57f5b49ed]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [486fd3e8a5aa]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_5|522KB/s|A004-260618 [9404c5e2ae2b]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|F003-260618 [325d2306a02c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_7|515KB/s|A004-260618 [52f1a1bed831]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_1|526KB/s|F003-260618 [e5b1e8a76c83]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_19|513KB/s|A004-260618 [f91ef2ef1509]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_28|643KB/s|A004-260618 [427b6e140577]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_8|522KB/s|A004-260618 [5b5619493f72]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_42|528KB/s|A004-260618 [7164ca6b751c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_10|521KB/s|Z001-260618 [0ba1abd2a935]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_27|645KB/s|A004-260618 [78bb12bb470f]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_12|525KB/s|M003-260806 [01d1cf0e8ceb]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_62|643KB/s|A004-260618 [da7540025668]'
   - '[Barabama-datiya] A#🇸🇬 新加坡2'
-  - '[Barabama-datiya] A#🇸🇬 新加坡2_2'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_72|599KB/s|A004-260618 [15ea083ee749]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_5|527KB/s|M003-260806 [59f79578a1d7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_33|649KB/s|A004-260618 [68abc71848dd]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_29|608KB/s|A004-260618 [78bb12bb470f]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_17|521KB/s|Z001-260618 [0ba1abd2a935]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_2|521KB/s|F003-260618 [486fd3e8a5aa]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_16|523KB/s|C001-260618 [768358374c49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_23|521KB/s|M003-260806 [b1079a5a2ff7]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_1|514KB/s|F003-260618 [325d2306a02c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_4|533KB/s|F003-260618 [9a4c513e76c9]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_18|516KB/s|M003-260806 [67d5c0edadd0]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_31|638KB/s|A004-260618 [68abc71848dd]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_13|519KB/s|A004-260618 [1f891e249a49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_14|515KB/s|A004-260618 [f91ef2ef1509]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_31|515KB/s|M003-260806 [67d5c0edadd0]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [e5b1e8a76c83]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|C001-260618 [768358374c49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_4|515KB/s|C001-260618 [ece57f5b49ed]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_32|565KB/s|M003-260806 [780b1aa55911]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_18|523KB/s|A004-260618 [a994038d8ff3]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_30|516KB/s|M003-260806 [6ac62e7a9852]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_27|512KB/s|B006-260618 [56cafd6a018a]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_20|513KB/s|A004-260618 [28fba5fcad59]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_22|526KB/s|M003-260806 [ad9fca64dbea]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_16|598KB/s|M003-260806 [cceb9d3d6579]'
+  - '[shaoyouvip] A#🇯🇵JP_1'
   - '[snakem982] A#🇺🇸 美国 | USA 7'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_102|766KB/s|B006-260618 [c0db2bdb0bbf]'
+  - '[snakem982] A#🇺🇸 美国 | USA 2'
   - '[Barabama-datiya] A#🇸🇬 新加坡 2'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享) (3)'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享)'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享) (2)'
-  - '[Barabama-datiya] A#🇸🇬 新加坡 2_2'
-  - '[Barabama-datiya] A#🇸🇬 新加坡3_2'
   - '[Barabama-datiya] A#🇸🇬 新加坡3'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[zhuhaiuk] A#KR - zhuhai.uk'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_77|777KB/s|A004-260618 [35de64392cbf]'
   - '[zhuhaiuk] A#HK - zhuhai.uk'
+  - '[snakem982] A#🇺🇸 美国 | USA 3'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_7|541KB/s|M003-260806 [1a7236452a88]'
+  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[zhuhaiuk] A#HK - zhuhai.uk 02'
   - '[snakem982] A#🇭🇰 香港 | HKG'
+  - '[Barabama-freeclashnode] A#HK香港(mibei77.com 米贝节点分享) (2)'
   - '[ripaojiedian] B503#🇭🇰 香港2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇭🇰 香港2_2'
+  - '[Barabama-datiya] B503#🇭🇰 香港3_2'
+  - '[Barabama-datiya] B503#🇭🇰 香港_2'
   - '[Barabama-datiya] B503#🇭🇰 香港2_3'
   - '[Barabama-datiya] B503#🇭🇰 香港_3'
   - '[Barabama-datiya] B503#🇭🇰 香港3_3'
-  - '[zhuhaiuk] B#HK - zhuhai.uk 02'
-  - '[zhuhaiuk] A#KR - zhuhai.uk'
-  - '[shaoyouvip] A#🇯🇵JP_1'
+  - '[Barabama-freeclashnode] B503#HK香港(mibei77.com 米贝节点分享)'
+  - '[ripaojiedian] A#🇹🇼 台湾|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇹🇼 台湾_2'
   - '[Barabama-datiya] B503#🇹🇼 台湾_3'
-  - '[Barabama-datiya] B#🇹🇼 台湾1_2'
+  - '[Barabama-datiya] B503#🇹🇼 台湾2_2'
+  - '[Barabama-datiya] B#🇹🇼 台湾1'
   - '[Barabama-datiya] B503#🇹🇼 台湾2_3'
-  - '[ripaojiedian] B#🇹🇼 台湾|@ripaojiedian'
-  - '[zhuhaiuk] A#JP - zhuhai.uk'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_2'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_3'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  - '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚'
+  - '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)'
+  - '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)_2'
+  - '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚_2'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_43|729KB/s|A004-260618 [426d84de95a5]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_74|681KB/s|A004-260618 [71cefaa6623e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_97|558KB/s|B006-260618 [4673edc1710d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_92|584KB/s|M003-260806 [b54fed9f3634]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_75|531KB/s|A004-260618 [71cefaa6623e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_104|732KB/s|M003-260806 [74bbbf597eab]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_71|668KB/s|M003-260806 [8ac1dc0f9623]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_92|769KB/s|A001-260618 [eb18b0bce6cd]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_105|725KB/s|M003-260806 [586c6429ee2f]'
   - '[Barabama-datiya] B503#🇯🇵 日本5'
-  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本1'
-  - '[Barabama-datiya] B503#🇯🇵 日本5_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_2'
+  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本1'
+  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_3'
+  - '[Barabama-datiya] B503#🇯🇵 日本2_2'
   - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本1_3'
   - '[Barabama-datiya] B503#🇯🇵 日本4_3'
-  - '[snakem982] B503#🇯🇵 日本 | JPN'
   - '[snakem982] B503#🇯🇵 日本 | JPN 2'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)'
+  - '[snakem982] B503#🇯🇵 日本 | JPN'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (3)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)_2'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)_3'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_101|694KB/s|M003-260806 [e7013ab8672d]'
   - '[zhuhaiuk] A#SG - zhuhai.uk'
   - '[snakem982] A#🇸🇬 新加坡 | SGP'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡_3'
+  - '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)'
+  - '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)_2'
   - '[ripaojiedian] B503#🇸🇬 新加坡2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡3_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡2_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡_3'
   - '[Barabama-datiya] B503#🇸🇬 新加坡3_3'
   - '[Barabama-datiya] B503#🇸🇬 新加坡2_3'
-  - '[ripaojiedian] B503#🇰🇷 韩国|@ripaojiedian'
+  - '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡_2'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_2'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_3'
+  - '[Barabama-datiya] B503#🇰🇷 韩国_2'
   - '[Barabama-datiya] B503#🇰🇷 韩国_3'
+  - '[ripaojiedian] B503#🇰🇷 韩国|@ripaojiedian'
   - '[Barabama-datiya] B503#🇰🇷 韩国2'
-  - '[snakem982] A#🇺🇸 美国 | USA'
+  - '[Barabama-datiya] B503#🇰🇷 韩国2_2'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩国'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩国_2'
   - '[shaoyouvip] A#🇺🇸US_3'
-  - '[snakem982] A#🇺🇸 美国 | USA 2'
-  - '[snakem982] A#🇺🇸 美国 | USA 3'
+  - '[snakem982] A#🇺🇸 美国 | USA'
   - '[snakem982] A#🇺🇸 美国 | USA 6'
   - '[snakem982] A#🇺🇸 美国 | USA 9'
 - name: Proxy
@@ -1105,64 +3946,242 @@ proxy-groups:
   - AUTO
   - DIRECT
   - '[shaoyouvip] A#🇺🇸US_8'
-  - '[Barabama-datiya] B#🇹🇼 台湾1'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_72|670KB/s|A004-260618 [cc87f908fc3a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_6|694KB/s|A001-260618 [f41514608274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_77|716KB/s|A004-260618 [cc87f908fc3a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_69|777KB/s|A004-260618 [87614e449974]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_64|765KB/s|A004-260618 [87614e449974]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_13|815KB/s|A001-260618 [f41514608274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_93|768KB/s|M003-260806 [41b342c6a469]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_91|779KB/s|B004-260618 [1ee37f771a2d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_86|777KB/s|A001-260618 [da00d53774e1]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_83|757KB/s|M003-260806 [c90be000fb9a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_70|884KB/s|A004-260618 [2d65d1243cf2]'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_25|740KB/s|A001-260618 [e6089ad258b3]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_76|709KB/s|A004-260618 [628946b20f24]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_71|712KB/s|A004-260618 [628946b20f24]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_42|657KB/s|A004-260618 [426d84de95a5]'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_48|710KB/s|A004-260618 [a4aab8e57789]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_75|701KB/s|A004-260618 [2d65d1243cf2]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_6|741KB/s|C001-260618 [40a0c43ccb10]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_22|736KB/s|C001-260618 [40a0c43ccb10]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_38|700KB/s|F003-260618 [269ba763de36]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_40|736KB/s|F003-260618 [269ba763de36]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_46|705KB/s|R001-260618 [a794459e6103]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_52|751KB/s|A004-260618 [d27efd7f9212]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_53|630KB/s|A004-260618 [68830f0a160f]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_3|542KB/s|A004-260618 [550cb4940160]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_55|727KB/s|A004-260618 [d27efd7f9212]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_52|718KB/s|A004-260618 [876a29701107]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_47|724KB/s|A004-260618 [9a7dc324640d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_46|639KB/s|A004-260618 [9a7dc324640d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_57|663KB/s|A004-260618 [5885ddb18355]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_96|659KB/s|A004-260618 [57399537a3a5]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_2|532KB/s|A004-260618 [f9a4ab0419b8]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_1|568KB/s|A001-260618 [4c3f2184d918]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_12|550KB/s|A004-260618 [b4328e033f25]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_13|627KB/s|A004-260618 [b15207ff264e]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_1|514KB/s|A001-260618 [4c3f2184d918]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_3|560KB/s|A004-260618 [550cb4940160]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_50|677KB/s|A004-260618 [68830f0a160f]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_49|593KB/s|A004-260618 [876a29701107]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_45|638KB/s|R001-260618 [a794459e6103]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_35|677KB/s|A004-260618 [5e9c9cca9812]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_38|640KB/s|C001-260618 [862818d4beec]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_39|704KB/s|C001-260618 [872bf3992b0c]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_9|589KB/s|A004-260618 [b15207ff264e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_54|615KB/s|A004-260618 [5885ddb18355]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_63|714KB/s|A001-260618 [e6089ad258b3]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_5|543KB/s|M003-260806 [3262cce121ba]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_37|764KB/s|C001-260618 [872bf3992b0c]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_33|665KB/s|A004-260618 [5e9c9cca9812]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_23|708KB/s|A001-260618 [4a4bc39bc62e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_84|683KB/s|A004-260618 [d82f85d321f7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_3|693KB/s|A004-260618 [9b979370a274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_53|681KB/s|A004-260618 [3aba00d81d76]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_51|577KB/s|A004-260618 [95aa42d66d7b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_51|644KB/s|P002-260618 [6d155312b3ea]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_54|717KB/s|A004-260618 [95aa42d66d7b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_24|704KB/s|A001-260618 [4a4bc39bc62e]'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_2|531KB/s|A004-260618 [f9a4ab0419b8]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_48|742KB/s|P002-260618 [6d155312b3ea]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_20|688KB/s|A004-260618 [9b979370a274]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_68|709KB/s|A004-260618 [a4aab8e57789]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_36|682KB/s|C001-260618 [862818d4beec]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_56|731KB/s|A004-260618 [3aba00d81d76]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_86|628KB/s|M003-260806 [d88b016446e5]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_79|616KB/s|M003-260806 [d88b016446e5]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_24|519KB/s|M003-260806 [01d1cf0e8ceb]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|A004-260618 [52f1a1bed831]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_30|648KB/s|A004-260618 [1f764f58ae8a]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_10|515KB/s|A004-260618 [302d371dd5d8]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_12|514KB/s|A004-260618 [5b5619493f72]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_32|631KB/s|A004-260618 [1f764f58ae8a]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_37|647KB/s|C001-260618 [722306446387]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_8|646KB/s|C001-260618 [bc8ab15e6bbe]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_15|642KB/s|C001-260618 [bc8ab15e6bbe]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_25|527KB/s|A004-260618 [1f891e249a49]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_30|575KB/s|A004-260618 [427b6e140577]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_66|637KB/s|A004-260618 [15ea083ee749]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_35|637KB/s|C001-260618 [722306446387]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_22|630KB/s|A001-260618 [d3f58c8a5f38]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|A004-260618 [9404c5e2ae2b]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_68|643KB/s|A004-260618 [da7540025668]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_16|518KB/s|M003-260806 [59f79578a1d7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_40|611KB/s|A004-260618 [7164ca6b751c]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_23|629KB/s|A001-260618 [d3f58c8a5f38]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_7|521KB/s|C001-260618 [ece57f5b49ed]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [486fd3e8a5aa]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_5|522KB/s|A004-260618 [9404c5e2ae2b]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_6|518KB/s|F003-260618 [325d2306a02c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_7|515KB/s|A004-260618 [52f1a1bed831]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_1|526KB/s|F003-260618 [e5b1e8a76c83]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_19|513KB/s|A004-260618 [f91ef2ef1509]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_28|643KB/s|A004-260618 [427b6e140577]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_8|522KB/s|A004-260618 [5b5619493f72]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_42|528KB/s|A004-260618 [7164ca6b751c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_10|521KB/s|Z001-260618 [0ba1abd2a935]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_27|645KB/s|A004-260618 [78bb12bb470f]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_12|525KB/s|M003-260806 [01d1cf0e8ceb]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_62|643KB/s|A004-260618 [da7540025668]'
   - '[Barabama-datiya] A#🇸🇬 新加坡2'
-  - '[Barabama-datiya] A#🇸🇬 新加坡2_2'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_72|599KB/s|A004-260618 [15ea083ee749]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_5|527KB/s|M003-260806 [59f79578a1d7]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_33|649KB/s|A004-260618 [68abc71848dd]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_29|608KB/s|A004-260618 [78bb12bb470f]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_17|521KB/s|Z001-260618 [0ba1abd2a935]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_2|521KB/s|F003-260618 [486fd3e8a5aa]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_16|523KB/s|C001-260618 [768358374c49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_23|521KB/s|M003-260806 [b1079a5a2ff7]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_1|514KB/s|F003-260618 [325d2306a02c]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_4|533KB/s|F003-260618 [9a4c513e76c9]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_18|516KB/s|M003-260806 [67d5c0edadd0]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_31|638KB/s|A004-260618 [68abc71848dd]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_13|519KB/s|A004-260618 [1f891e249a49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_14|515KB/s|A004-260618 [f91ef2ef1509]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_31|515KB/s|M003-260806 [67d5c0edadd0]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_3|514KB/s|F003-260618 [e5b1e8a76c83]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_9|529KB/s|C001-260618 [768358374c49]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_4|515KB/s|C001-260618 [ece57f5b49ed]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_32|565KB/s|M003-260806 [780b1aa55911]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_18|523KB/s|A004-260618 [a994038d8ff3]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_30|516KB/s|M003-260806 [6ac62e7a9852]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_27|512KB/s|B006-260618 [56cafd6a018a]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_20|513KB/s|A004-260618 [28fba5fcad59]'
+  - '[Barabama-freeclashnode] A#🇸🇬SG_22|526KB/s|M003-260806 [ad9fca64dbea]'
+  - '[Barabama-freeclashnode] A#🇰🇷KR_16|598KB/s|M003-260806 [cceb9d3d6579]'
+  - '[shaoyouvip] A#🇯🇵JP_1'
   - '[snakem982] A#🇺🇸 美国 | USA 7'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_102|766KB/s|B006-260618 [c0db2bdb0bbf]'
+  - '[snakem982] A#🇺🇸 美国 | USA 2'
   - '[Barabama-datiya] A#🇸🇬 新加坡 2'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享) (3)'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享)'
   - '[Barabama-yudou] A#新加坡(yudou99.com 玉豆分享) (2)'
-  - '[Barabama-datiya] A#🇸🇬 新加坡 2_2'
-  - '[Barabama-datiya] A#🇸🇬 新加坡3_2'
   - '[Barabama-datiya] A#🇸🇬 新加坡3'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[zhuhaiuk] A#KR - zhuhai.uk'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_77|777KB/s|A004-260618 [35de64392cbf]'
   - '[zhuhaiuk] A#HK - zhuhai.uk'
+  - '[snakem982] A#🇺🇸 美国 | USA 3'
+  - '[Barabama-freeclashnode] A#🇭🇰HK_7|541KB/s|M003-260806 [1a7236452a88]'
+  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[zhuhaiuk] A#HK - zhuhai.uk 02'
   - '[snakem982] A#🇭🇰 香港 | HKG'
+  - '[Barabama-freeclashnode] A#HK香港(mibei77.com 米贝节点分享) (2)'
   - '[ripaojiedian] B503#🇭🇰 香港2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇭🇰 香港2_2'
+  - '[Barabama-datiya] B503#🇭🇰 香港3_2'
+  - '[Barabama-datiya] B503#🇭🇰 香港_2'
   - '[Barabama-datiya] B503#🇭🇰 香港2_3'
   - '[Barabama-datiya] B503#🇭🇰 香港_3'
   - '[Barabama-datiya] B503#🇭🇰 香港3_3'
-  - '[zhuhaiuk] B#HK - zhuhai.uk 02'
-  - '[zhuhaiuk] A#KR - zhuhai.uk'
-  - '[shaoyouvip] A#🇯🇵JP_1'
+  - '[Barabama-freeclashnode] B503#HK香港(mibei77.com 米贝节点分享)'
+  - '[ripaojiedian] A#🇹🇼 台湾|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇹🇼 台湾_2'
   - '[Barabama-datiya] B503#🇹🇼 台湾_3'
-  - '[Barabama-datiya] B#🇹🇼 台湾1_2'
+  - '[Barabama-datiya] B503#🇹🇼 台湾2_2'
+  - '[Barabama-datiya] B#🇹🇼 台湾1'
   - '[Barabama-datiya] B503#🇹🇼 台湾2_3'
-  - '[ripaojiedian] B#🇹🇼 台湾|@ripaojiedian'
-  - '[zhuhaiuk] A#JP - zhuhai.uk'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_2'
+  - '[Barabama-freeclashnode] B503#🇹🇼_TW_中国台湾_3'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  - '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚'
+  - '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)'
+  - '[Barabama-freeclashnode] A#🇯🇵JP日本丨yoyapai.com (4)_2'
+  - '[Barabama-freeclashnode] A#🇳🇬NG尼日利亚_2'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_43|729KB/s|A004-260618 [426d84de95a5]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_74|681KB/s|A004-260618 [71cefaa6623e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_97|558KB/s|B006-260618 [4673edc1710d]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_92|584KB/s|M003-260806 [b54fed9f3634]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_75|531KB/s|A004-260618 [71cefaa6623e]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_104|732KB/s|M003-260806 [74bbbf597eab]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_71|668KB/s|M003-260806 [8ac1dc0f9623]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_92|769KB/s|A001-260618 [eb18b0bce6cd]'
+  - '[Barabama-freeclashnode] A#🇯🇵JP_105|725KB/s|M003-260806 [586c6429ee2f]'
   - '[Barabama-datiya] B503#🇯🇵 日本5'
-  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本1'
-  - '[Barabama-datiya] B503#🇯🇵 日本5_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_2'
+  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本1'
+  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_3'
+  - '[Barabama-datiya] B503#🇯🇵 日本2_2'
   - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本1_3'
   - '[Barabama-datiya] B503#🇯🇵 日本4_3'
-  - '[snakem982] B503#🇯🇵 日本 | JPN'
   - '[snakem982] B503#🇯🇵 日本 | JPN 2'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)'
+  - '[snakem982] B503#🇯🇵 日本 | JPN'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本節點丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#🇯🇵JP日本丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇯🇵日本丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (3)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享) (2)_2'
+  - '[Barabama-freeclashnode] B503#JP日本(mibei77.com 米贝节点分享)_3'
+  - '[Barabama-freeclashnode] B#🇯🇵JP_101|694KB/s|M003-260806 [e7013ab8672d]'
   - '[zhuhaiuk] A#SG - zhuhai.uk'
   - '[snakem982] A#🇸🇬 新加坡 | SGP'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡_3'
+  - '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)'
+  - '[Barabama-freeclashnode] A#🇸🇬SG新加坡丨yoyapai.com (3)_2'
   - '[ripaojiedian] B503#🇸🇬 新加坡2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡3_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡2_2'
+  - '[Barabama-datiya] B503#🇸🇬 新加坡_3'
   - '[Barabama-datiya] B503#🇸🇬 新加坡3_3'
   - '[Barabama-datiya] B503#🇸🇬 新加坡2_3'
-  - '[ripaojiedian] B503#🇰🇷 韩国|@ripaojiedian'
+  - '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇸🇬 SG新加坡_2'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇸🇬SG新加坡丨yoyapai.com (2)_2'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_2'
+  - '[Barabama-freeclashnode] B503#🇭🇰_HK_中国香港->🇸🇬_SG_新加坡_3'
+  - '[Barabama-datiya] B503#🇰🇷 韩国_2'
   - '[Barabama-datiya] B503#🇰🇷 韩国_3'
+  - '[ripaojiedian] B503#🇰🇷 韩国|@ripaojiedian'
   - '[Barabama-datiya] B503#🇰🇷 韩国2'
-  - '[snakem982] A#🇺🇸 美国 | USA'
+  - '[Barabama-datiya] B503#🇰🇷 韩国2_2'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩国'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩國丨yoyapai.com_2'
+  - '[Barabama-freeclashnode] B503#🇰🇷KR韩国_2'
   - '[shaoyouvip] A#🇺🇸US_3'
-  - '[snakem982] A#🇺🇸 美国 | USA 2'
-  - '[snakem982] A#🇺🇸 美国 | USA 3'
+  - '[snakem982] A#🇺🇸 美国 | USA'
   - '[snakem982] A#🇺🇸 美国 | USA 6'
   - '[snakem982] A#🇺🇸 美国 | USA 9'
 rules:
