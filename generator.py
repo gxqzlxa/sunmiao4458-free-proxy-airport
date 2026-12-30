@@ -5,13 +5,17 @@ Free proxy airport aggregator.
 Fetches public proxy subscriptions, validates nodes with Mihomo, and writes a
 Mihomo-compatible configuration file.
 
-Three-stage latency testing:
+Two-stage latency testing:
 - A: fast test for all candidates.
-- B: retest only A-failed nodes with different targets, longer timeout,
+- B: retest all A-failed nodes with different targets, longer timeout,
   more retries, and lower concurrency.
-- C: retest all B-failed nodes, regardless of protocol, with the longest
-  timeout and lowest concurrency.
-- A node is discarded only after A, B, and C all fail.
+
+Final retention rules:
+- A success: keep.
+- A failure, including HTTP 503: enter B.
+- B success: keep.
+- B HTTP 503: keep.
+- B other failures: discard.
 """
 
 from __future__ import annotations
@@ -120,22 +124,14 @@ B_TEST_URLS = [
     "https://www.cloudflare.com/cdn-cgi/trace",
 ]
 
-# C 方案：B 仍失败的所有节点都进入，不再限制协议。
-C_TEST_URLS = [
-    "https://www.google.com/generate_204",
-]
-
 LATENCY_TIMEOUT_MS = 8000
 B_LATENCY_TIMEOUT_MS = 10000
-C_LATENCY_TIMEOUT_MS = 12000
 
 MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
 B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "6"))
-C_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_C_MAX_WORKERS", "4"))
 
 A_URL_ATTEMPTS = 2
 B_URL_ATTEMPTS = 3
-C_URL_ATTEMPTS = 3
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
@@ -970,7 +966,7 @@ def benchmark_proxies(
             try:
                 try:
                     wait_for_controller(controller_url, process)
-                    metrics = run_three_stage_tests(
+                    metrics = run_two_stage_tests(
                         controller_url,
                         proxies,
                     )
@@ -995,12 +991,14 @@ def benchmark_proxies(
         return metrics
 
 
-def run_three_stage_tests(
+def run_two_stage_tests(
     controller_url: str,
     proxies: list[dict[str, Any]],
 ) -> list[ProxyMetric]:
     print(f"[STAGE-A] start fast test, candidates={len(proxies)}")
 
+    # A 阶段：只有真实测试成功才保留。
+    # 503、超时、其他错误全部进入 B 阶段。
     a_metrics, a_failed = run_delay_round(
         controller_url=controller_url,
         proxies=proxies,
@@ -1009,6 +1007,7 @@ def run_three_stage_tests(
         attempts=A_URL_ATTEMPTS,
         workers=MAX_WORKERS,
         stage="A",
+        keep_503=False,
     )
 
     print(
@@ -1017,11 +1016,11 @@ def run_three_stage_tests(
     )
 
     b_metrics: list[ProxyMetric] = []
-    b_failed: list[dict[str, Any]] = []
 
     if a_failed:
         print(f"[STAGE-B] start fallback test, candidates={len(a_failed)}")
 
+        # B 阶段：成功保留，503 保留，其他失败丢弃。
         b_metrics, b_failed = run_delay_round(
             controller_url=controller_url,
             proxies=a_failed,
@@ -1030,6 +1029,7 @@ def run_three_stage_tests(
             attempts=B_URL_ATTEMPTS,
             workers=B_MAX_WORKERS,
             stage="B",
+            keep_503=True,
         )
 
         print(
@@ -1039,34 +1039,12 @@ def run_three_stage_tests(
     else:
         print("[STAGE-B] skipped: no A-failed nodes")
 
-    c_metrics: list[ProxyMetric] = []
-
-    if b_failed:
-        print(f"[STAGE-C] start final retest, candidates={len(b_failed)}")
-
-        c_metrics, c_failed = run_delay_round(
-            controller_url=controller_url,
-            proxies=b_failed,
-            urls=C_TEST_URLS,
-            timeout_ms=C_LATENCY_TIMEOUT_MS,
-            attempts=C_URL_ATTEMPTS,
-            workers=C_MAX_WORKERS,
-            stage="C",
-        )
-
-        print(
-            f"[STAGE-C] passed={len(c_metrics)} "
-            f"failed={len(c_failed)}"
-        )
-    else:
-        print("[STAGE-C] skipped: no B-failed nodes")
-
-    metrics = a_metrics + b_metrics + c_metrics
+    metrics = a_metrics + b_metrics
     metrics.sort(key=lambda item: item.health_score, reverse=True)
 
     print(
         f"[STAGE-RESULT] total_passed={len(metrics)} "
-        f"A={len(a_metrics)} B={len(b_metrics)} C={len(c_metrics)}"
+        f"A={len(a_metrics)} B={len(b_metrics)}"
     )
 
     return metrics
@@ -1080,6 +1058,7 @@ def run_delay_round(
     attempts: int,
     workers: int,
     stage: str,
+    keep_503: bool,
 ) -> tuple[list[ProxyMetric], list[dict[str, Any]]]:
     if not proxies:
         return [], []
@@ -1098,6 +1077,7 @@ def run_delay_round(
                 timeout_ms,
                 attempts,
                 stage,
+                keep_503,
             ): proxy
             for proxy in proxies
         }
@@ -1133,6 +1113,7 @@ def test_single_proxy(
     timeout_ms: int,
     attempts: int,
     stage: str,
+    keep_503: bool,
 ) -> ProxyMetric | None:
     name = str(proxy["name"])
     best_latency: int | None = None
@@ -1205,7 +1186,9 @@ def test_single_proxy(
             test_stage=stage,
         )
 
-    if saw_503:
+    # 只有 B 阶段允许保留 503。
+    # A 阶段的 503 不在这里保留，而是进入 B 阶段复测。
+    if keep_503 and saw_503:
         region = detect_region(name)
         score = health_score(name, timeout_ms, region)
 
