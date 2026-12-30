@@ -258,8 +258,12 @@ def normalize_ss_cipher(cipher: Any) -> str:
     return aliases.get(cipher, "")
 
 
-# 节点测试结果前缀
+# 节点测试结果前缀。
+# 前三个是旧版本前缀，用于兼容清除；后三个是当前使用的短前缀。
 NODE_TAG_PREFIXES = (
+    "A-Pass｜",
+    "B-Pass｜",
+    "B-503｜",
     "A｜",
     "B｜",
     "B503｜",
@@ -1204,7 +1208,7 @@ def test_single_proxy(
         region = detect_region(name)
         score = health_score(name, best_latency, region)
 
-        tag = f"{stage}-Pass"
+        tag = "A" if stage == "A" else "B"
         annotated_proxy = annotate_proxy_name(proxy, tag)
         annotated_name = annotated_proxy["name"]
 
@@ -1227,7 +1231,7 @@ def test_single_proxy(
         region = detect_region(name)
         score = health_score(name, timeout_ms, region)
 
-        tag = f"{stage}-503"
+        tag = "B503"
         annotated_proxy = annotate_proxy_name(proxy, tag)
         annotated_name = annotated_proxy["name"]
 
