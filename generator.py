@@ -99,7 +99,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "Barabama-yudou",
-        "enabled": True,
+        "enabled": False,
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/yudou.yaml",
         "fallbacks": [
             "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/yudou.yaml",
@@ -107,7 +107,7 @@ SOURCE_GROUPS = [
     },
     {
         "name": "Barabama-freeclashnode",
-        "enabled": True,
+        "enabled": False,
         "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/freeclashnode.yaml",
         "fallbacks": [
             "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/freeclashnode.yaml",
