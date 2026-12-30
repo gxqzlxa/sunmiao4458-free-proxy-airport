@@ -6,14 +6,6 @@ log-level: info
 ipv6: false
 external-controller: 0.0.0.0:9090
 proxies:
-- name: B｜🇹🇼 台湾1
-  server: zhilegelian444.bpca2026.top
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
-  udp: true
 - name: B｜🇹🇼 台湾1_2
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -22,12 +14,13 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-- name: A｜🇸🇬 新加坡2_2
-  server: 91.124.168.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: B｜🇹🇼 台湾1
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
   udp: true
 - name: A｜🇸🇬 新加坡2
   server: 91.124.168.9
@@ -35,6 +28,50 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: A｜🇸🇬 新加坡2_2
+  server: 91.124.168.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: A｜🇺🇸 美国 | USA 4
+  server: 137.175.82.41
+  port: 25674
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: A｜🇺🇸 美国 | USA 16
+  server: 137.175.82.41
+  port: 25673
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 10
+  down: 50
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: A｜🇸🇬 新加坡 2
+  server: 91.124.168.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
 - name: A｜🇸🇬 新加坡 2_2
   server: 91.124.168.6
@@ -47,32 +84,24 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: A｜🇸🇬 新加坡3
-  server: 91.124.168.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
+- name: A｜🇯🇵JP_1|4.6MB/s
+  port: 443
+  server: 18.182.134.122
   skip-cert-verify: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: A｜🇸🇬 新加坡 2
-  server: 91.124.168.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
   tls: true
+  type: http
+- name: A｜🇺🇸 美国 | USA 17
+  server: 137.175.82.43
+  port: 25672
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
   skip-cert-verify: true
-  servername: xmfhlpy.com
+  alpn:
+  - h3
   udp: true
 - name: A｜🇸🇬 新加坡3_2
   server: 91.124.168.7
@@ -89,6 +118,28 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
+  udp: true
+- name: A｜JP - zhuhai.uk
+  type: socks5
+  server: 103.248.150.66
+  port: 42000
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: A｜🇰🇷 韩国 | KOR
+  server: 4dc0acg.de3.brisbyne.shop
+  port: 443
+  type: vless
+  uuid: 7c60796c-3790-41ef-b415-b54857b96df2
+  tls: true
+  reality-opts:
+    public-key: YNGpL-1SzV3163AjZFtvTP9e6TGyVtxlLQ8i4eouYBM
+    short-id: c0845270f1c8c575
+  servername: 4dc0acg.de3.brisbyne.shop
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: 549ae50c2f86
   udp: true
 - name: A｜HK - zhuhai.uk 02
   type: socks5
@@ -118,30 +169,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- alterId: 0
-  cipher: auto
-  name: B503｜🇭🇰HK_1|4.5MB/s
-  network: ws
-  port: 16632
-  server: u11ou.xiaoyan.io
-  type: vmess
-  uuid: cd9fca8b-7bc9-4194-8aa3-bdc9366c9329
-  ws-opts:
-    headers:
-      host: 893337652dc54fdffbd025f33133e843.mobgslb.tbcache.com
-    path: /
-- alterId: 0
-  cipher: auto
-  name: B503｜🇭🇰HK_2|4.4MB/s
-  network: ws
-  port: 16622
-  server: u11ou.xiaoyan.io
-  type: vmess
-  uuid: cd9fca8b-7bc9-4194-8aa3-bdc9366c9329
-  ws-opts:
-    headers:
-      host: 893337652dc54fdffbd025f33133e843.mobgslb.tbcache.com
-    path: /
 - name: B503｜🇭🇰 香港2_3
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -184,20 +211,20 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: B503｜🇹🇼 台湾_3
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
+- name: A｜🇺🇸 美国 | USA 5
+  server: 38.174.184.195
+  port: 25674
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
   skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
+  alpn:
+  - h3
   udp: true
-- name: B｜🇹🇼 台湾|@ripaojiedian
+- name: A｜🇹🇼 台湾|@ripaojiedian
   server: 104.192.82.52
   port: 443
   type: vless
@@ -210,6 +237,19 @@ proxies:
     public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
     short-id: 664f6c2dcbea3b3d
   servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: B503｜🇹🇼 台湾_3
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
   client-fingerprint: chrome
   network: tcp
   udp: true
@@ -226,12 +266,6 @@ proxies:
     headers:
       Host: zhilegelian444.bpca2026.top
   udp: true
-- name: A｜JP - zhuhai.uk
-  type: socks5
-  server: 103.248.150.66
-  port: 42000
-  username: paZFN3JA
-  password: EGJDy5Kg
 - name: B503｜🇯🇵 日本5
   server: 139.162.91.209
   port: 443
@@ -252,26 +286,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: B503｜🇯🇵 日本3|@ripaojiedian
-  server: 139.162.90.40
-  port: 443
-  type: vless
-  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
-    short-id: d41fc650
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
 - name: B503｜🇯🇵 日本4|@ripaojiedian
   server: 139.162.91.247
   port: 443
@@ -283,6 +297,46 @@ proxies:
   reality-opts:
     public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
     short-id: 3237556a
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: B503｜🇯🇵 日本1
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: B503｜🇯🇵 日本1|@ripaojiedian
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -332,26 +386,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: B503｜🇯🇵 日本3
-  server: 139.162.91.182
-  port: 443
-  type: vless
-  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
-    short-id: db1a5f5e
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
 - name: B503｜🇯🇵 日本5_2
   server: 139.162.91.209
   port: 443
@@ -372,7 +406,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: B503｜🇯🇵 日本3_2
+- name: B503｜🇯🇵 日本3
   server: 139.162.91.182
   port: 443
   type: vless
@@ -383,6 +417,46 @@ proxies:
   reality-opts:
     public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
     short-id: db1a5f5e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: B503｜🇯🇵 日本3|@ripaojiedian
+  server: 139.162.90.40
+  port: 443
+  type: vless
+  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
+    short-id: d41fc650
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: B503｜🇯🇵 日本1_2
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -412,49 +486,17 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- alterId: 0
-  cipher: auto
-  name: B503｜🇯🇵JP_1|4.7MB/s
-  network: ws
-  port: 16617
-  server: u11ou.xiaoyan.io
-  type: vmess
-  uuid: cd9fca8b-7bc9-4194-8aa3-bdc9366c9329
-  ws-opts:
-    headers:
-      host: 893337652dc54fdffbd025f33133e843.mobgslb.tbcache.com
-    path: /
-- name: B503｜🇯🇵 日本1
-  server: 45.76.100.165
+- name: B503｜🇯🇵 日本3_2
+  server: 139.162.91.182
   port: 443
   type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: B503｜🇯🇵 日本1|@ripaojiedian
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -475,26 +517,6 @@ proxies:
   reality-opts:
     public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
     short-id: db1a5f5e
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: B503｜🇯🇵 日本1_2
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -549,6 +571,22 @@ proxies:
     headers:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
+  udp: true
+- name: A｜🇸🇬 新加坡3
+  server: 91.124.168.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
   udp: true
 - name: A｜SG - zhuhai.uk
   type: http
@@ -608,6 +646,20 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- name: B503｜🇸🇬 新加坡 | SGP 3
+  server: cf.090227.xyz
+  port: 8443
+  type: vless
+  uuid: 889fa37f-6bce-4674-8a49-1cc435e11de7
+  tls: true
+  servername: liusuyan.cc.cd
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /proxyip=ProxyIP.SG.CMLiussss.Net
+    headers:
+      Host: liusuyan.cc.cd
+  udp: true
 - name: B503｜🇸🇬 新加坡2_3
   server: 107.149.188.208
   port: 443
@@ -624,20 +676,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: B503｜🇸🇬 新加坡 | SGP 3
-  server: cf.090227.xyz
-  port: 8443
-  type: vless
-  uuid: 889fa37f-6bce-4674-8a49-1cc435e11de7
-  tls: true
-  servername: liusuyan.cc.cd
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /proxyip=ProxyIP.SG.CMLiussss.Net
-    headers:
-      Host: liusuyan.cc.cd
-  udp: true
 - name: B503｜🇸🇬 新加坡 | SGP 2
   server: 54.169.212.114
   port: 443
@@ -647,22 +685,6 @@ proxies:
   fingerprint: C1:FD:40:94:1F:91:9B:5C:78:96:24:40:97:F2:2D:9D:95:8E:62:5C:D9:58:B7:5F:34:CC:FA:42:18:1F:50:B2
   sni: www.bing.com
   skip-cert-verify: true
-- name: A｜🇰🇷 韩国 | KOR
-  server: 4dc0acg.de3.brisbyne.shop
-  port: 443
-  type: vless
-  uuid: 7c60796c-3790-41ef-b415-b54857b96df2
-  tls: true
-  reality-opts:
-    public-key: YNGpL-1SzV3163AjZFtvTP9e6TGyVtxlLQ8i4eouYBM
-    short-id: c0845270f1c8c575
-  servername: 4dc0acg.de3.brisbyne.shop
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 549ae50c2f86
-  udp: true
 - name: A｜KR - zhuhai.uk
   type: socks5
   server: 183.106.215.208
@@ -672,6 +694,22 @@ proxies:
   port: 443
   type: vless
   uuid: e13ff430-227d-4a6b-b890-20a0851699b9
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
+    short-id: bd4d01addd9e9d51
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: B503｜🇰🇷 韩国2
+  server: 107.149.126.51
+  port: 443
+  type: vless
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -696,35 +734,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: B503｜🇰🇷 韩国2
-  server: 107.149.126.51
-  port: 443
-  type: vless
-  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
-    short-id: bd4d01addd9e9d51
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: A｜🇺🇸 美国 | USA 17
-  server: 137.175.82.43
-  port: 25672
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: A｜🇺🇸 美国 | USA 12
   server: 137.175.82.42
   port: 20022
@@ -733,32 +742,6 @@ proxies:
   auth-str: dongtaiwang.com
   up: 20
   down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: A｜🇺🇸 美国 | USA 4
-  server: 137.175.82.41
-  port: 25674
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: A｜🇺🇸 美国 | USA 13
-  server: 38.6.222.131
-  port: 11008
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
   protocol: udp
   skip-cert-verify: true
   alpn:
@@ -777,19 +760,6 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: A｜🇺🇸 美国 | USA 19
-  server: 204.202.24.20
-  port: 35678
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 100
-  down: 100
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: A｜🇺🇸 美国 | USA 18
   server: 137.175.82.44
   port: 20022
@@ -803,27 +773,27 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: A｜🇺🇸 美国 | USA 16
-  server: 137.175.82.41
-  port: 25673
+- name: A｜🇺🇸 美国 | USA 13
+  server: 38.6.222.131
+  port: 11008
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  up: 10
-  down: 50
+  up: 11
+  down: 55
   protocol: udp
   skip-cert-verify: true
   alpn:
   - h3
   udp: true
-- name: A｜🇺🇸 美国 | USA 5
-  server: 38.174.184.195
-  port: 25674
+- name: A｜🇺🇸 美国 | USA 19
+  server: 204.202.24.20
+  port: 35678
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  up: 20
-  down: 20
+  up: 100
+  down: 100
   protocol: udp
   skip-cert-verify: true
   alpn:
@@ -836,129 +806,125 @@ proxy-groups:
   interval: 300
   tolerance: 100
   proxies:
-  - B｜🇹🇼 台湾1
   - B｜🇹🇼 台湾1_2
-  - A｜🇸🇬 新加坡2_2
+  - B｜🇹🇼 台湾1
   - A｜🇸🇬 新加坡2
-  - A｜🇸🇬 新加坡 2_2
-  - A｜🇸🇬 新加坡3
+  - A｜🇸🇬 新加坡2_2
+  - A｜🇺🇸 美国 | USA 4
+  - A｜🇺🇸 美国 | USA 16
   - A｜🇸🇬 新加坡 2
+  - A｜🇸🇬 新加坡 2_2
+  - A｜🇯🇵JP_1|4.6MB/s
+  - A｜🇺🇸 美国 | USA 17
   - A｜🇸🇬 新加坡3_2
+  - A｜JP - zhuhai.uk
+  - A｜🇰🇷 韩国 | KOR
   - A｜HK - zhuhai.uk 02
   - A｜HK - zhuhai.uk
   - B503｜🇭🇰 香港2|@ripaojiedian
-  - B503｜🇭🇰HK_1|4.5MB/s
-  - B503｜🇭🇰HK_2|4.4MB/s
   - B503｜🇭🇰 香港2_3
   - B503｜🇭🇰 香港_3
   - B503｜🇭🇰 香港3_3
+  - A｜🇺🇸 美国 | USA 5
+  - A｜🇹🇼 台湾|@ripaojiedian
   - B503｜🇹🇼 台湾_3
-  - B｜🇹🇼 台湾|@ripaojiedian
   - B503｜🇹🇼 台湾2_3
-  - A｜JP - zhuhai.uk
   - B503｜🇯🇵 日本5
-  - B503｜🇯🇵 日本3|@ripaojiedian
   - B503｜🇯🇵 日本4|@ripaojiedian
-  - B503｜🇯🇵 日本5|@ripaojiedian
-  - B503｜🇯🇵 日本2|@ripaojiedian
-  - B503｜🇯🇵 日本3
-  - B503｜🇯🇵 日本5_2
-  - B503｜🇯🇵 日本3_2
-  - B503｜🇯🇵 日本|@ripaojiedian
-  - B503｜🇯🇵JP_1|4.7MB/s
   - B503｜🇯🇵 日本1
   - B503｜🇯🇵 日本1|@ripaojiedian
-  - B503｜🇯🇵 日本3_3
+  - B503｜🇯🇵 日本5|@ripaojiedian
+  - B503｜🇯🇵 日本2|@ripaojiedian
+  - B503｜🇯🇵 日本5_2
+  - B503｜🇯🇵 日本3
+  - B503｜🇯🇵 日本3|@ripaojiedian
   - B503｜🇯🇵 日本1_2
+  - B503｜🇯🇵 日本|@ripaojiedian
+  - B503｜🇯🇵 日本3_2
+  - B503｜🇯🇵 日本3_3
   - B503｜🇯🇵 日本2_3
   - B503｜🇯🇵 日本1_3
   - B503｜🇯🇵 日本4_3
+  - A｜🇸🇬 新加坡3
   - A｜SG - zhuhai.uk
   - A｜SG - zhuhai.uk 02
   - B503｜🇸🇬 新加坡2|@ripaojiedian
   - B503｜🇸🇬 新加坡3_3
   - B503｜🇸🇬 新加坡_3
-  - B503｜🇸🇬 新加坡2_3
   - B503｜🇸🇬 新加坡 | SGP 3
+  - B503｜🇸🇬 新加坡2_3
   - B503｜🇸🇬 新加坡 | SGP 2
-  - A｜🇰🇷 韩国 | KOR
   - A｜KR - zhuhai.uk
   - B503｜🇰🇷 韩国|@ripaojiedian
-  - B503｜🇰🇷 韩国_3
   - B503｜🇰🇷 韩国2
-  - A｜🇺🇸 美国 | USA 17
+  - B503｜🇰🇷 韩国_3
   - A｜🇺🇸 美国 | USA 12
-  - A｜🇺🇸 美国 | USA 4
-  - A｜🇺🇸 美国 | USA 13
   - A｜🇺🇸 美国 | USA 20
-  - A｜🇺🇸 美国 | USA 19
   - A｜🇺🇸 美国 | USA 18
-  - A｜🇺🇸 美国 | USA 16
-  - A｜🇺🇸 美国 | USA 5
+  - A｜🇺🇸 美国 | USA 13
+  - A｜🇺🇸 美国 | USA 19
 - name: Proxy
   type: select
   proxies:
   - AUTO
   - DIRECT
-  - B｜🇹🇼 台湾1
   - B｜🇹🇼 台湾1_2
-  - A｜🇸🇬 新加坡2_2
+  - B｜🇹🇼 台湾1
   - A｜🇸🇬 新加坡2
-  - A｜🇸🇬 新加坡 2_2
-  - A｜🇸🇬 新加坡3
+  - A｜🇸🇬 新加坡2_2
+  - A｜🇺🇸 美国 | USA 4
+  - A｜🇺🇸 美国 | USA 16
   - A｜🇸🇬 新加坡 2
+  - A｜🇸🇬 新加坡 2_2
+  - A｜🇯🇵JP_1|4.6MB/s
+  - A｜🇺🇸 美国 | USA 17
   - A｜🇸🇬 新加坡3_2
+  - A｜JP - zhuhai.uk
+  - A｜🇰🇷 韩国 | KOR
   - A｜HK - zhuhai.uk 02
   - A｜HK - zhuhai.uk
   - B503｜🇭🇰 香港2|@ripaojiedian
-  - B503｜🇭🇰HK_1|4.5MB/s
-  - B503｜🇭🇰HK_2|4.4MB/s
   - B503｜🇭🇰 香港2_3
   - B503｜🇭🇰 香港_3
   - B503｜🇭🇰 香港3_3
+  - A｜🇺🇸 美国 | USA 5
+  - A｜🇹🇼 台湾|@ripaojiedian
   - B503｜🇹🇼 台湾_3
-  - B｜🇹🇼 台湾|@ripaojiedian
   - B503｜🇹🇼 台湾2_3
-  - A｜JP - zhuhai.uk
   - B503｜🇯🇵 日本5
-  - B503｜🇯🇵 日本3|@ripaojiedian
   - B503｜🇯🇵 日本4|@ripaojiedian
-  - B503｜🇯🇵 日本5|@ripaojiedian
-  - B503｜🇯🇵 日本2|@ripaojiedian
-  - B503｜🇯🇵 日本3
-  - B503｜🇯🇵 日本5_2
-  - B503｜🇯🇵 日本3_2
-  - B503｜🇯🇵 日本|@ripaojiedian
-  - B503｜🇯🇵JP_1|4.7MB/s
   - B503｜🇯🇵 日本1
   - B503｜🇯🇵 日本1|@ripaojiedian
-  - B503｜🇯🇵 日本3_3
+  - B503｜🇯🇵 日本5|@ripaojiedian
+  - B503｜🇯🇵 日本2|@ripaojiedian
+  - B503｜🇯🇵 日本5_2
+  - B503｜🇯🇵 日本3
+  - B503｜🇯🇵 日本3|@ripaojiedian
   - B503｜🇯🇵 日本1_2
+  - B503｜🇯🇵 日本|@ripaojiedian
+  - B503｜🇯🇵 日本3_2
+  - B503｜🇯🇵 日本3_3
   - B503｜🇯🇵 日本2_3
   - B503｜🇯🇵 日本1_3
   - B503｜🇯🇵 日本4_3
+  - A｜🇸🇬 新加坡3
   - A｜SG - zhuhai.uk
   - A｜SG - zhuhai.uk 02
   - B503｜🇸🇬 新加坡2|@ripaojiedian
   - B503｜🇸🇬 新加坡3_3
   - B503｜🇸🇬 新加坡_3
-  - B503｜🇸🇬 新加坡2_3
   - B503｜🇸🇬 新加坡 | SGP 3
+  - B503｜🇸🇬 新加坡2_3
   - B503｜🇸🇬 新加坡 | SGP 2
-  - A｜🇰🇷 韩国 | KOR
   - A｜KR - zhuhai.uk
   - B503｜🇰🇷 韩国|@ripaojiedian
-  - B503｜🇰🇷 韩国_3
   - B503｜🇰🇷 韩国2
-  - A｜🇺🇸 美国 | USA 17
+  - B503｜🇰🇷 韩国_3
   - A｜🇺🇸 美国 | USA 12
-  - A｜🇺🇸 美国 | USA 4
-  - A｜🇺🇸 美国 | USA 13
   - A｜🇺🇸 美国 | USA 20
-  - A｜🇺🇸 美国 | USA 19
   - A｜🇺🇸 美国 | USA 18
-  - A｜🇺🇸 美国 | USA 16
-  - A｜🇺🇸 美国 | USA 5
+  - A｜🇺🇸 美国 | USA 13
+  - A｜🇺🇸 美国 | USA 19
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
