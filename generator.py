@@ -78,7 +78,7 @@ SOURCE_GROUPS = [
     {
         "name": "shaoyouvip free",
         "enabled": True,
-        "primary": "https://d.zrfme.com/vless-base64",
+        "primary": "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml",
         "fallbacks": [
             "https://d.zrfme.com/vless-all",
         ],
