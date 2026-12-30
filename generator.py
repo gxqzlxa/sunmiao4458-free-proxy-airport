@@ -504,9 +504,6 @@ def parse_uri_proxy(
         return None
 
     if scheme == "ss":
-        # SS URI 常见格式：
-        # ss://base64(cipher:password)@host:port#name
-        # ss://base64(cipher:password@host:port)#name
         cipher = ""
         password = ""
 
@@ -532,7 +529,6 @@ def parse_uri_proxy(
         cipher = normalize_ss_cipher(cipher)
         password = password.strip()
 
-        # 无法确认 cipher 或密码时，不写入 Mihomo。
         if not cipher or not password:
             return None
 
@@ -645,17 +641,14 @@ def fetch_url(url: str) -> str | None:
 
 
 def parse_subscription_content(content: str) -> list[dict[str, Any]]:
-    # 优先按 Clash YAML 解析。
     proxies = parse_clash_yaml(content)
     if proxies:
         return proxies
 
-    # 再尝试 sing-box JSON。
     proxies = parse_singbox_json(content)
     if proxies:
         return proxies
 
-    # 最后尝试 Base64 / URI 列表。
     proxies = parse_base64_subscription(content)
     if proxies:
         return proxies
@@ -729,10 +722,6 @@ def filter_allowed_regions(
 def filter_allowed_types(
     proxies: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """
-    美国节点只允许 Hysteria / Hysteria2。
-    其他地区保留原有协议。
-    """
     result: list[dict[str, Any]] = []
 
     for proxy in proxies:
@@ -771,10 +760,6 @@ def filter_allowed_metrics(
 def limit_us_metrics(
     metrics: list[ProxyMetric],
 ) -> list[ProxyMetric]:
-    """
-    美国节点最多保留 MAX_US_OUTPUT_NODES 个。
-    其他地区不限制数量。
-    """
     if MAX_US_OUTPUT_NODES <= 0:
         return metrics
 
@@ -792,10 +777,6 @@ def limit_us_metrics(
 
     return us_metrics + other_metrics
 
-
-# ---------------------------------------------------------------------------
-# Mihomo benchmark
-# ---------------------------------------------------------------------------
 
 def find_or_install_mihomo() -> str:
     candidates = [
@@ -853,11 +834,6 @@ def find_free_port() -> int:
 
 
 def is_valid_mihomo_proxy(proxy: dict[str, Any]) -> bool:
-    """
-    启动 Mihomo 前做最后一道配置校验。
-
-    任何可能导致整个配置解析失败的节点都在这里剔除。
-    """
     proxy_type = str(proxy.get("type", "")).lower()
 
     if proxy_type == "ss":
@@ -955,7 +931,6 @@ def benchmark_proxies(
     if not proxies:
         return []
 
-    # 启动 Mihomo 前过滤无效节点，避免一个坏节点导致整个配置解析失败。
     valid_proxies: list[dict[str, Any]] = []
 
     for proxy in proxies:
@@ -1030,12 +1005,6 @@ def run_three_stage_tests(
     controller_url: str,
     proxies: list[dict[str, Any]],
 ) -> list[ProxyMetric]:
-    """
-    A：全部节点快速测试。
-    B：只复测 A 失败的节点。
-    C：复测 B 仍失败的全部节点，不限制协议。
-    只有 A、B、C 三轮全部失败才丢弃。
-    """
     print(f"[STAGE-A] start fast test, candidates={len(proxies)}")
 
     a_metrics, a_failed = run_delay_round(
@@ -1078,8 +1047,6 @@ def run_three_stage_tests(
 
     c_metrics: list[ProxyMetric] = []
 
-    # 注意：这里不再过滤 Hysteria / Hysteria2。
-    # B 失败的所有协议都进入 C。
     if b_failed:
         print(f"[STAGE-C] start final retest, candidates={len(b_failed)}")
 
@@ -1120,12 +1087,6 @@ def run_delay_round(
     workers: int,
     stage: str,
 ) -> tuple[list[ProxyMetric], list[dict[str, Any]]]:
-    """
-    并发执行一轮测试。
-
-    任意 URL、任意尝试成功，即判定本轮通过。
-    本轮所有 URL 都失败，才进入下一轮。
-    """
     if not proxies:
         return [], []
 
@@ -1184,7 +1145,6 @@ def test_single_proxy(
     last_error = "unknown error"
     saw_503 = False
 
-    # 每个 URL 都尝试；任意一次成功即通过本轮。
     for test_url in urls:
         encoded_url = urllib.parse.quote(test_url, safe="")
         delay_url = (
@@ -1226,7 +1186,6 @@ def test_single_proxy(
                 if best_latency is None or latency < best_latency:
                     best_latency = latency
 
-                # 当前 URL 已成功，无需继续测试其他 URL。
                 break
 
             except Exception as exc:
@@ -1235,4 +1194,288 @@ def test_single_proxy(
         if best_latency is not None:
             break
 
-    if best_latency is not 
+    if best_latency is not None:
+        region = detect_region(name)
+        score = health_score(name, best_latency, region)
+
+        print(
+            f"[PASS-{stage}] {name} latency={best_latency}ms "
+            f"region={region}"
+        )
+
+        return ProxyMetric(
+            proxy=proxy,
+            latency=best_latency,
+            region=region,
+            health_score=score,
+            test_stage=stage,
+        )
+
+    if saw_503:
+        region = detect_region(name)
+        score = health_score(name, timeout_ms, region)
+
+        print(
+            f"[FORCE-PASS-503-{stage}] {name}: {last_error}"
+        )
+
+        return ProxyMetric(
+            proxy=proxy,
+            latency=timeout_ms,
+            region=region,
+            health_score=score,
+            test_stage=stage,
+        )
+
+    print(f"[FAIL-{stage}] {name}: {last_error}")
+    return None
+
+
+def health_score(
+    name: str,
+    latency: int,
+    region: str,
+) -> float:
+    latency_score = max(0.0, 1000.0 - latency)
+
+    region_bonus = {
+        "香港": 120,
+        "台湾": 100,
+        "日本": 90,
+        "新加坡": 85,
+        "韩国": 75,
+        "美国": 60,
+    }.get(region, 0)
+
+    protocol_bonus = 0
+    lower_name = name.lower()
+
+    if "hysteria2" in lower_name or "hy2" in lower_name:
+        protocol_bonus = 20
+    elif "trojan" in lower_name:
+        protocol_bonus = 12
+    elif "vless" in lower_name:
+        protocol_bonus = 10
+    elif "vmess" in lower_name:
+        protocol_bonus = 8
+
+    return latency_score + region_bonus + protocol_bonus
+
+
+def build_proxy_group(metrics: list[ProxyMetric]) -> dict[str, Any]:
+    names = [metric.proxy["name"] for metric in metrics]
+
+    return {
+        "name": "Proxy",
+        "type": "select",
+        "proxies": ["AUTO", "DIRECT"] + names,
+    }
+
+
+def build_auto_group(metrics: list[ProxyMetric]) -> dict[str, Any]:
+    names = [metric.proxy["name"] for metric in metrics]
+
+    return {
+        "name": "AUTO",
+        "type": "url-test",
+        "url": "http://www.gstatic.com/generate_204",
+        "interval": 300,
+        "tolerance": 100,
+        "proxies": names,
+    }
+
+
+def build_output_config(
+    metrics: list[ProxyMetric],
+) -> dict[str, Any]:
+    proxies = [metric.proxy for metric in metrics]
+
+    return {
+        "mixed-port": 7890,
+        "allow-lan": True,
+        "bind-address": "*",
+        "mode": "rule",
+        "log-level": "info",
+        "ipv6": False,
+        "external-controller": "0.0.0.0:9090",
+        "proxies": proxies,
+        "proxy-groups": [
+            build_auto_group(metrics),
+            build_proxy_group(metrics),
+        ],
+        "rules": [
+            "DOMAIN-SUFFIX,local,DIRECT",
+            "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+            "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+            "GEOIP,CN,DIRECT,no-resolve",
+            "MATCH,Proxy",
+        ],
+    }
+
+
+def build_direct_fallback_metric() -> ProxyMetric:
+    proxy = {
+        "name": "DIRECT-FALLBACK",
+        "type": "direct",
+    }
+
+    return ProxyMetric(
+        proxy=proxy,
+        latency=0,
+        region="未知",
+        health_score=0,
+        test_stage="FALLBACK",
+    )
+
+
+def save_state(metrics: list[ProxyMetric]) -> None:
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    payload = {
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "count": len(metrics),
+        "proxies": [
+            {
+                "name": metric.proxy.get("name"),
+                "type": metric.proxy.get("type"),
+                "server": metric.proxy.get("server"),
+                "port": metric.proxy.get("port"),
+                "latency": metric.latency,
+                "region": metric.region,
+                "health_score": metric.health_score,
+                "test_stage": metric.test_stage,
+            }
+            for metric in metrics
+        ],
+    }
+
+    STATE_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def load_existing_metrics() -> list[ProxyMetric]:
+    if not OUTPUT_PATH.exists():
+        return []
+
+    try:
+        data = yaml.safe_load(OUTPUT_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    if not isinstance(data, dict):
+        return []
+
+    proxies = data.get("proxies", [])
+    if not isinstance(proxies, list):
+        return []
+
+    metrics: list[ProxyMetric] = []
+
+    for proxy in proxies:
+        normalized = normalize_proxy(proxy)
+        if not normalized:
+            continue
+
+        region = detect_region(normalized["name"])
+        latency = int(proxy.get("latency", 0) or 0)
+        score = health_score(normalized["name"], latency, region)
+
+        metrics.append(
+            ProxyMetric(
+                proxy=normalized,
+                latency=latency,
+                region=region,
+                health_score=score,
+                test_stage="CACHED",
+            )
+        )
+
+    return metrics
+
+
+def write_output(metrics: list[ProxyMetric]) -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    config = build_output_config(metrics)
+    OUTPUT_PATH.write_text(
+        yaml.safe_dump(
+            config,
+            allow_unicode=True,
+            sort_keys=False,
+            width=10000,
+        ),
+        encoding="utf-8",
+    )
+
+    save_state(metrics)
+
+
+def main() -> int:
+    enabled_groups = [
+        group
+        for group in SOURCE_GROUPS
+        if isinstance(group, dict) and group.get("enabled", True)
+    ]
+
+    print(f"[INFO] source groups={len(enabled_groups)}")
+
+    all_proxies: list[dict[str, Any]] = []
+
+    for group in enabled_groups:
+        proxies = fetch_source_group(group)
+        all_proxies.extend(proxies)
+
+    all_proxies = deduplicate_proxies(all_proxies)
+    all_proxies = filter_allowed_regions(all_proxies)
+    all_proxies = filter_allowed_types(all_proxies)
+
+    print(f"[INFO] after region/type filter={len(all_proxies)}")
+
+    if MAX_CANDIDATES > 0:
+        all_proxies = all_proxies[:MAX_CANDIDATES]
+        print(f"[INFO] candidate limit applied={len(all_proxies)}")
+
+    metrics = benchmark_proxies(all_proxies)
+    metrics = filter_allowed_metrics(metrics)
+
+    if not metrics:
+        metrics = load_existing_metrics()
+        metrics = filter_allowed_metrics(metrics)
+
+        if metrics:
+            print(
+                "[WARN] no live nodes passed; "
+                "reusing previous non-empty output as degraded fallback"
+            )
+
+    if not metrics:
+        metrics = [build_direct_fallback_metric()]
+        print(
+            "[WARN] no live or previous nodes; "
+            "using DIRECT-FALLBACK degraded config"
+        )
+
+    metrics = limit_us_metrics(metrics)
+    metrics.sort(key=lambda item: item.health_score, reverse=True)
+
+    write_output(metrics)
+
+    print(f"[DONE] output={OUTPUT_PATH}")
+    print(f"[DONE] kept={len(metrics)}")
+
+    for metric in metrics[:20]:
+        print(
+            f"[NODE] {metric.region} | {metric.test_stage} | "
+            f"{metric.latency}ms | {metric.proxy.get('type')} | "
+            f"{metric.proxy.get('name')}"
+        )
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
