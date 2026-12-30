@@ -7,7 +7,7 @@ unified-delay: true
 tcp-concurrent: true
 global-client-fingerprint: chrome
 generated-by: free-proxy-airport-v7-us-hysteria-limit
-generated-at: '2026-12-29T17:31:24.442845+00:00'
+generated-at: '2026-12-30T01:26:46.031420+00:00'
 proxies:
 - name: 🇯🇵 日本4|@ripaojiedian
   server: 139.162.91.247
@@ -29,6 +29,12 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
+- name: 🇯🇵JP_1|4.3MB/s
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: 🇯🇵 日本2|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -42,31 +48,31 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 美国 | USA 11
+- name: JP - zhuhai.uk 03
+  type: http
+  server: jpgmo102-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  skip-cert-verify: true
+- name: 🇺🇸 美国 | USA 9
   server: 137.175.82.41
-  port: 25671
+  port: 25673
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  up: 11
-  down: 55
+  up: 10
+  down: 50
   protocol: udp
   skip-cert-verify: true
   alpn:
   - h3
   udp: true
-- name: JP - zhuhai.uk 03
-  type: http
-  server: jpgmo101-cdn-route.couldflare-cdn.com
-  port: 443
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
-  tls: true
-  sni: jpgmo101-cdn-route.couldflare-cdn.com
-  skip-cert-verify: true
-- name: 🇺🇸 美国 | USA 9
+- name: 🇺🇸 美国 | USA 8
   server: 137.175.82.41
-  port: 45678
+  port: 25671
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
@@ -93,19 +99,19 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: 🇺🇸 美国 | USA 8
-  server: 137.175.82.43
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
+- alpn:
   - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 100
+  name: 🇺🇸US_10|1.5MB/s
+  port: 35678
+  protocol: udp
+  server: 204.202.24.20
+  skip-cert-verify: true
+  type: hysteria
   udp: true
+  up: 100
 - name: 🇰🇷 韩国|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -139,6 +145,22 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
+- client-fingerprint: firefox
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇯🇵JP_3|2.2MB/s
+  network: tcp
+  port: 2053
+  reality-opts:
+    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
+    short-id: 4cec9735d61bb53e
+  server: 129.225.216.246
+  servername: www.cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
+  xudp: true
 - name: 🇯🇵 日本1
   server: 45.76.100.165
   port: 443
@@ -159,9 +181,22 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇺🇸 美国 | USA 6
-  server: 38.174.184.195
+- name: 🇺🇸 美国 | USA 3
+  server: 137.175.82.41
   port: 25674
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: 🇺🇸 美国 | USA 7
+  server: 38.174.184.194
+  port: 20022
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
@@ -185,9 +220,21 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 美国 | USA 7
-  server: 137.175.82.41
-  port: 25674
+- name: JP - zhuhai.uk 02
+  type: http
+  server: fan.587475.xyz
+  port: 443
+  tls: true
+- name: 🇯🇵 日本 | JPN 2
+  server: 43.130.226.85
+  port: 443
+  type: ss
+  cipher: aes-256-gcm
+  password: Asd1234567@
+  udp: true
+- name: 🇺🇸 美国 | USA 5
+  server: 137.175.82.42
+  port: 20022
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
@@ -198,25 +245,6 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: 🇺🇸 美国 | USA 4
-  server: 137.175.82.43
-  port: 25672
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: JP - zhuhai.uk 02
-  type: socks5
-  server: 103.248.150.166
-  port: 42000
-  username: x0dM1dTw
-  password: ZWCdC3C1
 - name: 🇭🇰 香港3|@ripaojiedian
   server: 191.223.39.187
   port: 443
@@ -254,13 +282,13 @@ proxies:
     v2ray-http-upgrade: false
   udp: true
 - name: 🇺🇸 美国 | USA
-  server: 137.175.82.41
-  port: 25672
+  server: 38.174.184.195
+  port: 25674
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  up: 11
-  down: 55
+  up: 20
+  down: 20
   protocol: udp
   skip-cert-verify: true
   alpn:
@@ -280,25 +308,28 @@ proxies:
   network: tcp
   udp: true
 - name: 🇺🇸 美国 | USA 10
-  server: 137.175.82.41
+  server: 137.175.82.44
   port: 25673
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
-  up: 10
-  down: 50
+  up: 11
+  down: 55
   protocol: udp
   skip-cert-verify: true
   alpn:
   - h3
   udp: true
 - name: SG - zhuhai.uk
-  type: http
-  server: 154.26.138.157
-  port: 443
-  tls: true
-  sni: 154.26.138.157
-  skip-cert-verify: true
+  type: vless
+  server: 158.178.234.195
+  port: 35462
+  uuid: d6e1512f-80c7-4135-bda3-c11ebd1a5921
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 158.178.234.195
 - name: 🇯🇵 日本5|@ripaojiedian
   server: 107.148.1.50
   port: 443
@@ -315,20 +346,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇭🇰 香港 | HKG
-  server: 157.254.25.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
 - name: 🇸🇬 新加坡 2
   server: 91.124.168.6
   port: 11371
@@ -340,13 +357,6 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: SG - zhuhai.uk 03
-  type: http
-  server: 154.26.138.233
-  port: 443
-  tls: true
-  sni: 154.26.138.233
-  skip-cert-verify: true
 - name: 🇰🇷 韩国2|@ripaojiedian
   server: 107.149.126.51
   port: 443
@@ -378,13 +388,6 @@ proxies:
       Host: 129.150.32.12
     v2ray-http-upgrade: false
   udp: true
-- name: KR - zhuhai.uk
-  type: hysteria2
-  server: 64.176.238.120
-  port: 443
-  password: upJe6h4G8KWJGndm3S2OfU3mIgaG
-  sni: www.microsoft.com
-  skip-cert-verify: true
 - name: 🇸🇬 新加坡|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -414,78 +417,60 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 美国 | USA 15
-  server: 38.174.184.194
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
+- name: 🇸🇬SG_1|2.7MB/s
+  port: 443
+  server: 185.250.38.135
   skip-cert-verify: true
-  alpn:
-  - h3
+  tls: true
+  type: http
   udp: true
 - name: JP - zhuhai.uk
-  type: vless
-  server: 8.211.150.75
-  port: 56697
-  uuid: 1c6a4944-f1a2-4a16-93c8-1a92f9d18d44
-  flow: xtls-rprx-vision
+  type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
   tls: true
-  servername: aws.amazon.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: jsr16BEVIstMHJsqLmXCXQt7dyf8o30Q9UaV2WbH3m8
-- name: 🇰🇷 韩国 | KOR
-  server: 3.38.97.5
-  port: 443
-  type: hysteria2
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
-  sni: www.bing.com
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
   skip-cert-verify: true
-- name: 🇯🇵JP_1|3.9MB/s
+- name: 🇸🇬SG_3|1.2MB/s
   port: 443
-  server: 18.182.134.122
+  server: 154.26.138.229
   skip-cert-verify: true
   tls: true
   type: http
-- name: JP - zhuhai.uk 04
-  type: vless
-  server: node1.565651.xyz
-  port: 2053
-  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
-    short-id: 4cec9735d61bb53e
-- name: SG - zhuhai.uk 02
-  type: http
-  server: 154.26.138.78
-  port: 443
-  tls: true
-  sni: 154.26.138.78
+  udp: true
+- name: 🇯🇵JP_2|1.7MB/s
+  password: ZWCdC3C1
+  port: 42000
+  server: 103.248.150.166
   skip-cert-verify: true
-- name: HK - zhuhai.uk 02
   type: socks5
-  server: 47.76.186.28
-  port: 11408
-  username: '111'
-  password: '111'
-- name: HK - zhuhai.uk
-  type: http
-  server: fan.240104.xyz
+  username: x0dM1dTw
+- name: 🇸🇬SG_2|1.3MB/s
   port: 443
-  username: 'null'
-  password: 'null'
-  tls: true
+  server: 154.26.139.14
   skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🇯🇵 日本 | JPN
+  server: 8.211.163.140
+  port: 80
+  type: vmess
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: 0
+  cipher: auto
+  tls: false
+  alpn:
+  - ''
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
+  udp: true
 - name: 🇸🇬 新加坡2
   server: 91.124.168.9
   port: 19999
@@ -493,9 +478,15 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: HK - zhuhai.uk
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
 - name: 🇺🇸 美国 | USA 12
-  server: 137.175.82.44
-  port: 20022
+  server: 137.175.82.41
+  port: 25672
   type: hysteria
   auth_str: dongtaiwang.com
   auth-str: dongtaiwang.com
@@ -507,9 +498,11 @@ proxies:
   - h3
   udp: true
 - name: KR - zhuhai.uk 02
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
+  type: ss
+  server: 107.174.178.50
+  port: 10093
+  cipher: aes-128-gcm
+  password: zbks5bFgbYeSpZyEQ6QY0Xiw
 - name: 🇯🇵 日本1|@ripaojiedian
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -523,25 +516,41 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- name: 🇺🇸 美国 | USA 2
+  server: 137.175.82.44
+  port: 20022
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
 proxy-groups:
 - name: AUTO-FAST
   type: url-test
   proxies:
   - 🇯🇵 日本4|@ripaojiedian
+  - 🇯🇵JP_1|4.3MB/s
   - 🇯🇵 日本2|@ripaojiedian
-  - 🇺🇸 美国 | USA 11
   - JP - zhuhai.uk 03
   - 🇺🇸 美国 | USA 9
-  - 🇸🇬 新加坡3
   - 🇺🇸 美国 | USA 8
+  - 🇸🇬 新加坡3
+  - 🇺🇸US_10|1.5MB/s
   - 🇰🇷 韩国|@ripaojiedian
   - 🇯🇵 日本5
+  - 🇯🇵JP_3|2.2MB/s
   - 🇯🇵 日本1
-  - 🇺🇸 美国 | USA 6
-  - 🇭🇰 香港2|@ripaojiedian
+  - 🇺🇸 美国 | USA 3
   - 🇺🇸 美国 | USA 7
-  - 🇺🇸 美国 | USA 4
+  - 🇭🇰 香港2|@ripaojiedian
   - JP - zhuhai.uk 02
+  - 🇯🇵 日本 | JPN 2
+  - 🇺🇸 美国 | USA 5
   - 🇭🇰 香港3|@ripaojiedian
   - 🇯🇵 日本3|@ripaojiedian
   - 🇺🇸 美国 | USA
@@ -549,26 +558,23 @@ proxy-groups:
   - 🇺🇸 美国 | USA 10
   - SG - zhuhai.uk
   - 🇯🇵 日本5|@ripaojiedian
-  - 🇭🇰 香港 | HKG
   - 🇸🇬 新加坡 2
-  - SG - zhuhai.uk 03
   - 🇰🇷 韩国2|@ripaojiedian
   - 🇸🇬 新加坡3|@ripaojiedian
-  - KR - zhuhai.uk
   - 🇸🇬 新加坡|@ripaojiedian
   - 🇸🇬 新加坡2|@ripaojiedian
-  - 🇺🇸 美国 | USA 15
+  - 🇸🇬SG_1|2.7MB/s
   - JP - zhuhai.uk
-  - 🇰🇷 韩国 | KOR
-  - 🇯🇵JP_1|3.9MB/s
-  - JP - zhuhai.uk 04
-  - SG - zhuhai.uk 02
-  - HK - zhuhai.uk 02
-  - HK - zhuhai.uk
+  - 🇸🇬SG_3|1.2MB/s
+  - 🇯🇵JP_2|1.7MB/s
+  - 🇸🇬SG_2|1.3MB/s
+  - 🇯🇵 日本 | JPN
   - 🇸🇬 新加坡2
+  - HK - zhuhai.uk
   - 🇺🇸 美国 | USA 12
   - KR - zhuhai.uk 02
   - 🇯🇵 日本1|@ripaojiedian
+  - 🇺🇸 美国 | USA 2
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: HK-POOL
@@ -577,8 +583,6 @@ proxy-groups:
   - 🇭🇰 香港2|@ripaojiedian
   - 🇭🇰 香港3|@ripaojiedian
   - 🇭🇰 香港|@ripaojiedian
-  - 🇭🇰 香港 | HKG
-  - HK - zhuhai.uk 02
   - HK - zhuhai.uk
   url: http://www.gstatic.com/generate_204
   interval: 120
@@ -586,16 +590,19 @@ proxy-groups:
   type: url-test
   proxies:
   - 🇯🇵 日本4|@ripaojiedian
+  - 🇯🇵JP_1|4.3MB/s
   - 🇯🇵 日本2|@ripaojiedian
   - JP - zhuhai.uk 03
   - 🇯🇵 日本5
+  - 🇯🇵JP_3|2.2MB/s
   - 🇯🇵 日本1
   - JP - zhuhai.uk 02
+  - 🇯🇵 日本 | JPN 2
   - 🇯🇵 日本3|@ripaojiedian
   - 🇯🇵 日本5|@ripaojiedian
   - JP - zhuhai.uk
-  - 🇯🇵JP_1|3.9MB/s
-  - JP - zhuhai.uk 04
+  - 🇯🇵JP_2|1.7MB/s
+  - 🇯🇵 日本 | JPN
   - 🇯🇵 日本1|@ripaojiedian
   url: http://www.gstatic.com/generate_204
   interval: 120
@@ -605,11 +612,12 @@ proxy-groups:
   - 🇸🇬 新加坡3
   - SG - zhuhai.uk
   - 🇸🇬 新加坡 2
-  - SG - zhuhai.uk 03
   - 🇸🇬 新加坡3|@ripaojiedian
   - 🇸🇬 新加坡|@ripaojiedian
   - 🇸🇬 新加坡2|@ripaojiedian
-  - SG - zhuhai.uk 02
+  - 🇸🇬SG_1|2.7MB/s
+  - 🇸🇬SG_3|1.2MB/s
+  - 🇸🇬SG_2|1.3MB/s
   - 🇸🇬 新加坡2
   url: http://www.gstatic.com/generate_204
   interval: 120
@@ -618,59 +626,57 @@ proxy-groups:
   proxies:
   - 🇰🇷 韩国|@ripaojiedian
   - 🇰🇷 韩国2|@ripaojiedian
-  - KR - zhuhai.uk
-  - 🇰🇷 韩国 | KOR
   - KR - zhuhai.uk 02
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: US-POOL
   type: url-test
   proxies:
-  - 🇺🇸 美国 | USA 11
   - 🇺🇸 美国 | USA 9
   - 🇺🇸 美国 | USA 8
-  - 🇺🇸 美国 | USA 6
+  - 🇺🇸US_10|1.5MB/s
+  - 🇺🇸 美国 | USA 3
   - 🇺🇸 美国 | USA 7
-  - 🇺🇸 美国 | USA 4
+  - 🇺🇸 美国 | USA 5
   - 🇺🇸 美国 | USA
   - 🇺🇸 美国 | USA 10
-  - 🇺🇸 美国 | USA 15
   - 🇺🇸 美国 | USA 12
+  - 🇺🇸 美国 | USA 2
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: AI-POOL
   type: url-test
   proxies:
-  - 🇭🇰 香港 | HKG
-  - 🇺🇸 美国 | USA 4
-  - 🇺🇸 美国 | USA 15
-  - 🇺🇸 美国 | USA 9
-  - 🇺🇸 美国 | USA 10
-  - 🇺🇸 美国 | USA 7
-  - 🇺🇸 美国 | USA 6
-  - 🇺🇸 美国 | USA
-  - 🇺🇸 美国 | USA 12
-  - 🇸🇬 新加坡2
-  - 🇺🇸 美国 | USA 11
   - 🇺🇸 美国 | USA 8
+  - 🇺🇸 美国 | USA 3
+  - 🇺🇸 美国 | USA
+  - 🇺🇸 美国 | USA 2
+  - 🇺🇸 美国 | USA 5
+  - 🇺🇸 美国 | USA 12
+  - 🇺🇸 美国 | USA 9
+  - 🇯🇵 日本 | JPN 2
+  - 🇺🇸 美国 | USA 7
+  - 🇸🇬 新加坡2
+  - 🇯🇵JP_3|2.2MB/s
+  - 🇺🇸 美国 | USA 10
+  - KR - zhuhai.uk 02
+  - JP - zhuhai.uk 02
+  - JP - zhuhai.uk
   - 🇸🇬 新加坡 2
   - 🇸🇬 新加坡3
   - 🇸🇬 新加坡3|@ripaojiedian
-  - 🇯🇵JP_1|3.9MB/s
-  - HK - zhuhai.uk
-  - JP - zhuhai.uk 02
-  - JP - zhuhai.uk 03
-  - HK - zhuhai.uk 02
-  - 🇭🇰 香港|@ripaojiedian
   - SG - zhuhai.uk
-  - SG - zhuhai.uk 03
-  - SG - zhuhai.uk 02
-  - KR - zhuhai.uk 02
+  - 🇯🇵JP_1|4.3MB/s
+  - 🇯🇵 日本 | JPN
+  - JP - zhuhai.uk 03
+  - 🇺🇸US_10|1.5MB/s
+  - 🇯🇵JP_2|1.7MB/s
+  - 🇸🇬SG_1|2.7MB/s
+  - HK - zhuhai.uk
+  - 🇸🇬SG_3|1.2MB/s
+  - 🇸🇬SG_2|1.3MB/s
+  - 🇯🇵 日本4|@ripaojiedian
   - 🇯🇵 日本2|@ripaojiedian
-  - 🇸🇬 新加坡|@ripaojiedian
-  - 🇭🇰 香港2|@ripaojiedian
-  - 🇯🇵 日本1|@ripaojiedian
-  - JP - zhuhai.uk 04
   url: http://www.gstatic.com/generate_204
   interval: 120
 - name: FALLBACK
