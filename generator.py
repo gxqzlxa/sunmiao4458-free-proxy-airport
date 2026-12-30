@@ -37,21 +37,61 @@ import yaml
 
 
 # ---------------------------------------------------------------------------
-# Configuration
+# Subscription sources
 # ---------------------------------------------------------------------------
 
-SUBSCRIPTION_URLS = [
-    url.strip()
-    for url in os.getenv(
-        "FREE_PROXY_AIRPORT_URLS",
-        "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub,"
-        "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml,"
-        "https://raw.githubusercontent.com/aiboboxx/clashfree/main/clash.yml,"
-        "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml,"
-        "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-    ).split(",")
-    if url.strip()
+# 这一段保持原样，后续可直接手动增删、修改。
+SOURCE_GROUPS = [
+    {
+        "name": "ripaojiedian",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash",
+        "fallbacks": [
+            "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+        ],
+    },
+    {
+        "name": "shaoyouvip free",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml",
+        "fallbacks": [
+            "https://d.zrfme.com/vless-all",
+        ],
+    },
+    {
+        "name": "Barabama FreeNodes-datiya",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
+        "fallbacks": [
+            "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/datiya.yaml",
+        ],
+    },
+    {
+        "name": "zhuhaiuk free-nodes",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
+        "fallbacks": [
+            "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
+        ],
+    },
+    {
+        "name": "snakem982",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
+        "fallbacks": [
+            "https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json",
+        ],
+    },
+    {
+        "name": "Au1rxx / free-vpn-subscriptions",
+        "enabled": True,
+        "primary": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/clash.yaml",
+        "fallbacks": [
+            "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt",
+        ],
+    },
 ]
+
 
 OUTPUT_PATH = Path(
     os.getenv(
@@ -156,6 +196,30 @@ PROXY_TYPE_ALIASES = {
     "socks5": "socks5",
 }
 
+# Mihomo 支持的常见 Shadowsocks 加密方式。
+# 不在此列表中的 cipher 不直接写入配置，避免再次触发
+# “unknown method” 导致整个 Mihomo 启动失败。
+SUPPORTED_SS_CIPHERS = {
+    "aes-128-gcm",
+    "aes-256-gcm",
+    "chacha20-ietf-poly1305",
+    "xchacha20-ietf-poly1305",
+    "aes-128-cfb",
+    "aes-192-cfb",
+    "aes-256-cfb",
+    "aes-128-ctr",
+    "aes-192-ctr",
+    "aes-256-ctr",
+    "chacha20",
+    "chacha20-ietf",
+    "rc4-md5",
+    "bf-cfb",
+    "salsa20",
+    "camellia-128-cfb",
+    "camellia-192-cfb",
+    "camellia-256-cfb",
+}
+
 
 # ---------------------------------------------------------------------------
 # Data structures
@@ -189,6 +253,31 @@ def detect_region(name: str) -> str:
     return "未知"
 
 
+def normalize_ss_cipher(cipher: Any) -> str:
+    """
+    规范化 SS cipher。
+
+    Mihomo 不支持 cipher: auto。
+    无法确认是真实加密方式时返回空字符串，由上层丢弃该节点。
+    """
+    if not isinstance(cipher, str):
+        return ""
+
+    cipher = cipher.strip().lower()
+
+    if not cipher or cipher == "auto":
+        return ""
+
+    if cipher in SUPPORTED_SS_CIPHERS:
+        return cipher
+
+    aliases = {
+        "chacha20-poly1305": "chacha20-ietf-poly1305",
+    }
+
+    return aliases.get(cipher, "")
+
+
 def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(proxy, dict):
         return None
@@ -218,6 +307,21 @@ def normalize_proxy(proxy: dict[str, Any]) -> dict[str, Any] | None:
     result["server"] = server
     result["port"] = port
     result["name"] = name
+
+    # 修复 Shadowsocks 的 cipher: auto。
+    if proxy_type == "ss":
+        cipher = normalize_ss_cipher(result.get("cipher"))
+        password = str(result.get("password", "")).strip()
+
+        if not cipher or not password:
+            return None
+
+        result["cipher"] = cipher
+        result["password"] = password
+
+        if "method" in result:
+            result.pop("method", None)
+
     return result
 
 
@@ -239,6 +343,133 @@ def parse_clash_yaml(content: str) -> list[dict[str, Any]]:
         for item in proxies
         if (normalized := normalize_proxy(item)) is not None
     ]
+
+
+def parse_singbox_json(content: str) -> list[dict[str, Any]]:
+    """
+    解析常见 sing-box 配置中的 outbounds。
+
+    只提取可转换为 Mihomo 格式的基础字段。
+    """
+    try:
+        data = json.loads(content)
+    except json.JSONDecodeError:
+        return []
+
+    if not isinstance(data, dict):
+        return []
+
+    outbounds = data.get("outbounds", [])
+    if not isinstance(outbounds, list):
+        return []
+
+    result: list[dict[str, Any]] = []
+
+    for item in outbounds:
+        if not isinstance(item, dict):
+            continue
+
+        proxy_type = normalize_type(item.get("type"))
+        if not proxy_type:
+            continue
+
+        server = str(item.get("server", "")).strip()
+        port = item.get("server_port")
+
+        if not server or not port:
+            continue
+
+        try:
+            port = int(port)
+        except (TypeError, ValueError):
+            continue
+
+        name = str(item.get("tag", "")).strip() or f"{server}:{port}"
+
+        proxy: dict[str, Any] = {
+            "name": name,
+            "type": proxy_type,
+            "server": server,
+            "port": port,
+        }
+
+        if proxy_type == "ss":
+            cipher = normalize_ss_cipher(item.get("method"))
+            password = str(item.get("password", "")).strip()
+
+            if not cipher or not password:
+                continue
+
+            proxy["cipher"] = cipher
+            proxy["password"] = password
+            proxy["udp"] = True
+
+        elif proxy_type == "vmess":
+            proxy["uuid"] = str(item.get("uuid", ""))
+            proxy["alterId"] = int(item.get("alter_id", 0) or 0)
+            proxy["cipher"] = item.get("cipher", "auto")
+            proxy["network"] = item.get("network", "tcp")
+            proxy["tls"] = bool(item.get("tls"))
+            proxy["servername"] = str(
+                item.get("tls", {}).get("server_name", "")
+                if isinstance(item.get("tls"), dict)
+                else ""
+            )
+            proxy["udp"] = True
+
+        elif proxy_type == "vless":
+            proxy["uuid"] = str(item.get("uuid", ""))
+            proxy["network"] = item.get("network", "tcp")
+            proxy["flow"] = str(item.get("flow", ""))
+
+            tls = item.get("tls")
+            if isinstance(tls, dict):
+                proxy["tls"] = tls.get("enabled", False)
+                proxy["servername"] = str(tls.get("server_name", ""))
+            else:
+                proxy["tls"] = bool(tls)
+
+            proxy["udp"] = True
+
+        elif proxy_type == "trojan":
+            proxy["password"] = str(item.get("password", ""))
+            proxy["network"] = item.get("network", "tcp")
+
+            tls = item.get("tls")
+            if isinstance(tls, dict):
+                proxy["sni"] = str(tls.get("server_name", ""))
+            else:
+                proxy["sni"] = ""
+
+            proxy["udp"] = True
+
+        elif proxy_type in {"hysteria2", "hy2"}:
+            proxy["password"] = str(item.get("password", ""))
+
+            tls = item.get("tls")
+            if isinstance(tls, dict):
+                proxy["sni"] = str(tls.get("server_name", ""))
+                proxy["skip-cert-verify"] = bool(
+                    tls.get("insecure", False)
+                )
+
+            proxy["udp"] = True
+
+        elif proxy_type == "tuic":
+            proxy["uuid"] = str(item.get("uuid", ""))
+            proxy["password"] = str(item.get("password", ""))
+
+            tls = item.get("tls")
+            if isinstance(tls, dict):
+                proxy["sni"] = str(tls.get("server_name", ""))
+
+            proxy["udp"] = True
+
+        normalized = normalize_proxy(proxy)
+        if normalized:
+            result.append(normalized)
+
+    return result
 
 
 def parse_base64_subscription(content: str) -> list[dict[str, Any]]:
@@ -283,13 +514,45 @@ def parse_uri_proxy(
         return None
 
     if scheme == "ss":
+        # SS URI 常见格式：
+        # ss://base64(cipher:password)@host:port#name
+        # ss://base64(cipher:password@host:port)#name
+        cipher = ""
+        password = ""
+
+        user_info = parsed.username or ""
+
+        try:
+            decoded_user_info = base64.b64decode(
+                user_info,
+                validate=False,
+            ).decode("utf-8", errors="replace")
+        except Exception:
+            decoded_user_info = user_info
+
+        if ":" in decoded_user_info:
+            cipher, password = decoded_user_info.split(":", 1)
+        elif ":" in user_info:
+            cipher, password = user_info.split(":", 1)
+
+        query = urllib.parse.parse_qs(parsed.query)
+        cipher = cipher or query.get("cipher", [""])[0]
+        password = password or query.get("password", [""])[0]
+
+        cipher = normalize_ss_cipher(cipher)
+        password = password.strip()
+
+        # 无法确认 cipher 或密码时，不写入 Mihomo。
+        if not cipher or not password:
+            return None
+
         return {
             "name": name or f"{server}:{port}",
             "type": "ss",
             "server": server,
             "port": port,
-            "cipher": "auto",
-            "password": "",
+            "cipher": cipher,
+            "password": password,
             "udp": True,
         }
 
@@ -374,7 +637,7 @@ def parse_uri_proxy(
     return None
 
 
-def fetch_subscription(url: str) -> list[dict[str, Any]]:
+def fetch_url(url: str) -> str | None:
     try:
         response = requests.get(
             url,
@@ -385,20 +648,59 @@ def fetch_subscription(url: str) -> list[dict[str, Any]]:
             },
         )
         response.raise_for_status()
-        content = response.text
+        return response.text
     except Exception as exc:
         print(f"[WARN] subscription failed: {url} -> {exc}")
-        return []
+        return None
 
+
+def parse_subscription_content(content: str) -> list[dict[str, Any]]:
+    # 优先按 Clash YAML 解析。
     proxies = parse_clash_yaml(content)
     if proxies:
         return proxies
 
+    # 再尝试 sing-box JSON。
+    proxies = parse_singbox_json(content)
+    if proxies:
+        return proxies
+
+    # 最后尝试 Base64 / URI 列表。
     proxies = parse_base64_subscription(content)
     if proxies:
         return proxies
 
-    print(f"[WARN] no parseable proxies from: {url}")
+    return []
+
+
+def fetch_source_group(group: dict[str, Any]) -> list[dict[str, Any]]:
+    group_name = str(group.get("name", "unknown"))
+    urls: list[str] = []
+
+    primary = group.get("primary")
+    if primary:
+        urls.append(str(primary))
+
+    fallbacks = group.get("fallbacks", [])
+    if isinstance(fallbacks, list):
+        urls.extend(str(url) for url in fallbacks if url)
+
+    for url in urls:
+        content = fetch_url(url)
+        if content is None:
+            continue
+
+        proxies = parse_subscription_content(content)
+        if proxies:
+            print(
+                f"[INFO] source={group_name} "
+                f"fetched={len(proxies)} from {url}"
+            )
+            return proxies
+
+        print(f"[WARN] no parseable proxies from: {url}")
+
+    print(f"[WARN] source group failed: {group_name}")
     return []
 
 
@@ -560,6 +862,47 @@ def find_free_port() -> int:
         return sock.getsockname()[1]
 
 
+def is_valid_mihomo_proxy(proxy: dict[str, Any]) -> bool:
+    """
+    启动 Mihomo 前做最后一道配置校验。
+
+    任何可能导致整个配置解析失败的节点都在这里剔除。
+    """
+    proxy_type = str(proxy.get("type", "")).lower()
+
+    if proxy_type == "ss":
+        cipher = normalize_ss_cipher(proxy.get("cipher"))
+        password = str(proxy.get("password", "")).strip()
+
+        if not cipher or not password:
+            return False
+
+        proxy["cipher"] = cipher
+        proxy["password"] = password
+
+    elif proxy_type == "vmess":
+        if not str(proxy.get("uuid", "")).strip():
+            return False
+
+    elif proxy_type == "vless":
+        if not str(proxy.get("uuid", "")).strip():
+            return False
+
+    elif proxy_type == "trojan":
+        if not str(proxy.get("password", "")).strip():
+            return False
+
+    elif proxy_type == "hysteria2":
+        if not str(proxy.get("password", "")).strip():
+            return False
+
+    elif proxy_type == "tuic":
+        if not str(proxy.get("uuid", "")).strip():
+            return False
+
+    return True
+
+
 def write_benchmark_config(
     path: Path,
     proxies: list[dict[str, Any]],
@@ -621,6 +964,25 @@ def benchmark_proxies(
 ) -> list[ProxyMetric]:
     if not proxies:
         return []
+
+    # 启动 Mihomo 前过滤无效节点，避免一个坏节点导致整个配置解析失败。
+    valid_proxies: list[dict[str, Any]] = []
+
+    for proxy in proxies:
+        if is_valid_mihomo_proxy(proxy):
+            valid_proxies.append(proxy)
+
+    invalid_count = len(proxies) - len(valid_proxies)
+    if invalid_count:
+        print(
+            f"[WARN] skipped {invalid_count} invalid proxies "
+            "before Mihomo startup"
+        )
+
+    if not valid_proxies:
+        return []
+
+    proxies = valid_proxies
 
     engine = find_or_install_mihomo()
 
@@ -1123,13 +1485,18 @@ def write_output(metrics: list[ProxyMetric]) -> None:
 # ---------------------------------------------------------------------------
 
 def main() -> int:
-    print(f"[INFO] subscriptions={len(SUBSCRIPTION_URLS)}")
+    enabled_groups = [
+        group
+        for group in SOURCE_GROUPS
+        if isinstance(group, dict) and group.get("enabled", True)
+    ]
+
+    print(f"[INFO] source groups={len(enabled_groups)}")
 
     all_proxies: list[dict[str, Any]] = []
 
-    for url in SUBSCRIPTION_URLS:
-        proxies = fetch_subscription(url)
-        print(f"[INFO] fetched={len(proxies)} from {url}")
+    for group in enabled_groups:
+        proxies = fetch_source_group(group)
         all_proxies.extend(proxies)
 
     all_proxies = deduplicate_proxies(all_proxies)
