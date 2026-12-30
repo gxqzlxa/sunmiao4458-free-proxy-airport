@@ -105,6 +105,14 @@ SOURCE_GROUPS = [
             "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/yudou.yaml",
         ],
     },
+    {
+        "name": "Barabama-freeclashnode",
+        "enabled": True,
+        "primary": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/freeclashnode.yaml",
+        "fallbacks": [
+            "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/freeclashnode.yaml",
+        ],
+   },
 ]
 
 
