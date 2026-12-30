@@ -165,9 +165,17 @@ DOWNLOAD_TEST_WORKERS = max(
     int(os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_TEST_WORKERS", "4")),
 )
 DOWNLOAD_TEST_URLS = [
-    "https://speed.cloudflare.com/__down?bytes={bytes}",
+    "http://cachefly.cachefly.net/5mb.test",
     "https://cachefly.cachefly.net/1mb.test",
 ]
+
+# 两个地址各测一遍；某个地址失败后自动切换到下一个。
+DOWNLOAD_URL_ATTEMPTS = int(
+    os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_URL_ATTEMPTS", "1")
+)
+DOWNLOAD_RETRY_DELAY = float(
+    os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_RETRY_DELAY", "0.5")
+)
 
 # 美国节点只允许 Hysteria / Hysteria2。
 US_ALLOWED_TYPES = {"hysteria", "hysteria2"}
@@ -247,6 +255,7 @@ class ProxyMetric:
     download_bytes: int = 0
     download_seconds: float | None = None
     download_error: str = ""
+    download_status: str = "pending"
     display_name: str = ""
 
 
@@ -1240,7 +1249,7 @@ def measure_download_speed(
     proxy: dict[str, Any],
     mixed_port: int,
     select_lock: threading.Lock,
-) -> tuple[float | None, int, float | None, str]:
+) -> tuple[float | None, int, float | None, str, str]:
     """通过 Mihomo 本地混合端口下载指定字节数。
 
     测速组是共享的，因此切换节点和发起请求必须在同一把锁内完成，
@@ -1249,7 +1258,7 @@ def measure_download_speed(
     """
     name = str(proxy.get("name", ""))
     if not name:
-        return None, 0, None, "missing proxy name"
+        return None, 0, None, "missing proxy name", "download_failed"
 
     proxy_url = f"http://127.0.0.1:{mixed_port}"
     last_error = "download failed"
@@ -1271,6 +1280,7 @@ def measure_download_speed(
                     None,
                     f"group HTTP {group_response.status_code}: "
                     f"{group_response.text[:300]}",
+                    "download_failed",
                 )
 
             group_data = group_response.json()
@@ -1278,13 +1288,13 @@ def measure_download_speed(
             members = group_data.get("all", []) or []
 
             if group_type != "Selector":
-                return None, 0, None, f"group type is {group_type}"
+                return None, 0, None, f"group type is {group_type}", "download_failed"
 
             if name not in members:
-                return None, 0, None, "node not in DOWNLOAD-SELECT"
+                return None, 0, None, "node not in DOWNLOAD-SELECT", "download_failed"
 
         except Exception as exc:
-            return None, 0, None, f"group check failed: {exc}"
+            return None, 0, None, f"group check failed: {exc}", "download_failed"
 
         # 切换到当前节点。
         try:
@@ -1301,10 +1311,11 @@ def measure_download_speed(
                     None,
                     f"select HTTP {response.status_code}: "
                     f"{response.text[:300]}",
+                    "download_failed",
                 )
 
         except Exception as exc:
-            return None, 0, None, f"select failed: {exc}"
+            return None, 0, None, f"select failed: {exc}", "download_failed"
 
         # 再确认 Mihomo 实际选中的节点。
         try:
@@ -1317,50 +1328,68 @@ def measure_download_speed(
                         0,
                         None,
                         f"select not applied, now={current}",
+                        "download_failed",
                     )
         except Exception:
             # 校验失败不直接中断，继续尝试下载。
             pass
 
-        for url_template in DOWNLOAD_TEST_URLS:
+        for url_index, url_template in enumerate(DOWNLOAD_TEST_URLS):
             url = url_template.format(bytes=DOWNLOAD_TEST_BYTES)
-            try:
-                started = time.monotonic()
-                with requests.get(
-                    url,
-                    timeout=(5, DOWNLOAD_TEST_TIMEOUT),
-                    stream=True,
-                    proxies={"http": proxy_url, "https": proxy_url},
-                    headers={
-                        "User-Agent": "free-proxy-airport-download-test/1.0",
-                        "Cache-Control": "no-cache",
-                    },
-                ) as response:
-                    if response.status_code != 200:
-                        last_error = f"HTTP {response.status_code}"
+            url_error = ""
+
+            for attempt in range(max(1, DOWNLOAD_URL_ATTEMPTS)):
+                try:
+                    started = time.monotonic()
+                    with requests.get(
+                        url,
+                        timeout=(5, DOWNLOAD_TEST_TIMEOUT),
+                        stream=True,
+                        proxies={"http": proxy_url, "https": proxy_url},
+                        headers={
+                            "User-Agent": "free-proxy-airport-download-test/1.0",
+                            "Cache-Control": "no-cache",
+                        },
+                    ) as response:
+                        if response.status_code != 200:
+                            url_error = f"HTTP {response.status_code}"
+                            continue
+
+                        downloaded = 0
+                        for chunk in response.iter_content(chunk_size=64 * 1024):
+                            if not chunk:
+                                continue
+                            downloaded += len(chunk)
+                            if downloaded >= DOWNLOAD_TEST_BYTES:
+                                break
+
+                    elapsed = time.monotonic() - started
+                    if downloaded <= 0 or elapsed <= 0:
+                        url_error = "downloaded 0 bytes"
                         continue
 
-                    downloaded = 0
-                    for chunk in response.iter_content(chunk_size=64 * 1024):
-                        if not chunk:
-                            continue
-                        downloaded += len(chunk)
-                        if downloaded >= DOWNLOAD_TEST_BYTES:
-                            break
+                    measured_bytes = min(downloaded, DOWNLOAD_TEST_BYTES)
+                    speed_mbps = (measured_bytes * 8 / 1_000_000) / elapsed
+                    return speed_mbps, measured_bytes, elapsed, "", "download_ok"
 
-                elapsed = time.monotonic() - started
-                if downloaded <= 0 or elapsed <= 0:
-                    last_error = "downloaded 0 bytes"
-                    continue
+                except Exception as exc:
+                    url_error = str(exc)
 
-                measured_bytes = min(downloaded, DOWNLOAD_TEST_BYTES)
-                speed_mbps = (measured_bytes * 8 / 1_000_000) / elapsed
-                return speed_mbps, measured_bytes, elapsed, ""
+                if attempt + 1 < max(1, DOWNLOAD_URL_ATTEMPTS):
+                    time.sleep(DOWNLOAD_RETRY_DELAY)
 
-            except Exception as exc:
-                last_error = str(exc)
+            last_error = (
+                f"{url.split('/')[2]}: {url_error}"
+                if url_error
+                else f"{url.split('/')[2]}: download failed"
+            )
+            if url_index + 1 < len(DOWNLOAD_TEST_URLS):
+                print(
+                    f"[DOWNLOAD-FALLBACK] {name} "
+                    f"failed on {url.split('/')[2]}, trying next URL"
+                )
 
-    return None, 0, None, last_error
+    return None, 0, None, last_error, "download_failed"
 
 
 def run_download_tests(
@@ -1371,6 +1400,7 @@ def run_download_tests(
     if not DOWNLOAD_TEST_ENABLED:
         print("[DOWNLOAD] disabled by FREE_PROXY_AIRPORT_DOWNLOAD_TEST")
         for metric in metrics:
+            metric.download_status = "download_skipped"
             metric.display_name = build_display_name(
                 str(metric.proxy.get("name", "")),
                 None,
@@ -1419,14 +1449,21 @@ def run_download_tests(
             metric = futures[future]
 
             try:
-                speed, downloaded, elapsed, error = future.result()
+                speed, downloaded, elapsed, error, status = future.result()
             except Exception as exc:
-                speed, downloaded, elapsed, error = None, 0, None, str(exc)
+                speed, downloaded, elapsed, error, status = (
+                    None,
+                    0,
+                    None,
+                    str(exc),
+                    "download_failed",
+                )
 
             metric.download_speed_mbps = speed
             metric.download_bytes = downloaded
             metric.download_seconds = elapsed
             metric.download_error = error
+            metric.download_status = status
 
             if speed is not None:
                 print(
@@ -1809,6 +1846,7 @@ def save_state(metrics: list[ProxyMetric]) -> None:
                 "download_bytes": metric.download_bytes,
                 "download_seconds": metric.download_seconds,
                 "download_error": metric.download_error,
+                "download_status": metric.download_status,
                 "region": metric.region,
                 "health_score": metric.health_score,
                 "test_stage": metric.test_stage,
@@ -1879,6 +1917,10 @@ def load_existing_metrics() -> list[ProxyMetric]:
                 download_bytes=int(proxy.get("download_bytes", 0) or 0),
                 download_seconds=proxy.get("download_seconds"),
                 download_error=str(proxy.get("download_error", "") or ""),
+                download_status=str(
+                    proxy.get("download_status")
+                    or ("download_ok" if speed is not None else "download_failed")
+                ),
                 display_name=display_name,
             )
         )
