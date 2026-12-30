@@ -1,0 +1,606 @@
+{
+  "updated_at": "2026-12-30 06:41:04",
+  "count": 60,
+  "proxies": [
+    {
+      "name": "A｜🇸🇬 新加坡2_2",
+      "type": "ss",
+      "server": "91.124.168.9",
+      "port": 19999,
+      "latency": 326,
+      "region": "新加坡",
+      "health_score": 759.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡2",
+      "type": "ss",
+      "server": "91.124.168.9",
+      "port": 19999,
+      "latency": 328,
+      "region": "新加坡",
+      "health_score": 757.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇹🇼 台湾1_2",
+      "type": "trojan",
+      "server": "zhilegelian444.bpca2026.top",
+      "port": 443,
+      "latency": 400,
+      "region": "台湾",
+      "health_score": 700.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 4",
+      "type": "hysteria",
+      "server": "137.175.82.41",
+      "port": 25674,
+      "latency": 366,
+      "region": "美国",
+      "health_score": 694.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 5",
+      "type": "hysteria",
+      "server": "38.174.184.195",
+      "port": 25674,
+      "latency": 366,
+      "region": "美国",
+      "health_score": 694.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 17",
+      "type": "hysteria",
+      "server": "137.175.82.43",
+      "port": 25672,
+      "latency": 398,
+      "region": "美国",
+      "health_score": 662.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇹🇼 台湾1",
+      "type": "trojan",
+      "server": "zhilegelian444.bpca2026.top",
+      "port": 443,
+      "latency": 487,
+      "region": "台湾",
+      "health_score": 613.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡 2_2",
+      "type": "vmess",
+      "server": "91.124.168.6",
+      "port": 11371,
+      "latency": 488,
+      "region": "新加坡",
+      "health_score": 597.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡 2",
+      "type": "vmess",
+      "server": "91.124.168.6",
+      "port": 11371,
+      "latency": 491,
+      "region": "新加坡",
+      "health_score": 594.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡3",
+      "type": "vless",
+      "server": "91.124.168.7",
+      "port": 52014,
+      "latency": 491,
+      "region": "新加坡",
+      "health_score": 594.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡3_2",
+      "type": "vless",
+      "server": "91.124.168.7",
+      "port": 52014,
+      "latency": 493,
+      "region": "新加坡",
+      "health_score": 592.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇸🇬 新加坡3_3",
+      "type": "vless",
+      "server": "129.150.32.12",
+      "port": 20499,
+      "latency": 509,
+      "region": "新加坡",
+      "health_score": 576.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜JP - zhuhai.uk",
+      "type": "socks5",
+      "server": "103.248.150.66",
+      "port": 42000,
+      "latency": 578,
+      "region": "日本",
+      "health_score": 512.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 18",
+      "type": "hysteria",
+      "server": "137.175.82.44",
+      "port": 20022,
+      "latency": 577,
+      "region": "美国",
+      "health_score": 483.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 16",
+      "type": "hysteria",
+      "server": "137.175.82.41",
+      "port": 25673,
+      "latency": 579,
+      "region": "美国",
+      "health_score": 481.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜HK - zhuhai.uk 02",
+      "type": "socks5",
+      "server": "8.217.208.190",
+      "port": 3060,
+      "latency": 696,
+      "region": "香港",
+      "health_score": 424.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜HK - zhuhai.uk",
+      "type": "socks5",
+      "server": "8.210.222.7",
+      "port": 6666,
+      "latency": 709,
+      "region": "香港",
+      "health_score": 411.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇰🇷 韩国 | KOR",
+      "type": "vless",
+      "server": "4dc0acg.de3.brisbyne.shop",
+      "port": 443,
+      "latency": 683,
+      "region": "韩国",
+      "health_score": 392.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 20",
+      "type": "hysteria",
+      "server": "204.202.24.21",
+      "port": 35678,
+      "latency": 758,
+      "region": "美国",
+      "health_score": 302.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 19",
+      "type": "hysteria",
+      "server": "204.202.24.20",
+      "port": 35678,
+      "latency": 759,
+      "region": "美国",
+      "health_score": 301.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜KR - zhuhai.uk",
+      "type": "socks5",
+      "server": "183.106.215.208",
+      "port": 1080,
+      "latency": 866,
+      "region": "韩国",
+      "health_score": 209.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜SG - zhuhai.uk 02",
+      "type": "http",
+      "server": "154.26.138.236",
+      "port": 443,
+      "latency": 928,
+      "region": "新加坡",
+      "health_score": 157.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜SG - zhuhai.uk",
+      "type": "http",
+      "server": "213.35.107.110",
+      "port": 443,
+      "latency": 963,
+      "region": "新加坡",
+      "health_score": 122.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "B503｜🇭🇰HK_2|4.4MB/s",
+      "type": "vmess",
+      "server": "u11ou.xiaoyan.io",
+      "port": 16622,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇭🇰HK_1|4.5MB/s",
+      "type": "vmess",
+      "server": "u11ou.xiaoyan.io",
+      "port": 16632,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇭🇰 香港2|@ripaojiedian",
+      "type": "vless",
+      "server": "191.223.39.187",
+      "port": 443,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇭🇰 香港2_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇭🇰 香港_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇭🇰 香港3_3",
+      "type": "vless",
+      "server": "191.223.39.187",
+      "port": 443,
+      "latency": 10000,
+      "region": "香港",
+      "health_score": 120.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "A｜🇹🇼 台湾|@ripaojiedian",
+      "type": "vless",
+      "server": "104.192.82.52",
+      "port": 443,
+      "latency": 1176,
+      "region": "台湾",
+      "health_score": 100.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "B503｜🇹🇼 台湾_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "台湾",
+      "health_score": 100.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇹🇼 台湾2_3",
+      "type": "trojan",
+      "server": "zhilegelian444.bpca2026.top",
+      "port": 443,
+      "latency": 10000,
+      "region": "台湾",
+      "health_score": 100.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本5",
+      "type": "vless",
+      "server": "139.162.91.209",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本4|@ripaojiedian",
+      "type": "vless",
+      "server": "139.162.91.247",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本3|@ripaojiedian",
+      "type": "vless",
+      "server": "139.162.90.40",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本5|@ripaojiedian",
+      "type": "vless",
+      "server": "139.162.116.131",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本3",
+      "type": "vless",
+      "server": "139.162.91.182",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本2|@ripaojiedian",
+      "type": "vless",
+      "server": "139.162.91.182",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本1|@ripaojiedian",
+      "type": "vless",
+      "server": "45.76.100.165",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本1",
+      "type": "vless",
+      "server": "45.76.100.165",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本5_2",
+      "type": "vless",
+      "server": "139.162.91.209",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本|@ripaojiedian",
+      "type": "vless",
+      "server": "45.76.207.73",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本3_2",
+      "type": "vless",
+      "server": "139.162.91.182",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本1_2",
+      "type": "vless",
+      "server": "45.76.100.165",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本3_3",
+      "type": "vless",
+      "server": "139.162.91.182",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵JP_1|4.7MB/s",
+      "type": "vmess",
+      "server": "u11ou.xiaoyan.io",
+      "port": 16617,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本2_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本1_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本4_3",
+      "type": "vless",
+      "server": "139.162.91.247",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇯🇵 日本_3",
+      "type": "vless",
+      "server": "45.63.127.213",
+      "port": 443,
+      "latency": 10000,
+      "region": "日本",
+      "health_score": 90.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇸🇬 新加坡2|@ripaojiedian",
+      "type": "vless",
+      "server": "107.149.188.208",
+      "port": 443,
+      "latency": 10000,
+      "region": "新加坡",
+      "health_score": 85.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇸🇬 新加坡_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "新加坡",
+      "health_score": 85.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇸🇬 新加坡 | SGP 3",
+      "type": "vless",
+      "server": "cf.090227.xyz",
+      "port": 8443,
+      "latency": 10000,
+      "region": "新加坡",
+      "health_score": 85.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇸🇬 新加坡2_3",
+      "type": "vless",
+      "server": "107.149.188.208",
+      "port": 443,
+      "latency": 10000,
+      "region": "新加坡",
+      "health_score": 85.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇸🇬 新加坡 | SGP 2",
+      "type": "hysteria2",
+      "server": "54.169.212.114",
+      "port": 443,
+      "latency": 10000,
+      "region": "新加坡",
+      "health_score": 85.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇰🇷 韩国|@ripaojiedian",
+      "type": "vless",
+      "server": "107.149.126.51",
+      "port": 443,
+      "latency": 10000,
+      "region": "韩国",
+      "health_score": 75.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇰🇷 韩国_3",
+      "type": "vless",
+      "server": "prem-n1.go-cdn.dev",
+      "port": 34038,
+      "latency": 10000,
+      "region": "韩国",
+      "health_score": 75.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "B503｜🇰🇷 韩国2",
+      "type": "vless",
+      "server": "107.149.126.51",
+      "port": 443,
+      "latency": 10000,
+      "region": "韩国",
+      "health_score": 75.0,
+      "test_stage": "B"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 12",
+      "type": "hysteria",
+      "server": "137.175.82.42",
+      "port": 20022,
+      "latency": 1140,
+      "region": "美国",
+      "health_score": 60.0,
+      "test_stage": "A"
+    },
+    {
+      "name": "A｜🇺🇸 美国 | USA 13",
+      "type": "hysteria",
+      "server": "38.6.222.131",
+      "port": 11008,
+      "latency": 1175,
+      "region": "美国",
+      "health_score": 60.0,
+      "test_stage": "A"
+    }
+  ]
+}
