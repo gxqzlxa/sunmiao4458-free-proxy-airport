@@ -78,7 +78,7 @@ SOURCE_GROUPS = [
     {
         "name": "shaoyouvip free",
         "enabled": True,
-        "primary": "https://cdn.jsdelivr.net/gh/shaoyouvip/free@main/base64.txt",
+        "primary": "https://d.zrfme.com/vless-base64",
         "fallbacks": [
             "https://d.zrfme.com/vless-all",
         ],
@@ -105,6 +105,14 @@ SOURCE_GROUPS = [
         "primary": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
         "fallbacks": [
             "https://raw.githubusercontent.com/snakem982/proxypool/main/source/sing-box-2.json",
+        ],
+    },
+        {
+        "name": "Au1rxx / free-vpn-subscriptions",
+        "enabled": True,
+        "primary": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/clash.yaml",
+        "fallbacks": [
+            "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt",
         ],
     },
 ]
