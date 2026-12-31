@@ -139,9 +139,8 @@ A_TEST_URLS = [
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
-    "http://edge-http.microsoft.com/captiveportal/generate_204",
-     "https://www.gstatic.com/generate_204", 
-     "http://connectivity-check.ubuntu.com",
+    "http://cp.cloudflare.com",
+     "https://www.gstatic.com/generate_204",
 ]
 
 LATENCY_TIMEOUT_MS = 8000
@@ -151,7 +150,7 @@ MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
 B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "3"))
 
 A_URL_ATTEMPTS = 2
-B_URL_ATTEMPTS = 3
+B_URL_ATTEMPTS = 2
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
