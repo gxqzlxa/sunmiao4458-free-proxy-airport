@@ -139,23 +139,21 @@ A_TEST_URLS = [
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
-    "http://edge-http.microsoft.com/captiveportal/generate_204",
-     "https://www.gstatic.com/generate_204", 
-     "http://connectivity-check.ubuntu.com",
+    "http://cp.cloudflare.com/generate_204",
 ]
 
-LATENCY_TIMEOUT_MS = 8000
-B_LATENCY_TIMEOUT_MS = 10000
+LATENCY_TIMEOUT_MS = 5000
+B_LATENCY_TIMEOUT_MS = 8000
 
-MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
-B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "3"))
+MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "24"))
+B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "6"))
 
 A_URL_ATTEMPTS = 2
-B_URL_ATTEMPTS = 3
+B_URL_ATTEMPTS = 1
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
-    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "10")
+    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "24")
 )
 
 # 下载测速默认开启；设置为 0/false/no/off 可关闭。
@@ -185,6 +183,12 @@ DOWNLOAD_URL_ATTEMPTS = int(
 DOWNLOAD_RETRY_DELAY = float(
     os.getenv("FREE_PROXY_AIRPORT_DOWNLOAD_RETRY_DELAY", "0.5")
 )
+
+# C 阶段：仅对 B 阶段因 HTTP 503 暂存的节点做真实下载验证。
+C_VERIFY_BYTES = int(os.getenv("FREE_PROXY_AIRPORT_C_VERIFY_BYTES", str(256 * 1024)))
+C_VERIFY_TIMEOUT = float(os.getenv("FREE_PROXY_AIRPORT_C_VERIFY_TIMEOUT", "15"))
+C_VERIFY_ATTEMPTS = max(1, int(os.getenv("FREE_PROXY_AIRPORT_C_VERIFY_ATTEMPTS", "2")))
+C_VERIFY_WORKERS = max(1, int(os.getenv("FREE_PROXY_AIRPORT_C_VERIFY_WORKERS", "4")))
 
 # 美国节点只允许 Hysteria / Hysteria2。
 US_ALLOWED_TYPES = {"hysteria", "hysteria2"}
@@ -1277,6 +1281,9 @@ def measure_download_speed(
     proxy: dict[str, Any],
     mixed_port: int,
     select_lock: threading.Lock,
+    test_bytes: int | None = None,
+    attempts: int | None = None,
+    timeout: float | None = None,
 ) -> tuple[float | None, int, float | None, str, str]:
     """通过 Mihomo 本地混合端口下载指定字节数。
 
@@ -1285,6 +1292,9 @@ def measure_download_speed(
     也不删除节点。
     """
     name = str(proxy.get("name", ""))
+    target_bytes = max(1, int(test_bytes if test_bytes is not None else DOWNLOAD_TEST_BYTES))
+    retry_count = max(1, int(attempts if attempts is not None else DOWNLOAD_URL_ATTEMPTS))
+    request_timeout = float(timeout if timeout is not None else DOWNLOAD_TEST_TIMEOUT)
     if not name:
         return None, 0, None, "missing proxy name", "download_failed"
 
@@ -1365,16 +1375,16 @@ def measure_download_speed(
         url_errors: list[str] = []
 
         for url_index, url_template in enumerate(DOWNLOAD_TEST_URLS):
-            url = url_template.format(bytes=DOWNLOAD_TEST_BYTES)
+            url = url_template.format(bytes=target_bytes)
             url_label = download_url_label(url)
             url_error = ""
 
-            for attempt in range(max(1, DOWNLOAD_URL_ATTEMPTS)):
+            for attempt in range(retry_count):
                 try:
                     started = time.monotonic()
                     with requests.get(
                         url,
-                        timeout=(5, DOWNLOAD_TEST_TIMEOUT),
+                        timeout=(5, request_timeout),
                         stream=True,
                         proxies={"http": proxy_url, "https": proxy_url},
                         headers={
@@ -1391,7 +1401,7 @@ def measure_download_speed(
                             if not chunk:
                                 continue
                             downloaded += len(chunk)
-                            if downloaded >= DOWNLOAD_TEST_BYTES:
+                            if downloaded >= target_bytes:
                                 break
 
                     elapsed = time.monotonic() - started
@@ -1399,14 +1409,14 @@ def measure_download_speed(
                         url_error = "downloaded 0 bytes"
                         continue
 
-                    measured_bytes = min(downloaded, DOWNLOAD_TEST_BYTES)
+                    measured_bytes = min(downloaded, target_bytes)
                     speed_mbps = (measured_bytes * 8 / 1_000_000) / elapsed
                     return speed_mbps, measured_bytes, elapsed, "", "download_ok"
 
                 except Exception as exc:
                     url_error = str(exc)
 
-                if attempt + 1 < max(1, DOWNLOAD_URL_ATTEMPTS):
+                if attempt + 1 < retry_count:
                     time.sleep(DOWNLOAD_RETRY_DELAY)
 
             url_errors.append(
@@ -1534,6 +1544,83 @@ def run_download_tests(
     apply_display_names(metrics)
 
 
+def run_c_503_download_verification(
+    controller_url: str,
+    metrics: list[ProxyMetric],
+    mixed_port: int,
+) -> list[ProxyMetric]:
+    """只对 B503 节点做小文件真实下载验证；下载失败则淘汰。"""
+    candidates = [
+        item for item in metrics
+        if str(item.proxy.get("_test_tag", "")).strip() == TAG_LABELS["B503"]
+    ]
+    if not candidates:
+        print("[STAGE-C] skipped: no B503 nodes")
+        return metrics
+
+    print(
+        f"[STAGE-C] real-download verify B503 nodes={len(candidates)} "
+        f"bytes={C_VERIFY_BYTES} attempts={C_VERIFY_ATTEMPTS}"
+    )
+    select_lock = threading.Lock()
+    passed_ids: set[int] = set()
+
+    def verify(metric: ProxyMetric):
+        name = str(metric.proxy.get("original_name", "")).strip()
+        return measure_download_speed(
+            controller_url,
+            {"name": name},
+            mixed_port,
+            select_lock,
+            test_bytes=C_VERIFY_BYTES,
+            attempts=C_VERIFY_ATTEMPTS,
+            timeout=C_VERIFY_TIMEOUT,
+        )
+
+    workers = max(1, min(C_VERIFY_WORKERS, len(candidates)))
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(verify, metric): metric for metric in candidates}
+        for future in as_completed(futures):
+            metric = futures[future]
+            try:
+                speed, downloaded, elapsed, error, status = future.result()
+            except Exception as exc:
+                speed, downloaded, elapsed, error, status = (None, 0, None, str(exc), "download_failed")
+
+            if speed is not None and downloaded >= C_VERIFY_BYTES:
+                passed_ids.add(id(metric))
+                metric.test_stage = "C-VERIFIED"
+                metric.download_speed_mbps = speed
+                metric.download_bytes = downloaded
+                metric.download_seconds = elapsed
+                metric.download_error = ""
+                metric.download_status = "c_verified"
+                print(
+                    f"[STAGE-C-PASS] {metric.proxy.get('name')} "
+                    f"bytes={downloaded} speed={format_download_speed(speed)}MB/s "
+                    f"time={elapsed:.2f}s"
+                )
+            else:
+                metric.download_speed_mbps = None
+                metric.download_bytes = downloaded
+                metric.download_seconds = elapsed
+                metric.download_error = error or "download incomplete"
+                metric.download_status = "c_rejected"
+                print(f"[STAGE-C-FAIL] {metric.proxy.get('name')}: {metric.download_error}")
+
+    kept = [
+        item for item in metrics
+        if str(item.proxy.get("_test_tag", "")).strip() != TAG_LABELS["B503"]
+        or id(item) in passed_ids
+    ]
+    print(
+        f"[STAGE-C-RESULT] B503={len(candidates)} "
+        f"verified={len(passed_ids)} rejected={len(candidates)-len(passed_ids)} "
+        f"final={len(kept)}"
+    )
+    return kept
+
+
 def run_two_stage_tests(
     controller_url: str,
     proxies: list[dict[str, Any]],
@@ -1591,8 +1678,13 @@ def run_two_stage_tests(
         f"A={len(a_metrics)} B={len(b_metrics)}"
     )
 
-    # 只对通过 A/B 延迟测试的节点执行 1MB 下载测速。
+    # 原有常规 1MB 下载测速逻辑保持不变（由 DOWNLOAD_TEST_ENABLED 控制）。
     run_download_tests(controller_url, metrics, mixed_port)
+
+    # C 阶段放在常规测速之后，避免常规测速关闭时清空 C 的验证记录。
+    # C 只验证 B503；成功者保留，失败者从最终候选中剔除。
+    metrics = run_c_503_download_verification(controller_url, metrics, mixed_port)
+    apply_display_names(metrics)
 
     return metrics
 
@@ -1877,6 +1969,9 @@ def save_state(metrics: list[ProxyMetric]) -> None:
         "count": len(metrics),
         "download_test_enabled": DOWNLOAD_TEST_ENABLED,
         "download_test_bytes": DOWNLOAD_TEST_BYTES,
+        "c_verify_bytes": C_VERIFY_BYTES,
+        "c_verify_timeout": C_VERIFY_TIMEOUT,
+        "c_verify_attempts": C_VERIFY_ATTEMPTS,
         "proxies": [
             {
                 "name": metric.proxy.get("name"),
