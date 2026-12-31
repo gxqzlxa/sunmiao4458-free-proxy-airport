@@ -139,21 +139,23 @@ A_TEST_URLS = [
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
-    "http://cp.cloudflare.com/generate_204",
+    "http://edge-http.microsoft.com/captiveportal/generate_204",
+     "https://www.gstatic.com/generate_204", 
+     "http://connectivity-check.ubuntu.com",
 ]
 
-LATENCY_TIMEOUT_MS = 5000
-B_LATENCY_TIMEOUT_MS = 8000
+LATENCY_TIMEOUT_MS = 8000
+B_LATENCY_TIMEOUT_MS = 10000
 
-MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "24"))
-B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "6"))
+MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_MAX_WORKERS", "10"))
+B_MAX_WORKERS = int(os.getenv("FREE_PROXY_AIRPORT_B_MAX_WORKERS", "3"))
 
 A_URL_ATTEMPTS = 2
-B_URL_ATTEMPTS = 1
+B_URL_ATTEMPTS = 3
 
 MAX_CANDIDATES = int(os.getenv("FREE_PROXY_AIRPORT_MAX_CANDIDATES", "0"))
 MAX_US_OUTPUT_NODES = int(
-    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "24")
+    os.getenv("FREE_PROXY_AIRPORT_MAX_US_OUTPUT_NODES", "10")
 )
 
 # 下载测速默认开启；设置为 0/false/no/off 可关闭。
