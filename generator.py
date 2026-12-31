@@ -139,8 +139,7 @@ A_TEST_URLS = [
 
 # B 方案：A 失败后换目标复测。
 B_TEST_URLS = [
-    "http://cp.cloudflare.com",
-     "https://www.gstatic.com/generate_204",
+    "https://www.gstatic.com/generate_204",
 ]
 
 LATENCY_TIMEOUT_MS = 8000
