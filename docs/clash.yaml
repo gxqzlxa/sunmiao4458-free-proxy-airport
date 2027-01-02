@@ -6,7 +6,240 @@ log-level: info
 ipv6: false
 external-controller: 0.0.0.0:9090
 proxies:
-- name: '[Barabama-datiya] B#🇭🇰 香港2_2'
+- name: '[snakem982] A#🇺🇸 美国 | USA 7'
+  server: 38.174.184.195
+  port: 25674
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 7
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇯🇵 日本 | JPN 3'
+  server: 45.76.215.199
+  port: 443
+  type: hysteria2
+  password: 49bfcb82f547496715602ed1afb4c519
+  auth: 49bfcb82f547496715602ed1afb4c519
+  fingerprint: d4318b9fc834393f24f26de30f66b024c1a70267586a53d85685670b094eef6f
+  sni: www.bing.com
+  skip-cert-verify: true
+  original_name: 🇯🇵 日本 | JPN 3
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[zhuhaiuk] A#KR - zhuhai.uk'
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_30a65a8b-zone-isp_proxy1-ip-103.198.254.169
+  password: 2qn1qpft42k8
+  tls: true
+  original_name: KR - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[snakem982] A#🇭🇰 香港 | HKG 3'
+  server: 8.217.1.203
+  port: 8443
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇭🇰 香港 | HKG 3
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇯🇵 日本 | JPN'
+  server: 80.47.64.50
+  port: 38443
+  type: vless
+  uuid: 6b23e9fb-b3b9-4023-9f2e-6dd8ea6c6bec
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: kuc565LDBQZnbxfNh_2jewhTao4svxyT3IiiFSfc5z0
+    short-id: ca1537eb7fc8da65
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇯🇵 日本 | JPN
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇯🇵 日本 | JPN 2'
+  server: 172.81.96.24
+  port: 443
+  type: vless
+  uuid: d43cb5bc-a77d-4f4d-836c-debc0389832e
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
+    short-id: 6fe1b8edbe2e29e7
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇯🇵 日本 | JPN 2
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 21'
+  server: 137.175.82.43
+  port: 25672
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 21
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 19'
+  server: 137.175.82.41
+  port: 25671
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 19
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[zhuhaiuk] A#SG - zhuhai.uk 02'
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_e2925ee9-zone-isp_proxy1-ip-96.126.154.158
+  password: 0wej8982xiek
+  tls: true
+  original_name: SG - zhuhai.uk 02
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[snakem982] A#🇸🇬 新加坡 | SGP 2'
+  server: 178.83.114.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
+  original_name: 🇸🇬 新加坡 | SGP 2
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇭🇰 香港 | HKG'
+  server: 47.242.90.33
+  port: 8566
+  type: vmess
+  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
+  alterId: 0
+  cipher: auto
+  tls: true
+  alpn:
+  - ''
+  skip-cert-verify: true
+  servername: ven.spread-dev.com
+  network: ws
+  ws-opts:
+    path: /b27d73a/
+    headers:
+      Host: ven.spread-dev.com
+  udp: true
+  original_name: 🇭🇰 香港 | HKG
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[zhuhaiuk] A#JP - zhuhai.uk'
+  type: hysteria2
+  server: 38.47.105.5
+  port: 8443
+  password: vps_hy2_password_2026
+  sni: bing.com
+  skip-cert-verify: true
+  original_name: JP - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[snakem982] A#🇯🇵 日本 | JPN 4'
+  server: 104.198.123.154
+  port: 443
+  type: vless
+  uuid: ec292217-ec7b-48e8-8190-6f42941f7cf0
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: T2t97PRz28noZ1QYDNl5j2E4ewH_s-qO1y_LElHicmA
+    short-id: e3e0ac18ef9ace12
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  original_name: 🇯🇵 日本 | JPN 4
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇭🇰 香港 | HKG 2'
+  server: ven.spread-dev.com
+  port: 8566
+  type: vmess
+  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: ven.spread-dev.com
+  network: ws
+  ws-opts:
+    path: /b27d73a/
+    headers:
+      Host: ven.spread-dev.com
+  udp: true
+  original_name: 🇭🇰 香港 | HKG 2
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[zhuhaiuk] A#HK - zhuhai.uk 02'
+  type: socks5
+  server: 47.239.71.70
+  port: 11601
+  username: '123'
+  password: '123'
+  original_name: HK - zhuhai.uk 02
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[zhuhaiuk] A#HK - zhuhai.uk'
+  type: socks5
+  server: 47.243.225.10
+  port: 8888
+  username: '123'
+  password: '123'
+  original_name: HK - zhuhai.uk
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[Barabama-datiya] B503#🇭🇰 香港2'
   server: 104.17.182.135
   port: 443
   type: vless
@@ -23,207 +256,26 @@ proxies:
       Host: firefly04.pages.dev
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇭🇰 香港2_2
-  _source_name: Barabama-datiya
-  _test_tag: B#
-- name: '[snakem982] A#🇺🇸 美国 | USA 17'
-  server: 198.44.19.125
-  port: 8444
-  type: hysteria2
-  password: 9180a5d0c6d210deafd3
-  auth: 9180a5d0c6d210deafd3
-  sni: 198-44-19-125.sslip.io
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f8ceea3b22c936043d4e
-  original_name: 🇺🇸 美国 | USA 17
-  _source_name: snakem982
-  _test_tag: A#
-- name: '[zhuhaiuk] A#US - zhuhai.uk 11'
-  type: hysteria2
-  server: hy2.266074.xyz
-  port: 443
-  password: d236e960c88dc9305151f2a76bea9820
-  sni: hy2.266074.xyz
-  skip-cert-verify: true
-  original_name: US - zhuhai.uk 11
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[zhuhaiuk] A#JP - zhuhai.uk 02'
-  type: http
-  server: fan.571589.xyz
-  port: 443
-  tls: true
-  sni: fan.571589.xyz
-  skip-cert-verify: true
-  original_name: JP - zhuhai.uk 02
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[snakem982] A#🇭🇰 香港 | HKG'
-  server: 39.109.101.59
-  port: 8443
-  type: vless
-  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
-    short-id: b23efa60
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇭🇰 香港 | HKG
-  _source_name: snakem982
-  _test_tag: A#
-- name: '[snakem982] B#🇯🇵 日本 | JPN'
-  server: 35.78.169.69
-  port: 443
-  type: vless
-  uuid: 0e32ff3b-6d67-45da-8846-2331f05b2bb8
-  tls: true
-  alpn:
-  - http/1.1
-  servername: magic-c1j.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: magic-c1j.pages.dev
-  udp: true
-  original_name: 🇯🇵 日本 | JPN
-  _source_name: snakem982
-  _test_tag: B#
-- alpn:
-  - h3
-  auth_str: dongtaiwang.com
-  down: '55'
-  name: '[shaoyouvip] A#🇺🇸US_24'
-  obfs: ''
-  port: 45678
-  protocol: ''
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: '11'
-  original_name: 🇺🇸US_24
-  _source_name: shaoyouvip
-  _test_tag: A#
-- name: '[zhuhaiuk] A#HK - zhuhai.uk 02'
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
-  original_name: HK - zhuhai.uk 02
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[zhuhaiuk] A#HK - zhuhai.uk'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
-  original_name: HK - zhuhai.uk
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[Barabama-datiya] B503#🇭🇰 香港2'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0495
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
   original_name: 🇭🇰 香港2
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇭🇰 香港'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0282
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇭🇰 香港
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[zhuhaiuk] A#KR - zhuhai.uk'
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-  original_name: KR - zhuhai.uk
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[shaoyouvip] B503#🇹🇼TW_1'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: false
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  original_name: 🇹🇼TW_1
-  _source_name: shaoyouvip
-  _test_tag: B503#
-- name: '[shaoyouvip] B503#🇹🇼TW_2'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  original_name: 🇹🇼TW_2
-  _source_name: shaoyouvip
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇹🇼 台湾'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇹🇼 台湾
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇹🇼 台湾2'
-  server: zhilegelian444.bpca2026.top
+- name: '[snakem982] A#🇹🇼 🇨🇳 台湾 | TWN'
+  server: cf.syjc.xyz
   port: 443
   type: trojan
-  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
-  sni: zhilegelian444.bpca2026.top
+  password: 3894ad18-8878-455b-87db-40118bd3fff7
+  sni: relax-stationery-computer-craig.trycloudflare.com
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /images
+    path: /?ed=2048
     headers:
-      Host: zhilegelian444.bpca2026.top
+      Host: relax-stationery-computer-craig.trycloudflare.com
   udp: true
-  original_name: 🇹🇼 台湾2
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇹🇼 台湾2_2'
+  original_name: 🇹🇼 🇨🇳 台湾 | TWN
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[Barabama-datiya] B503#🇹🇼 台湾2'
   server: zephyr-tw1.bpca2026.top
   port: 443
   type: trojan
@@ -236,32 +288,26 @@ proxies:
     headers:
       Host: zephyr-tw1.bpca2026.top
   udp: true
-  original_name: 🇹🇼 台湾2_2
+  original_name: 🇹🇼 台湾2
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[snakem982] A#🇺🇸 美国 | USA 12'
-  server: 38.174.184.195
-  port: 25674
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-  original_name: 🇺🇸 美国 | USA 12
-  _source_name: snakem982
-  _test_tag: A#
-- name: '[zhuhaiuk] A#JP - zhuhai.uk'
+- name: '[zhuhaiuk] A#JP - zhuhai.uk 02'
   type: socks5
   server: 103.248.150.238
   port: 42000
   username: tB4vN7qP
   password: J5rM2xL9
-  original_name: JP - zhuhai.uk
+  original_name: JP - zhuhai.uk 02
+  _source_name: zhuhaiuk
+  _test_tag: A#
+- name: '[zhuhaiuk] A#JP - zhuhai.uk 03'
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_5922b011-zone-isp_proxy1-ip-51.241.112.99
+  password: ej99iry3hdgo
+  tls: true
+  original_name: JP - zhuhai.uk 03
   _source_name: zhuhaiuk
   _test_tag: A#
 - name: '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
@@ -286,6 +332,52 @@ proxies:
   udp: true
   original_name: 🇯🇵 日本2|@ripaojiedian
   _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
+  server: 139.162.91.247
+  port: 443
+  type: vless
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本4|@ripaojiedian
+  _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本4'
+  server: 139.162.91.247
+  port: 443
+  type: vless
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本4
+  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   server: 139.162.116.131
@@ -333,17 +425,17 @@ proxies:
   original_name: 🇯🇵 日本3|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  server: 139.162.91.247
+- name: '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
+  server: 45.76.207.73
   port: 443
   type: vless
-  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
+  uuid: 3783733f-8317-4d34-bee1-c600ce1033e5
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
-    short-id: 3237556a
+    public-key: T2AKMLLTuRYbJaUIpWOY3DXxUAZlHFttUtmtce_jdz4
+    short-id: debe61d6
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -353,8 +445,100 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本4|@ripaojiedian
+  original_name: 🇯🇵 日本|@ripaojiedian
   _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本'
+  server: 45.76.207.73
+  port: 443
+  type: vless
+  uuid: 3783733f-8317-4d34-bee1-c600ce1033e5
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: T2AKMLLTuRYbJaUIpWOY3DXxUAZlHFttUtmtce_jdz4
+    short-id: debe61d6
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本2'
+  server: 139.162.91.182
+  port: 443
+  type: vless
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本5'
+  server: 139.162.116.131
+  port: 443
+  type: vless
+  uuid: 97fd035c-1158-47f4-bc36-3f90f4e907fd
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: ywZYALW85Ptx3MYoTUlwzJgClBnr4T-HyQfFpO-qmHU
+    short-id: 02c57647
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本5
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本3'
+  server: 139.162.90.40
+  port: 443
+  type: vless
+  uuid: 11e7d5a9-f018-45e7-8596-40310de58605
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: n9FxdAN2dj1T8ClBd79XEraxi_i9_KJuP-c89IAfujY
+    short-id: d41fc650
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本3
+  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
   server: 45.76.100.165
@@ -379,151 +563,27 @@ proxies:
   original_name: 🇯🇵 日本1|@ripaojiedian
   _source_name: ripaojiedian
   _test_tag: B503#
-- name: '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
-  server: 45.76.207.73
-  port: 443
-  type: vless
-  uuid: 3783733f-8317-4d34-bee1-c600ce1033e5
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: T2AKMLLTuRYbJaUIpWOY3DXxUAZlHFttUtmtce_jdz4
-    short-id: debe61d6
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本|@ripaojiedian
-  _source_name: ripaojiedian
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本3'
-  server: 139.162.91.182
-  port: 443
-  type: vless
-  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
-    short-id: db1a5f5e
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本3
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本2'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0491
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇯🇵 日本2
-  _source_name: Barabama-datiya
-  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本1'
-  server: prem-n1.go-cdn.dev
-  port: 34038
+  server: 45.76.100.165
+  port: 443
   type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0586
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
   tls: true
   tfo: false
-  flow: xtls-rprx-vision
   skip-cert-verify: true
-  servername: prem.pythoncdn.com
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
   client-fingerprint: chrome
-  network: tcp
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
   udp: true
   original_name: 🇯🇵 日本1
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本4'
-  server: 139.162.91.247
-  port: 443
-  type: vless
-  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
-    short-id: 3237556a
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本4
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本4_2'
-  server: 139.162.91.247
-  port: 443
-  type: vless
-  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
-    short-id: 3237556a
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本4_2
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本_2'
-  server: 45.76.207.73
-  port: 443
-  type: vless
-  uuid: 3783733f-8317-4d34-bee1-c600ce1033e5
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: T2AKMLLTuRYbJaUIpWOY3DXxUAZlHFttUtmtce_jdz4
-    short-id: debe61d6
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本_2
   _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本2_2'
@@ -549,17 +609,17 @@ proxies:
   original_name: 🇯🇵 日本2_2
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本1_2'
-  server: 45.76.100.165
+- name: '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  server: 139.162.91.247
   port: 443
   type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  uuid: e7fed8d9-9f77-4057-a37c-c4e3c13f4d00
   tls: true
   tfo: false
   skip-cert-verify: true
   reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
+    public-key: NmwbzVsKmWKf35Zdq82hIVfyvVgb10m9SpsELZm7v1Y
+    short-id: 3237556a
   servername: itunes.apple.com
   client-fingerprint: chrome
   network: ws
@@ -569,7 +629,50 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本1_2
+  original_name: 🇯🇵 日本4_2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本6'
+  server: 152.69.201.51
+  port: 15039
+  type: vless
+  uuid: d9863405-25e6-4359-8fe4-2d7856c3fb1c
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: firefly-free-nodes.pages.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: firefly-free-nodes.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本6
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本_2'
+  server: 45.76.207.73
+  port: 443
+  type: vless
+  uuid: 3783733f-8317-4d34-bee1-c600ce1033e5
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: T2AKMLLTuRYbJaUIpWOY3DXxUAZlHFttUtmtce_jdz4
+    short-id: debe61d6
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本_2
   _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本3_2'
@@ -618,24 +721,27 @@ proxies:
   original_name: 🇯🇵 日本5_2
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本6'
-  server: 152.69.201.51
-  port: 15039
+- name: '[Barabama-datiya] B503#🇯🇵 日本1_2'
+  server: 45.76.100.165
+  port: 443
   type: vless
-  uuid: d9863405-25e6-4359-8fe4-2d7856c3fb1c
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
   tls: true
   tfo: false
   skip-cert-verify: true
-  servername: firefly-free-nodes.pages.dev
-  client-fingerprint: firefox
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /
+    path: /ws
     headers:
-      Host: firefly-free-nodes.pages.dev
+      Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-  original_name: 🇯🇵 日本6
+  original_name: 🇯🇵 日本1_2
   _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本4_3'
@@ -684,6 +790,29 @@ proxies:
   original_name: 🇯🇵 日本_3
   _source_name: Barabama-datiya
   _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇯🇵 日本2_3'
+  server: 139.162.91.182
+  port: 443
+  type: vless
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇯🇵 日本2_3
+  _source_name: Barabama-datiya
+  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本1_3'
   server: 45.76.100.165
   port: 443
@@ -730,29 +859,6 @@ proxies:
   original_name: 🇯🇵 日本3_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇯🇵 日本2_3'
-  server: 139.162.91.182
-  port: 443
-  type: vless
-  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
-    short-id: db1a5f5e
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇯🇵 日本2_3
-  _source_name: Barabama-datiya
-  _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇯🇵 日本5_3'
   server: 139.162.116.131
   port: 443
@@ -776,138 +882,33 @@ proxies:
   original_name: 🇯🇵 日本5_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[snakem982] B503#🇯🇵 日本 | JPN 2'
-  server: 45.143.234.187
-  port: 443
-  type: vless
-  uuid: 17d0cecd-f88b-442f-a569-2be8ae2a3f0b
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6zbyAGTOEGPs8sbqJHrLXUuMzJDMfS6vtmyPbgBgITg
-    short-id: 6fe1843d7ae4a7ee
-  servername: www.apple.com
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  original_name: 🇯🇵 日本 | JPN 2
-  _source_name: snakem982
-  _test_tag: B503#
 - name: '[zhuhaiuk] A#SG - zhuhai.uk'
   type: http
-  server: 66.42.49.247
-  port: 8443
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_f2ed6aa9-zone-isp_proxy2-ip-178.171.101.129
+  password: ovt6igk8z39f
   tls: true
-  skip-cert-verify: true
   original_name: SG - zhuhai.uk
   _source_name: zhuhaiuk
   _test_tag: A#
-- name: '[zhuhaiuk] A#SG - zhuhai.uk 02'
-  type: http
-  server: 154.26.138.78
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  original_name: SG - zhuhai.uk 02
-  _source_name: zhuhaiuk
-  _test_tag: A#
-- name: '[zhuhaiuk] A#SG - zhuhai.uk 03'
-  type: http
-  server: 185.250.38.135
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  original_name: SG - zhuhai.uk 03
-  _source_name: zhuhaiuk
-  _test_tag: A#
 - name: '[snakem982] A#🇸🇬 新加坡 | SGP'
-  server: sg2.spread-dev.com
-  port: 8443
-  type: vmess
-  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
-  alterId: 0
-  cipher: auto
+  server: 107.149.188.43
+  port: 443
+  type: vless
+  uuid: d43cb5bc-a77d-4f4d-836c-debc0389832e
   tls: true
-  alpn:
-  - ''
-  skip-cert-verify: true
-  servername: sg2.spread-dev.com
-  network: ws
-  ws-opts:
-    path: /a596c1dbbd730/
-    headers:
-      Host: sg2.spread-dev.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
+    short-id: d775f62d2182fd20
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
   original_name: 🇸🇬 新加坡 | SGP
   _source_name: snakem982
   _test_tag: A#
-- name: '[Barabama-datiya] B503#🇸🇬 新加坡'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0082
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇸🇬 新加坡
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇸🇬 新加坡3'
-  server: 129.150.32.12
-  port: 20499
-  type: vless
-  uuid: 6e1af121-e1a6-4970-8c03-541c89b02d95
-  tls: false
-  tfo: false
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 129.150.32.12
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇸🇬 新加坡3
-  _source_name: Barabama-datiya
-  _test_tag: B503#
-- name: '[snakem982] B503#🇸🇬 新加坡 | SGP 2'
-  server: sg-sg-003.superfast-vpn.com
-  port: 443
-  type: vless
-  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
-    short-id: 2a51b55c
-  servername: www.googletagmanager.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇸🇬 新加坡 | SGP 2
-  _source_name: snakem982
-  _test_tag: B503#
-- name: '[Barabama-datiya] B503#🇰🇷 韩国'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0592
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇰🇷 韩国
-  _source_name: Barabama-datiya
-  _test_tag: B503#
 - name: '[ripaojiedian] B503#🇰🇷 韩国2|@ripaojiedian'
   server: 124.57.36.207
   port: 37020
@@ -927,6 +928,46 @@ proxies:
   udp: true
   original_name: 🇰🇷 韩国2|@ripaojiedian
   _source_name: ripaojiedian
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇰🇷 韩国2'
+  server: 124.57.36.207
+  port: 37020
+  type: vless
+  uuid: d9863405-25e6-4359-8fe4-2d7856c3fb1c
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: firefly-free-nodes.pages.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: firefly-free-nodes.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇰🇷 韩国2
+  _source_name: Barabama-datiya
+  _test_tag: B503#
+- name: '[Barabama-datiya] B503#🇰🇷 韩国'
+  server: 152.67.211.114
+  port: 58337
+  type: vless
+  uuid: 92ab1244-9730-48d4-a899-2eb0619bd04f
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: firefly-free-nodes-91k.pages.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: firefly-free-nodes-91k.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
+  original_name: 🇰🇷 韩国
+  _source_name: Barabama-datiya
   _test_tag: B503#
 - name: '[Barabama-datiya] B503#🇰🇷 韩国2_2'
   server: 124.57.36.207
@@ -968,153 +1009,69 @@ proxies:
   original_name: 🇰🇷 韩国2_3
   _source_name: Barabama-datiya
   _test_tag: B503#
-- name: '[Barabama-datiya] B#🇰🇷 韩国_2'
-  server: 152.67.211.114
-  port: 58337
-  type: vless
-  uuid: 92ab1244-9730-48d4-a899-2eb0619bd04f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: firefly-free-nodes-91k.pages.dev
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: firefly-free-nodes-91k.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
-  original_name: 🇰🇷 韩国_2
-  _source_name: Barabama-datiya
-  _test_tag: B#
-- name: '[snakem982] B503#🇰🇷 韩国 | KOR 2'
-  server: 8.220.219.254
-  port: 443
-  type: vless
-  uuid: dc764d09-375d-4697-99cf-ffe6b3b01f96
-  tls: false
-  network: ws
-  ws-opts:
-    path: /ws
-  udp: true
-  original_name: 🇰🇷 韩国 | KOR 2
-  _source_name: snakem982
-  _test_tag: B503#
-- name: '[snakem982] B503#🇰🇷 韩国 | KOR 3'
-  server: 43.202.192.75
-  port: 443
-  type: vless
-  uuid: 09c7dca9-db0c-47ab-b653-f7aae52ec890
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: DH0JIcyiDRUdWmVSNrfVPUJSdvXvi7vFWjDSW6SYSCQ
-    short-id: 5de9fa4747c27016
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  original_name: 🇰🇷 韩国 | KOR 3
-  _source_name: snakem982
-  _test_tag: B503#
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
+- name: '[snakem982] A#🇺🇸 美国 | USA 6'
+  server: 137.175.82.41
+  port: 25673
+  type: hysteria
   auth_str: dongtaiwang.com
-  down: 20
-  name: '[shaoyouvip] A#🇺🇸US_1'
+  auth-str: dongtaiwang.com
+  up: 10
+  down: 50
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 6
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 15'
+  server: 137.175.82.41
   port: 25674
-  protocol: udp
-  server: 38.174.184.195
-  skip-cert-verify: true
   type: hysteria
-  udp: true
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
   up: 20
-  original_name: 🇺🇸US_1
-  _source_name: shaoyouvip
-  _test_tag: A#
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 100
-  name: '[shaoyouvip] A#🇺🇸US_2'
-  port: 35678
+  down: 20
   protocol: udp
-  server: 204.202.24.20
   skip-cert-verify: true
-  type: hysteria
+  alpn:
+  - h3
   udp: true
-  up: 100
-  original_name: 🇺🇸US_2
-  _source_name: shaoyouvip
+  original_name: 🇺🇸 美国 | USA 15
+  _source_name: snakem982
   _test_tag: A#
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: '[shaoyouvip] A#🇺🇸US_5'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.20
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
+- name: '[snakem982] A#🇺🇸 美国 | USA 23'
+  server: 137.175.82.41
+  port: 45678
   type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-  original_name: 🇺🇸US_5
-  _source_name: shaoyouvip
-  _test_tag: A#
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  name: '[shaoyouvip] A#🇺🇸US_15'
-  port: 35678
-  server: 204.202.24.21
-  skip-cert-verify: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-  original_name: 🇺🇸US_15
-  _source_name: shaoyouvip
-  _test_tag: A#
-- alpn:
-  - h3
   auth_str: dongtaiwang.com
-  down: '20'
-  name: '[shaoyouvip] A#🇺🇸US_22'
-  obfs: ''
-  port: 35678
-  protocol: ''
-  server: 204.202.24.21
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  up: '20'
-  original_name: 🇺🇸US_22
-  _source_name: shaoyouvip
-  _test_tag: A#
-- alpn:
-  - h3
   auth-str: dongtaiwang.com
-  down: '20'
-  name: '[shaoyouvip] A#🇺🇸US_6'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.21
-  servername: www.bing.com
+  up: 11
+  down: 55
+  protocol: udp
   skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 23
+  _source_name: snakem982
+  _test_tag: A#
+- name: '[snakem982] A#🇺🇸 美国 | USA 18'
+  server: 204.202.24.20
+  port: 35678
   type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-  original_name: 🇺🇸US_6
-  _source_name: shaoyouvip
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 100
+  down: 100
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+  original_name: 🇺🇸 美国 | USA 18
+  _source_name: snakem982
   _test_tag: A#
 proxy-groups:
 - name: AUTO
@@ -1123,137 +1080,125 @@ proxy-groups:
   interval: 300
   tolerance: 100
   proxies:
-  - '[Barabama-datiya] B#🇭🇰 香港2_2'
-  - '[snakem982] A#🇺🇸 美国 | USA 17'
-  - '[zhuhaiuk] A#US - zhuhai.uk 11'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[snakem982] A#🇺🇸 美国 | USA 7'
+  - '[snakem982] A#🇯🇵 日本 | JPN 3'
+  - '[zhuhaiuk] A#KR - zhuhai.uk'
+  - '[snakem982] A#🇭🇰 香港 | HKG 3'
+  - '[snakem982] A#🇯🇵 日本 | JPN'
+  - '[snakem982] A#🇯🇵 日本 | JPN 2'
+  - '[snakem982] A#🇺🇸 美国 | USA 21'
+  - '[snakem982] A#🇺🇸 美国 | USA 19'
+  - '[zhuhaiuk] A#SG - zhuhai.uk 02'
+  - '[snakem982] A#🇸🇬 新加坡 | SGP 2'
   - '[snakem982] A#🇭🇰 香港 | HKG'
-  - '[snakem982] B#🇯🇵 日本 | JPN'
-  - '[shaoyouvip] A#🇺🇸US_24'
+  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[snakem982] A#🇯🇵 日本 | JPN 4'
+  - '[snakem982] A#🇭🇰 香港 | HKG 2'
   - '[zhuhaiuk] A#HK - zhuhai.uk 02'
   - '[zhuhaiuk] A#HK - zhuhai.uk'
   - '[Barabama-datiya] B503#🇭🇰 香港2'
-  - '[Barabama-datiya] B503#🇭🇰 香港'
-  - '[zhuhaiuk] A#KR - zhuhai.uk'
-  - '[shaoyouvip] B503#🇹🇼TW_1'
-  - '[shaoyouvip] B503#🇹🇼TW_2'
-  - '[Barabama-datiya] B503#🇹🇼 台湾'
+  - '[snakem982] A#🇹🇼 🇨🇳 台湾 | TWN'
   - '[Barabama-datiya] B503#🇹🇼 台湾2'
-  - '[Barabama-datiya] B503#🇹🇼 台湾2_2'
-  - '[snakem982] A#🇺🇸 美国 | USA 12'
-  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
   - '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
+  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本4'
   - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[Barabama-datiya] B503#🇯🇵 日本'
   - '[Barabama-datiya] B503#🇯🇵 日本2'
+  - '[Barabama-datiya] B503#🇯🇵 日本5'
+  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
   - '[Barabama-datiya] B503#🇯🇵 日本1'
-  - '[Barabama-datiya] B503#🇯🇵 日本4'
-  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本_2'
   - '[Barabama-datiya] B503#🇯🇵 日本2_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本6'
+  - '[Barabama-datiya] B503#🇯🇵 日本_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_2'
   - '[Barabama-datiya] B503#🇯🇵 日本5_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本6'
+  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本4_3'
   - '[Barabama-datiya] B503#🇯🇵 日本_3'
+  - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本1_3'
   - '[Barabama-datiya] B503#🇯🇵 日本3_3'
-  - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本5_3'
-  - '[snakem982] B503#🇯🇵 日本 | JPN 2'
   - '[zhuhaiuk] A#SG - zhuhai.uk'
-  - '[zhuhaiuk] A#SG - zhuhai.uk 02'
-  - '[zhuhaiuk] A#SG - zhuhai.uk 03'
   - '[snakem982] A#🇸🇬 新加坡 | SGP'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡3'
-  - '[snakem982] B503#🇸🇬 新加坡 | SGP 2'
-  - '[Barabama-datiya] B503#🇰🇷 韩国'
   - '[ripaojiedian] B503#🇰🇷 韩国2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇰🇷 韩国2'
+  - '[Barabama-datiya] B503#🇰🇷 韩国'
   - '[Barabama-datiya] B503#🇰🇷 韩国2_2'
   - '[Barabama-datiya] B503#🇰🇷 韩国2_3'
-  - '[Barabama-datiya] B#🇰🇷 韩国_2'
-  - '[snakem982] B503#🇰🇷 韩国 | KOR 2'
-  - '[snakem982] B503#🇰🇷 韩国 | KOR 3'
-  - '[shaoyouvip] A#🇺🇸US_1'
-  - '[shaoyouvip] A#🇺🇸US_2'
-  - '[shaoyouvip] A#🇺🇸US_5'
-  - '[shaoyouvip] A#🇺🇸US_15'
-  - '[shaoyouvip] A#🇺🇸US_22'
-  - '[shaoyouvip] A#🇺🇸US_6'
+  - '[snakem982] A#🇺🇸 美国 | USA 6'
+  - '[snakem982] A#🇺🇸 美国 | USA 15'
+  - '[snakem982] A#🇺🇸 美国 | USA 23'
+  - '[snakem982] A#🇺🇸 美国 | USA 18'
 - name: Proxy
   type: select
   proxies:
   - AUTO
   - DIRECT
-  - '[Barabama-datiya] B#🇭🇰 香港2_2'
-  - '[snakem982] A#🇺🇸 美国 | USA 17'
-  - '[zhuhaiuk] A#US - zhuhai.uk 11'
-  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[snakem982] A#🇺🇸 美国 | USA 7'
+  - '[snakem982] A#🇯🇵 日本 | JPN 3'
+  - '[zhuhaiuk] A#KR - zhuhai.uk'
+  - '[snakem982] A#🇭🇰 香港 | HKG 3'
+  - '[snakem982] A#🇯🇵 日本 | JPN'
+  - '[snakem982] A#🇯🇵 日本 | JPN 2'
+  - '[snakem982] A#🇺🇸 美国 | USA 21'
+  - '[snakem982] A#🇺🇸 美国 | USA 19'
+  - '[zhuhaiuk] A#SG - zhuhai.uk 02'
+  - '[snakem982] A#🇸🇬 新加坡 | SGP 2'
   - '[snakem982] A#🇭🇰 香港 | HKG'
-  - '[snakem982] B#🇯🇵 日本 | JPN'
-  - '[shaoyouvip] A#🇺🇸US_24'
+  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[snakem982] A#🇯🇵 日本 | JPN 4'
+  - '[snakem982] A#🇭🇰 香港 | HKG 2'
   - '[zhuhaiuk] A#HK - zhuhai.uk 02'
   - '[zhuhaiuk] A#HK - zhuhai.uk'
   - '[Barabama-datiya] B503#🇭🇰 香港2'
-  - '[Barabama-datiya] B503#🇭🇰 香港'
-  - '[zhuhaiuk] A#KR - zhuhai.uk'
-  - '[shaoyouvip] B503#🇹🇼TW_1'
-  - '[shaoyouvip] B503#🇹🇼TW_2'
-  - '[Barabama-datiya] B503#🇹🇼 台湾'
+  - '[snakem982] A#🇹🇼 🇨🇳 台湾 | TWN'
   - '[Barabama-datiya] B503#🇹🇼 台湾2'
-  - '[Barabama-datiya] B503#🇹🇼 台湾2_2'
-  - '[snakem982] A#🇺🇸 美国 | USA 12'
-  - '[zhuhaiuk] A#JP - zhuhai.uk'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 02'
+  - '[zhuhaiuk] A#JP - zhuhai.uk 03'
   - '[ripaojiedian] B503#🇯🇵 日本2|@ripaojiedian'
+  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇯🇵 日本4'
   - '[ripaojiedian] B503#🇯🇵 日本5|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本3|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本4|@ripaojiedian'
-  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
   - '[ripaojiedian] B503#🇯🇵 日本|@ripaojiedian'
-  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[Barabama-datiya] B503#🇯🇵 日本'
   - '[Barabama-datiya] B503#🇯🇵 日本2'
+  - '[Barabama-datiya] B503#🇯🇵 日本5'
+  - '[Barabama-datiya] B503#🇯🇵 日本3'
+  - '[ripaojiedian] B503#🇯🇵 日本1|@ripaojiedian'
   - '[Barabama-datiya] B503#🇯🇵 日本1'
-  - '[Barabama-datiya] B503#🇯🇵 日本4'
-  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本_2'
   - '[Barabama-datiya] B503#🇯🇵 日本2_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本4_2'
+  - '[Barabama-datiya] B503#🇯🇵 日本6'
+  - '[Barabama-datiya] B503#🇯🇵 日本_2'
   - '[Barabama-datiya] B503#🇯🇵 日本3_2'
   - '[Barabama-datiya] B503#🇯🇵 日本5_2'
-  - '[Barabama-datiya] B503#🇯🇵 日本6'
+  - '[Barabama-datiya] B503#🇯🇵 日本1_2'
   - '[Barabama-datiya] B503#🇯🇵 日本4_3'
   - '[Barabama-datiya] B503#🇯🇵 日本_3'
+  - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本1_3'
   - '[Barabama-datiya] B503#🇯🇵 日本3_3'
-  - '[Barabama-datiya] B503#🇯🇵 日本2_3'
   - '[Barabama-datiya] B503#🇯🇵 日本5_3'
-  - '[snakem982] B503#🇯🇵 日本 | JPN 2'
   - '[zhuhaiuk] A#SG - zhuhai.uk'
-  - '[zhuhaiuk] A#SG - zhuhai.uk 02'
-  - '[zhuhaiuk] A#SG - zhuhai.uk 03'
   - '[snakem982] A#🇸🇬 新加坡 | SGP'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡'
-  - '[Barabama-datiya] B503#🇸🇬 新加坡3'
-  - '[snakem982] B503#🇸🇬 新加坡 | SGP 2'
-  - '[Barabama-datiya] B503#🇰🇷 韩国'
   - '[ripaojiedian] B503#🇰🇷 韩国2|@ripaojiedian'
+  - '[Barabama-datiya] B503#🇰🇷 韩国2'
+  - '[Barabama-datiya] B503#🇰🇷 韩国'
   - '[Barabama-datiya] B503#🇰🇷 韩国2_2'
   - '[Barabama-datiya] B503#🇰🇷 韩国2_3'
-  - '[Barabama-datiya] B#🇰🇷 韩国_2'
-  - '[snakem982] B503#🇰🇷 韩国 | KOR 2'
-  - '[snakem982] B503#🇰🇷 韩国 | KOR 3'
-  - '[shaoyouvip] A#🇺🇸US_1'
-  - '[shaoyouvip] A#🇺🇸US_2'
-  - '[shaoyouvip] A#🇺🇸US_5'
-  - '[shaoyouvip] A#🇺🇸US_15'
-  - '[shaoyouvip] A#🇺🇸US_22'
-  - '[shaoyouvip] A#🇺🇸US_6'
+  - '[snakem982] A#🇺🇸 美国 | USA 6'
+  - '[snakem982] A#🇺🇸 美国 | USA 15'
+  - '[snakem982] A#🇺🇸 美国 | USA 23'
+  - '[snakem982] A#🇺🇸 美国 | USA 18'
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
